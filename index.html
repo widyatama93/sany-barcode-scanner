@@ -2135,7 +2135,9 @@ function renderPackingRecord(record){
  const card=$("packingLabelsCard");
  if(!record||!record.found){card.hidden=true;return}
  card.hidden=false;$("packingResultTitle").textContent=record.status||"Finish Packing";
- $("packingResultSummary").textContent=record.doNumber+" • "+record.expectedPackages+" koli • "+(record.photoUrls||[]).length+" foto";
+ $("packingPackageCount").value=String(record.expectedPackages||"");
+ const photoTotal=Array.isArray(record.photoUrls)?record.photoUrls.length:(Number(record.totalPhotos)||0);
+ $("packingResultSummary").textContent=record.doNumber+" • "+record.expectedPackages+" koli • "+photoTotal+" foto";
  renderPackageLabels(record.packageIds||[]);
  applyWorkflowLanguage();
 }
@@ -2155,6 +2157,7 @@ function renderPackageLabels(ids){
 function printPackageLabels(){
  const cards=[...document.querySelectorAll(".packing-label-card")];
  if(!cards.length){setWorkflowNotice("packingNotice","Belum ada label untuk dicetak.","error");return}
+ if(!window.QRCode||cards.some(card=>!card.querySelector("canvas,img"))){setWorkflowNotice("packingNotice","QR label belum siap. Periksa koneksi internet lalu muat ulang halaman.","error");return}
  const win=window.open("","_blank","width=900,height=700");if(!win){setWorkflowNotice("packingNotice","Izinkan pop-up browser untuk mencetak label koli.","error");return}
  const labels=cards.map(card=>{
   const canvas=card.querySelector("canvas"),img=card.querySelector("img"),src=canvas?canvas.toDataURL("image/png"):(img?img.src:"");
