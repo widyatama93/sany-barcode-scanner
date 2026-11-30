@@ -1973,7 +1973,7 @@ function switchScannerMode(mode){
  requestStats()
 }
 function setPage(name){if(name!=="packing"&&name!=="dispatch")stopWorkflowCamera();const mobileNav=document.querySelector(".app-nav");if(mobileNav)mobileNav.classList.remove("nav-expanded");const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch");document.body.classList.add("page-"+name,"page-transitioning");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});clearTimeout(pageTransitionTimer);pageTransitionTimer=setTimeout(()=>document.body.classList.remove("page-transitioning"),260);if(name==="monitoring")loadMonitoring();if(name==="dashboard")loadMonitoring(true);}
-
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="scanner"||b.dataset.page==="shipping")switchScannerMode(b.dataset.page);else if(b.dataset.page==="packing"||b.dataset.page==="dispatch")enterWorkflowPage(b.dataset.page);else setPage(b.dataset.page)}));
 <script>
 let packingPhotos=[];
 let workflowPendingRequest=null;
@@ -2561,27 +2561,6 @@ if(sanyInstallButton)sanyInstallButton.addEventListener("click",async()=>{
 window.addEventListener("appinstalled",()=>{if(sanyInstallButton)sanyInstallButton.hidden=true;sanyInstallPrompt=null;});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Service worker tidak dapat didaftarkan:",error)));}
 
-</script>
-<script>
-/* Keep menu navigation available even if an unrelated page initializer fails. */
-document.addEventListener("click",function(event){
- const button=event.target.closest&&event.target.closest(".nav-item");
- if(!button)return;
- event.preventDefault();
- const page=button.dataset.page;
- try{
-  if((page==="scanner"||page==="shipping")&&typeof switchScannerMode==="function")switchScannerMode(page);
-  else if((page==="packing"||page==="dispatch")&&typeof enterWorkflowPage==="function")enterWorkflowPage(page);
-  else if(typeof setPage==="function")setPage(page);
-  else{
-   document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch");
-   document.body.classList.add("page-"+page);
-   document.querySelectorAll(".nav-item").forEach(function(item){item.classList.toggle("active",item===button)});
-  }
- }catch(error){
-  console.error("Menu navigation failed:",error);
- }
-},true);
 </script>
 </body>
 </html>
