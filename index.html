@@ -1006,6 +1006,27 @@ body.page-packing #packingWorkflowPage,body.page-dispatch #dispatchWorkflowPage{
  .workflow-status-top strong{font-size:14px}
 }
 </style>
+<style>
+/* Align the recap hero and every section to one centered content column. */
+body.page-scanner .scanner-recap-banner,
+body.page-scanner .scanner-panel{
+ width:min(1180px,100%);
+ max-width:1180px;
+ margin-left:auto!important;
+ margin-right:auto!important;
+}
+body.page-scanner .scanner-panel{margin-bottom:20px!important}
+body.page-scanner .scanner-panel .panel-head{padding-left:22px;padding-right:20px}
+body.page-scanner .scanner-panel > :not(.panel-head){min-width:0}
+body.page-scanner .scanner-panel .do-entry,
+body.page-scanner .scanner-panel .pda-scan-box,
+body.page-scanner .scanner-panel #preview{max-width:100%}
+@media(max-width:680px){
+ body.page-scanner .scanner-recap-banner,
+ body.page-scanner .scanner-panel{width:100%;max-width:100%}
+ body.page-scanner .scanner-panel{margin-bottom:14px!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
