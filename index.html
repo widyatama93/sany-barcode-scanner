@@ -1978,7 +1978,7 @@ let workflowLastPackageCode="";
 let workflowLastPackageAt=0;
 
 function requestWorkflowAction(action,payload){
- if(workflowPendingRequest){setWorkflowNotice(action==="savePacking"?"packingNotice":"dispatchNotice","Sedang memproses permintaan sebelumnya.","warning");return false}
+ if(workflowPendingRequest){setWorkflowNotice(action==="scanShippingPackage"?"dispatchNotice":"packingNotice","Sedang memproses permintaan sebelumnya.","warning");return false}
  const requestId="sany-workflow-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
  payload.action=action;payload.requestId=requestId;
  workflowPendingRequest={action:action,requestId:requestId};
@@ -2012,12 +2012,12 @@ async function startWorkflowCamera(kind){
   if(!workflowCameras[kind])workflowCameras[kind]=new Html5Qrcode(readerId,{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13],verbose:false});
   const scanner=workflowCameras[kind];
   const config={fps:12,qrbox:(w,h)=>({width:Math.max(140,Math.floor(w*.78)),height:Math.max(120,Math.floor(h*.5))}),disableFlip:false,videoConstraints:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}};
-  const onScan=async text=>{
+  const onScan=text=>{
    const code=String(text||"").trim();if(!code)return;
    if(kind==="packing"){
     $("packingDoInput").value=normalizeDO(code);
     setWorkflowNotice("packingNotice","DO "+normalizeDO(code)+" terbaca. Isi jumlah koli dan foto packing.","success");
-    await stopWorkflowCamera();
+    setTimeout(()=>stopWorkflowCamera(),250);
    }else{
     const norm=normalizeDO(code),now=Date.now();
     if(norm===workflowLastPackageCode&&now-workflowLastPackageAt<2600)return;
@@ -2025,14 +2025,15 @@ async function startWorkflowCamera(kind){
     recordWarehousePackageScan(norm);
    }
   };
+  workflowCameraStopRequested=false;workflowCameraStartPending=true;
   try{await scanner.start({facingMode:"environment"},config,onScan,()=>{})}
   catch(first){
    const cameras=await Html5Qrcode.getCameras();if(!cameras.length)throw first;
    const back=cameras.slice().reverse().find(c=>/back|rear|environment|belakang|world/i.test(c.label||""))||cameras[cameras.length-1];
    await scanner.start(back.id,config,onScan,()=>{});
-  }
-  if(generation!==workflowCameraGeneration){await stopWorkflowCamera();return}
+  }finally{workflowCameraStartPending=false}
   workflowActiveCamera=kind;
+  if(generation!==workflowCameraGeneration||workflowCameraStopRequested){await stopWorkflowCamera(false);return}
   setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice",kind==="packing"?"Kamera aktif. Arahkan ke barcode DO.":"Kamera aktif. Arahkan ke label koli.","success");
  }catch(err){
   if(box)box.hidden=true;
@@ -2040,8 +2041,11 @@ async function startWorkflowCamera(kind){
   setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice","Kamera gagal dibuka. Periksa izin kamera dan koneksi HTTPS, atau gunakan PDA.","error");
  }
 }
+let workflowCameraStartPending=false;
+let workflowCameraStopRequested=false;
 async function stopWorkflowCamera(invalidate=true){
  if(invalidate)workflowCameraGeneration++;
+ if(workflowCameraStartPending){workflowCameraStopRequested=true;return}
  const kind=workflowActiveCamera;
  if(!kind)return;
  const scanner=workflowCameras[kind];
@@ -2177,13 +2181,16 @@ function handleWorkflowResponse(result,requestId){
   if(!result.found){$("packingLabelsCard").hidden=true;setWorkflowNotice("packingNotice","DO belum memiliki catatan packing. Lanjutkan proses packing.","");return}
   renderPackingRecord(result);setWorkflowNotice("packingNotice","Data packing ditemukan: "+result.expectedPackages+" koli, status "+result.status+".","success");
  }else if(pending.action==="scanShippingPackage"){
-  if(result.found)renderWorkflowStatus(result);
+  if(result.doNumber)renderWorkflowStatus(result);
   const notice=workflowStatusForNotice(result);setWorkflowNotice("dispatchNotice",notice.message,notice.state);
   if(!result.duplicate&&!result.unknown&&result.packageId)playScanTone("success");
  }
 }
 function enterWorkflowPage(name){
- stopScanner();setPage(name);
+ stopScanner();
+ $("packingWorkflowPage").hidden=name!=="packing";
+ $("dispatchWorkflowPage").hidden=name!=="dispatch";
+ setPage(name);
  if(name==="packing"){$("packingDoInput").focus({preventScroll:true})}
  if(name==="dispatch"){$("shippingPackageInput").focus({preventScroll:true})}
 }
