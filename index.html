@@ -855,6 +855,7 @@ body.page-packing #packingWorkflowPage,body.page-dispatch #dispatchWorkflowPage{
 .workflow-camera[hidden]{display:none!important}
 .workflow-camera>div[id$="Reader"]{min-height:220px;overflow:hidden;border-radius:9px}
 .workflow-camera>button{margin-top:8px}
+.workflow-status-lookup{margin-bottom:8px}.workflow-divider{display:flex;align-items:center;gap:9px;margin:16px 0;color:#9aa2ac;font-size:9px;font-weight:800}.workflow-divider:before,.workflow-divider:after{content:"";height:1px;flex:1;background:#e9edf2}
 .workflow-status-card{margin-top:15px;padding:15px;border:1px solid #e1e7ef;border-radius:15px;background:linear-gradient(140deg,#fbfcfe,#fff)}
 .workflow-status-card[hidden]{display:none!important}
 .workflow-status-top,.workflow-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1002,6 +1003,10 @@ body.page-packing #packingWorkflowPage,body.page-dispatch #dispatchWorkflowPage{
  <div class="workflow-hero workflow-hero-shipping"><div><span class="workflow-kicker">SANY WAREHOUSE &amp; DISTRIBUTION</span><h1>SHIPPING</h1><p>Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.</p></div><span class="workflow-stage-icon" aria-hidden="true">02</span></div>
  <section class="workflow-card">
   <div class="workflow-card-heading"><span class="workflow-step workflow-step-blue">1</span><div><h2>Scan Koli untuk Shipping</h2><p>Scan label yang menempel pada barang, bukan DO pada dokumen.</p></div></div>
+  <label class="workflow-label" for="dispatchDoLookup">Cek status DO</label>
+  <div class="workflow-input-row workflow-status-lookup"><input id="dispatchDoLookup" type="text" placeholder="Masukkan Nomor DO untuk melihat status"><button class="workflow-btn workflow-btn-light" type="button" onclick="checkDispatchDO()">Cek Status</button></div>
+  <div class="workflow-divider"><span>atau lanjutkan</span></div>
+  <div class="workflow-card-heading"><span class="workflow-step workflow-step-blue">2</span><div><h2>Scan Barcode Koli</h2><p>Scan label yang menempel pada barang, bukan DO pada dokumen.</p></div></div>
   <label class="workflow-label" for="shippingPackageInput">Barcode Package ID</label>
   <div class="workflow-input-row"><input id="shippingPackageInput" type="text" autocomplete="off" placeholder="Scan QR/barcode koli atau masukkan Package ID"><button class="workflow-btn workflow-btn-blue" type="button" onclick="startWorkflowCamera('dispatch')">▣ Scan Koli</button><button class="workflow-btn workflow-btn-dark" type="button" onclick="activateWorkflowPda('dispatch')">Aktifkan PDA</button></div>
   <div class="workflow-camera" id="dispatchCameraBox" hidden><div id="dispatchReader"></div><button class="workflow-btn workflow-btn-light" type="button" onclick="stopWorkflowCamera()">Tutup Kamera</button></div>
@@ -1981,7 +1986,7 @@ function requestWorkflowAction(action,payload){
  if(workflowPendingRequest){setWorkflowNotice(action==="scanShippingPackage"?"dispatchNotice":"packingNotice","Sedang memproses permintaan sebelumnya.","warning");return false}
  const requestId="sany-workflow-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
  payload.action=action;payload.requestId=requestId;
- workflowPendingRequest={action:action,requestId:requestId};
+ workflowPendingRequest={action:action,requestId:requestId,page:document.body.classList.contains("page-dispatch")?"dispatch":"packing"};
  const button=$(action==="savePacking"?"savePackingButton":null);
  if(button)button.disabled=true;
  if(!postPayload(payload,true)){
@@ -2102,6 +2107,12 @@ function checkPackingDO(){
  $("packingDoInput").value=doNumber;
  requestWorkflowAction("getWorkflowStatus",{doNumber:doNumber});
 }
+function checkDispatchDO(){
+ const doNumber=normalizeDO($("dispatchDoLookup").value);
+ if(!doNumber){setWorkflowNotice("dispatchNotice","Masukkan Nomor DO untuk melihat status.","error");$("dispatchDoLookup").focus();return}
+ $("dispatchDoLookup").value=doNumber;requestWorkflowAction("getWorkflowStatus",{doNumber:doNumber});
+}
+$("dispatchDoLookup").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();checkDispatchDO()}});
 function savePackingRecord(){
  const doNumber=normalizeDO($("packingDoInput").value),count=Number($("packingPackageCount").value);
  if(!doNumber){setWorkflowNotice("packingNotice","Nomor DO wajib diisi.","error");$("packingDoInput").focus();return}
@@ -2176,13 +2187,18 @@ function workflowStatusForNotice(record){
 function handleWorkflowResponse(result,requestId){
  const pending=workflowPendingRequest;if(!pending||pending.requestId!==requestId)return;
  workflowPendingRequest=null;const saveButton=$("savePackingButton");if(saveButton)saveButton.disabled=false;
- if(!result.success){setWorkflowNotice(pending.action==="scanShippingPackage"?"dispatchNotice":"packingNotice",result.message||"Permintaan gagal.","error");return}
+ if(!result.success){setWorkflowNotice(pending.page==="dispatch"?"dispatchNotice":"packingNotice",result.message||"Permintaan gagal.","error");return}
  if(pending.action==="savePacking"){
   packingPhotos=[];renderPackingPhotos();renderPackingRecord(Object.assign({found:true},result));
   setWorkflowNotice("packingNotice",result.message||"Packing selesai dan label koli siap dicetak.","success");
  }else if(pending.action==="getWorkflowStatus"){
-  if(!result.found){$("packingLabelsCard").hidden=true;setWorkflowNotice("packingNotice","DO belum memiliki catatan packing. Lanjutkan proses packing.","");return}
-  renderPackingRecord(result);setWorkflowNotice("packingNotice","Data packing ditemukan: "+result.expectedPackages+" koli, status "+result.status+".","success");
+  if(!result.found){
+   if(pending.page==="dispatch"){ $("dispatchStatusCard").hidden=true;setWorkflowNotice("dispatchNotice","DO belum ditemukan pada alur Packing.","warning"); }
+   else { $("packingLabelsCard").hidden=true;setWorkflowNotice("packingNotice","DO belum memiliki catatan packing. Lanjutkan proses packing.",""); }
+   return;
+  }
+  if(pending.page==="dispatch"){renderWorkflowStatus(result);setWorkflowNotice("dispatchNotice","Status DO "+result.doNumber+": "+result.status+".","success");}
+  else {renderPackingRecord(result);setWorkflowNotice("packingNotice","Data packing ditemukan: "+result.expectedPackages+" koli, status "+result.status+".","success");}
  }else if(pending.action==="scanShippingPackage"){
   if(result.doNumber)renderWorkflowStatus(result);
   const notice=workflowStatusForNotice(result);setWorkflowNotice("dispatchNotice",notice.message,notice.state);
@@ -2434,7 +2450,7 @@ Object.assign(LANG_TEXT.en,{
  "Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.":"Scan the unique barcode on every package. The DO is ready to ship after all packed packages are matched.",
  "Scan Koli untuk Shipping":"Scan Packages for Shipping","Scan label yang menempel pada barang, bukan DO pada dokumen.":"Scan the label attached to the goods, not the DO on the document.",
  "Barcode Package ID":"Package ID Barcode","Scan QR/barcode koli atau masukkan Package ID":"Scan a package QR/barcode or enter the Package ID",
- "Aktifkan PDA":"Activate PDA","Petugas Shipping (opsional)":"Shipping operator (optional)","Nama petugas":"Operator name",
+ "Aktifkan PDA":"Activate PDA","Petugas Shipping (opsional)":"Shipping operator (optional)","Cek status DO":"Check DO status","Masukkan Nomor DO untuk melihat status":"Enter a DO number to check its status","Cek Status":"Check Status","atau lanjutkan":"or continue","Scan Barcode Koli":"Scan Package Barcode","DO belum ditemukan pada alur Packing.":"DO was not found in the Packing workflow.","Nama petugas":"Operator name",
  "Siap menerima scan barcode koli.":"Ready to scan package barcodes.","Nomor DO":"DO Number","0 / 0 koli discan":"0 / 0 packages scanned","Koli belum ditemukan":"Packages not scanned yet"
 });
 Object.assign(LANG_TEXT.zh,{
@@ -2448,7 +2464,7 @@ Object.assign(LANG_TEXT.zh,{
  "Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.":"扫描每件货物上的唯一条码。所有包装件核对完成后，DO即可发运。",
  "Scan Koli untuk Shipping":"扫描发运包裹","Scan label yang menempel pada barang, bukan DO pada dokumen.":"扫描货物上的标签，不要扫描单据上的DO。",
  "Barcode Package ID":"包裹条码","Scan QR/barcode koli atau masukkan Package ID":"扫描包裹二维码/条码或输入包裹编号",
- "Aktifkan PDA":"启用PDA","Petugas Shipping (opsional)":"发运人员（可选）","Nama petugas":"人员姓名",
+ "Aktifkan PDA":"启用PDA","Petugas Shipping (opsional)":"发运人员（可选）","Cek status DO":"查询DO状态","Masukkan Nomor DO untuk melihat status":"输入DO编号以查询状态","Cek Status":"查询状态","atau lanjutkan":"或继续","Scan Barcode Koli":"扫描包裹条码","DO belum ditemukan pada alur Packing.":"包装流程中未找到此DO。","Nama petugas":"人员姓名",
  "Siap menerima scan barcode koli.":"准备扫描包裹条码。","0 / 0 koli discan":"已扫描0 / 0件","Koli belum ditemukan":"尚未扫描的包裹"
 });
 function applyUiLanguage(lang){
