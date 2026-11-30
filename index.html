@@ -521,8 +521,14 @@ body.page-shipping .shipping-method-panel{padding:22px}
 
 /* Route selector behavior and complete route theming for Shipping only. */
 .shipping-method-grid.is-collapsed .shipping-method-tab:not(.is-active){display:none}
-.shipping-method-change{margin-top:12px;padding:8px 12px;border:1px solid #d9dee5;border-radius:9px;background:#fff;color:#252a31;font-size:11px;font-weight:800;cursor:pointer}
-.shipping-method-change:hover{background:#f5f6f8}
+.shipping-method-change{display:inline-flex;align-items:center;gap:9px;min-height:42px;margin-top:12px;padding:7px 12px;border:1px solid var(--route-line,#d9dee5);border-radius:12px;background:linear-gradient(135deg,#fff,var(--route-soft,#f8f9fb));color:var(--route-accent,#252a31);font-size:11px;font-weight:850;letter-spacing:.1px;cursor:pointer;box-shadow:0 3px 9px rgba(20,25,35,.055);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+.shipping-method-change-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--route-accent,#252a31);color:#fff;font-size:17px;line-height:1}
+.shipping-method-change-chevron{margin-left:2px;color:#7b838e;font-size:15px;line-height:1;transition:transform .16s ease}
+.shipping-method-change:hover{border-color:var(--route-accent,#252a31);background:var(--route-soft,#f5f6f8);box-shadow:0 6px 14px rgba(20,25,35,.1);transform:translateY(-1px)}
+.shipping-method-change:active{transform:translateY(0) scale(.98)}
+.shipping-method-change:focus-visible{outline:3px solid color-mix(in srgb,var(--route-accent,#d71920),transparent 75%);outline-offset:2px}
+.shipping-method-change[aria-expanded="true"] .shipping-method-change-chevron{transform:rotate(180deg)}
+@media(max-width:680px){.shipping-method-change{min-height:44px;margin-top:10px;padding:8px 12px;font-size:11px}}
 .shipping-method-tab[data-method="SELFPICK / GOJEK"]{background:linear-gradient(135deg,#2382e8,#0753b5);color:#fff}
 .shipping-method-summary[data-method="SELFPICK / GOJEK"]{border-color:#cfe0fa;border-left-color:#1769c2;background:#f3f8ff}
 .shipping-method-summary[data-method="SELFPICK / GOJEK"] .shipping-method-dot{background:#1769c2}
@@ -865,7 +871,7 @@ body.page-scanner .scanner-panel .save{min-height:48px;border-radius:12px;box-sh
   <button type="button" class="shipping-method-tab" data-method="SELFPICK / GOJEK" aria-pressed="false" onclick="setShippingMethod('SELFPICK / GOJEK')"><strong>GOJEK / SELFPICK</strong><span>Pickup mandiri</span><small class="shipping-method-state">Pilih jalur</small></button>
  </div>
  <div class="shipping-method-summary" id="shippingMethodSummary" data-method="PCP"><span class="shipping-method-dot"></span><div><small id="shippingMethodStatus">JALUR AKTIF</small><strong id="shippingMethodName">Pengiriman PCP</strong></div><span class="shipping-auto-label" id="shippingAutoLabel">METODE OTOMATIS</span></div>
- <button type="button" class="shipping-method-change" id="shippingMethodChange" onclick="toggleShippingMethodPicker()">Pilih jalur lain</button>
+ <button type="button" class="shipping-method-change" id="shippingMethodChange" onclick="toggleShippingMethodPicker()"><span class="shipping-method-change-icon" aria-hidden="true">⇄</span><span>Pilih jalur lain</span><span class="shipping-method-change-chevron" aria-hidden="true">⌄</span></button>
 </section>
 
 <section class="scanner-recap-banner">
