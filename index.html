@@ -1027,6 +1027,70 @@ body.page-scanner .scanner-panel #preview{max-width:100%}
  body.page-scanner .scanner-panel{margin-bottom:14px!important}
 }
 </style>
+<style>
+/* Reuse the red route-card language from Bukti Pengiriman in recap steps 2-4. */
+body.page-scanner .scanner-detail-panel{
+ --route-accent:#d71920;--route-banner:#c9000d;--route-soft:#fff7f7;--route-line:#f0c8ca;
+ padding:21px;border:1px solid #e2e6eb;border-top:3px solid #d71920;border-radius:19px;
+ background:#fff;box-shadow:0 10px 26px rgba(24,30,40,.065)
+}
+body.page-scanner .scanner-detail-panel .panel-head{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:60px;margin:-21px -21px 20px;padding:14px 20px;
+ overflow:hidden;border:0;border-bottom:1px solid rgba(255,255,255,.18);border-radius:16px 16px 0 0;
+ background:linear-gradient(100deg,#d71920 0%,#c9000d 71.8%,#f1f3f6 72.2%,#f1f3f6 100%);
+ color:#fff
+}
+body.page-scanner .scanner-detail-panel .panel-head:before{display:none}
+body.page-scanner .scanner-detail-panel .section-title{position:relative;color:#fff!important;font-size:13px;font-weight:950;letter-spacing:.35px}
+body.page-scanner .scanner-detail-panel .step{
+ position:relative;padding:7px 12px;border:1px solid #ffe68b;border-radius:99px;
+ background:linear-gradient(135deg,#ffdc55,#ffc21c);color:#31270b!important;
+ font-size:9px;font-weight:950;letter-spacing:.5px;box-shadow:0 3px 8px rgba(75,44,0,.12)
+}
+body.page-scanner .scanner-do-panel .shipping-record-card{
+ border-color:#f0d8da;border-left:4px solid #d71920;border-radius:15px;
+ background:linear-gradient(145deg,#fff 0%,#fffafa 100%);box-shadow:0 7px 18px rgba(38,24,25,.055)
+}
+body.page-scanner .scanner-do-panel .shipping-record-heading{padding-bottom:14px;border-bottom-color:#f1e4e5}
+body.page-scanner .scanner-do-panel .shipping-record-heading strong{font-size:12px}
+body.page-scanner .scanner-do-panel .do-counter{
+ padding:7px 11px;border:1px solid #f4d5d7;border-radius:99px;background:#fff1f2;color:#b80f19;font-size:10px;font-weight:950
+}
+body.page-scanner .scanner-do-panel .do-entry input,
+body.page-scanner .scanner-note-panel textarea{
+ border:1px solid #dfe3e9;border-radius:12px;background:#fff;transition:border-color .16s ease,box-shadow .16s ease
+}
+body.page-scanner .scanner-do-panel .do-entry input:focus,
+body.page-scanner .scanner-note-panel textarea:focus{border-color:#d71920;box-shadow:0 0 0 4px rgba(215,25,32,.09);outline:0}
+body.page-scanner .scanner-photo-panel .file-row{
+ gap:12px;margin:0;padding:18px;border:1px dashed #e8b8bb;border-radius:15px;
+ background:linear-gradient(135deg,#fff8f8 0%,#fff 75%)
+}
+body.page-scanner .scanner-photo-panel .file-label{
+ min-height:44px;padding:11px 16px;border-radius:11px;box-shadow:0 3px 8px rgba(30,35,45,.045);
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease
+}
+body.page-scanner .scanner-photo-panel .file-label:hover{transform:translateY(-1px);box-shadow:0 6px 13px rgba(30,35,45,.09)}
+body.page-scanner .scanner-photo-panel .file-label:first-child{border-color:#efc5c7;background:#fff0f1;color:#c4121c}
+body.page-scanner .scanner-photo-panel .file-label:nth-child(2){border-color:#e0e4ea;background:#fff;color:#303640}
+body.page-scanner .scanner-photo-panel .hint{margin:13px 2px 0;color:#737c87}
+body.page-scanner .scanner-photo-panel #photoCount{display:inline-flex;align-items:center;min-height:34px;margin:13px 0 0;padding:0 12px;border:1px solid #f1d7d9;border-radius:99px;background:#fff5f5;color:#a91620;font-size:10px;font-weight:900}
+body.page-scanner .scanner-photo-panel #preview{margin-top:14px}
+body.page-scanner .scanner-note-panel textarea{display:block;width:100%;min-height:92px;margin-bottom:14px;padding:13px 15px;font-size:13px;line-height:1.5;resize:vertical}
+body.page-scanner .scanner-note-panel .save{min-height:52px;border-radius:13px;background:linear-gradient(105deg,#ed1c24,#c90012);box-shadow:0 8px 18px rgba(215,25,32,.2);font-size:11px;font-weight:950;letter-spacing:.65px}
+body.page-scanner .scanner-note-panel .save:hover{filter:brightness(1.04);transform:translateY(-1px)}
+@media(max-width:680px){
+ body.page-scanner .scanner-detail-panel{padding:15px;border-radius:16px}
+ body.page-scanner .scanner-detail-panel .panel-head{min-height:53px;margin:-15px -15px 15px;padding:12px 13px 12px 16px;border-radius:13px 13px 0 0;background:linear-gradient(100deg,#d71920 0%,#c9000d 75%,#f1f3f6 75.5%,#f1f3f6 100%)}
+ body.page-scanner .scanner-detail-panel .section-title{font-size:11px;line-height:1.35}
+ body.page-scanner .scanner-detail-panel .step{padding:6px 8px;font-size:8px}
+ body.page-scanner .scanner-do-panel .shipping-record-card{padding:13px}
+ body.page-scanner .scanner-photo-panel .file-row{padding:13px;gap:8px}
+ body.page-scanner .scanner-photo-panel .file-label{flex:1 1 135px;padding:10px 9px;font-size:9px}
+ body.page-scanner .scanner-note-panel textarea{min-height:84px}
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
@@ -1163,7 +1227,7 @@ body.page-scanner .scanner-panel #preview{max-width:100%}
  </div>
 </section>
 
-<section class="panel scanner-panel">
+<section class="panel scanner-panel scanner-detail-panel scanner-do-panel">
  <div class="panel-head"><h2 class="section-title">2. DAFTAR NOMOR SURAT JALAN / DO</h2><span class="step">MAX. 200 DO</span></div>
  <div class="shipping-entry-grid">
   <div class="shipping-record-card shipping-do-card">
@@ -1197,7 +1261,7 @@ body.page-scanner .scanner-panel #preview{max-width:100%}
  <div class="hint">Nomor yang sama tidak akan ditambahkan dua kali. Periksa daftar sebelum menekan tombol simpan.</div>
 </section>
 
-<section class="panel scanner-panel">
+<section class="panel scanner-panel scanner-detail-panel scanner-photo-panel">
  <div class="panel-head"><h2 class="section-title">3. FOTO BUKTI PENGIRIMAN</h2><span class="step">OPTIONAL</span></div>
  <div class="file-row">
   <label class="file-label">▣ &nbsp; AMBIL FOTO<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
@@ -1207,7 +1271,7 @@ body.page-scanner .scanner-panel #preview{max-width:100%}
  <div id="photoCount">Foto dipilih: 0 / 15</div><div id="preview"></div>
 </section>
 
-<section class="panel scanner-panel">
+<section class="panel scanner-panel scanner-detail-panel scanner-note-panel">
  <div class="panel-head"><h2 class="section-title">4. KETERANGAN (OPSIONAL)</h2><span class="step">REMARKS</span></div>
  <textarea id="keterangan" rows="2" placeholder="Tambahkan catatan jika diperlukan"></textarea>
  <button id="saveButton" class="btn btn-red save" type="button" onclick="saveBatch()">SIMPAN SEMUA DO</button>
