@@ -1515,6 +1515,13 @@ body:has(.dashboard-statistics){background:radial-gradient(ellipse at 58% 5%,#ff
 }
 @media(max-width:390px){.dashboard-stat-title p{display:none}.dashboard-stat-card strong{font-size:23px}.warehouse-flow-controls{flex-wrap:wrap}.warehouse-flow-controls input{flex-basis:100%}}
 </style>
+<style id="dashboard-laptop-layout">
+@media(min-width:701px) and (max-width:1200px){
+ .dashboard-extra{grid-template-columns:minmax(0,1fr)}
+ .stats-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+#dashboardPipelineTotal{display:inline-block;margin-right:4px}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
