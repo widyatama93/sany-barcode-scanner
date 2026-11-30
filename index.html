@@ -871,7 +871,7 @@ body.page-scanner .scanner-panel .save{min-height:48px;border-radius:12px;box-sh
   <button type="button" class="shipping-method-tab" data-method="SELFPICK / GOJEK" aria-pressed="false" onclick="setShippingMethod('SELFPICK / GOJEK')"><strong>GOJEK / SELFPICK</strong><span>Pickup mandiri</span><small class="shipping-method-state">Pilih jalur</small></button>
  </div>
  <div class="shipping-method-summary" id="shippingMethodSummary" data-method="PCP"><span class="shipping-method-dot"></span><div><small id="shippingMethodStatus">JALUR AKTIF</small><strong id="shippingMethodName">Pengiriman PCP</strong></div><span class="shipping-auto-label" id="shippingAutoLabel">METODE OTOMATIS</span></div>
- <button type="button" class="shipping-method-change" id="shippingMethodChange" onclick="toggleShippingMethodPicker()"><span class="shipping-method-change-icon" aria-hidden="true">⇄</span><span>Pilih jalur lain</span><span class="shipping-method-change-chevron" aria-hidden="true">⌄</span></button>
+ <button type="button" class="shipping-method-change" id="shippingMethodChange" onclick="toggleShippingMethodPicker()"><span class="shipping-method-change-icon" aria-hidden="true">⇄</span><span class="shipping-method-change-label">Pilih jalur lain</span><span class="shipping-method-change-chevron" aria-hidden="true">⌄</span></button>
 </section>
 
 <section class="scanner-recap-banner">
@@ -1755,7 +1755,7 @@ function updateShippingMethodUI(){
  if(awbPanel)awbPanel.hidden=!canUseAWB;
  document.querySelectorAll(".shipping-scan-target").forEach(button=>{const active=button.dataset.target===shippingScanTarget;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
  const grid=document.querySelector(".shipping-method-grid");if(grid)grid.classList.toggle("is-collapsed",!shippingMethodPickerOpen);
- const change=$("shippingMethodChange");if(change)change.textContent=lang==="en"?"Choose another route":lang==="zh"?"选择其他路线":"Pilih jalur lain";
+ const change=$("shippingMethodChange");if(change){const label=change.querySelector(".shipping-method-change-label");if(label)label.textContent=lang==="en"?"Choose another route":lang==="zh"?"选择其他路线":"Pilih jalur lain";change.setAttribute("aria-expanded",String(shippingMethodPickerOpen))}
  const mark=$("shippingScanMark");if(mark)mark.textContent=method==="SELFPICK / GOJEK"?"G":method.charAt(0);
  const cameraTitle=$("shippingScanTitle"),cameraDescription=$("shippingScanDescription");
  if(cameraTitle)cameraTitle.textContent=copy.camera+method;
