@@ -293,6 +293,16 @@ function saveShippingBatch_(request) {
     sheet.getRange(firstNewRow, columns.photoTime, accepted.length, 1)
       .setValues(accepted.map(() => [photoTimeCell]));
 
+    let workflowStatusSync = {updated:0, missing:[]};
+    if (typeof markWorkflowDOAlreadyShipped_ === "function") {
+      try {
+        workflowStatusSync = markWorkflowDOAlreadyShipped_(accepted);
+      } catch (workflowError) {
+        console.error("Bukti Pengiriman tersimpan, tetapi status workflow belum tersinkron: " + workflowError);
+        workflowStatusSync = {updated:0, missing:[], error:String(workflowError)};
+      }
+    }
+
     const duplicates = duplicatesExisting.concat(duplicateInRequest);
     return {
       success: true,
@@ -304,6 +314,8 @@ function saveShippingBatch_(request) {
       totalPhotos: photoUrls.length,
       totalAirWaybills: airWaybills.length,
       totalPhotoTimestamps: photoTimestampValues.length,
+      workflowStatusUpdated: workflowStatusSync.updated,
+      workflowStatusSyncError: workflowStatusSync.error || "",
       shippingMethod: shippingMethod,
       message: accepted.length + " surat jalan berhasil disimpan melalui " + shippingMethod +
         (duplicates.length ? ". " + duplicates.length + " nomor duplikat dilewati." : ".")
