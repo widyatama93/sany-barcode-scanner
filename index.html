@@ -2118,7 +2118,7 @@ async function recordWarehousePackageScan(packageId){
  requestWorkflowAction("scanShippingPackage",{packageId:code,operator:workflowOperator("shippingOperator")});
 }
 function renderWorkflowStatus(record){
- if(!record||!record.found)return;
+ if(!record||!record.doNumber)return;
  $("dispatchStatusCard").hidden=false;$("dispatchDoNumber").textContent=record.doNumber||"—";
  const expected=Number(record.expectedPackages)||0,scanned=Number(record.scannedPackages)||0;
  $("dispatchPackageProgress").textContent=scanned+" / "+expected+" koli discan";
@@ -2145,7 +2145,7 @@ function renderPackageLabels(ids){
   const card=document.createElement("div");card.className="packing-label-card";
   const qr=document.createElement("div");qr.className="package-qr";
   const copy=document.createElement("div");copy.className="packing-label-copy";
-  const title=document.createElement("strong");title.textContent="KOLI "+String(index+1).padStart(2,"0");
+  const title=document.createElement("strong");title.textContent="KOLI "+String(index+1).padStart(2,"0")+" / "+String(ids.length).padStart(2,"0");
   const code=document.createElement("span");code.textContent=id;
   copy.append(title,code);card.append(qr,copy);grid.appendChild(card);
   if(window.QRCode)new QRCode(qr,{text:id,width:148,height:148,correctLevel:QRCode.CorrectLevel.M});
@@ -2173,7 +2173,7 @@ function workflowStatusForNotice(record){
 function handleWorkflowResponse(result,requestId){
  const pending=workflowPendingRequest;if(!pending||pending.requestId!==requestId)return;
  workflowPendingRequest=null;const saveButton=$("savePackingButton");if(saveButton)saveButton.disabled=false;
- if(!result.success){setWorkflowNotice(pending.action==="savePacking"||pending.action==="getWorkflowStatus"?"packingNotice":"dispatchNotice",result.message||"Permintaan gagal.","error");return}
+ if(!result.success){setWorkflowNotice(pending.action==="scanShippingPackage"?"dispatchNotice":"packingNotice",result.message||"Permintaan gagal.","error");return}
  if(pending.action==="savePacking"){
   packingPhotos=[];renderPackingPhotos();renderPackingRecord(Object.assign({found:true},result));
   setWorkflowNotice("packingNotice",result.message||"Packing selesai dan label koli siap dicetak.","success");
