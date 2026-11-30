@@ -801,6 +801,108 @@ body.page-scanner .scanner-panel .save{min-height:48px;border-radius:12px;box-sh
  body.page-scanner .scanner-panel .step{padding:5px 8px;font-size:8px}
 }
 </style>
+<style>
+.workflow-page{display:none;max-width:1050px;margin:0 auto}
+body.page-packing #dashboardExtra,body.page-packing .stats-grid,body.page-packing .stats-bar,body.page-packing .scanner-panel,body.page-packing .scanner-recap-banner,body.page-packing .monitoring-panel,body.page-packing .card-panel,
+body.page-dispatch #dashboardExtra,body.page-dispatch .stats-grid,body.page-dispatch .stats-bar,body.page-dispatch .scanner-panel,body.page-dispatch .scanner-recap-banner,body.page-dispatch .monitoring-panel,body.page-dispatch .card-panel{display:none!important}
+body.page-packing #packingWorkflowPage,body.page-dispatch #dispatchWorkflowPage{display:block}
+.workflow-page[hidden]{display:none!important}
+.workflow-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 17px;padding:22px 25px;border:1px solid #e6e9ee;border-left:5px solid #d71920;border-radius:18px;background:linear-gradient(115deg,#fff,#fff7e5);box-shadow:0 8px 24px rgba(22,28,38,.055)}
+.workflow-hero-shipping{border-left-color:#1769c2;background:linear-gradient(115deg,#fff,#f0f7ff)}
+.workflow-kicker{display:block;margin-bottom:6px;color:#d71920;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.workflow-hero-shipping .workflow-kicker{color:#1769c2}
+.workflow-hero h1{margin:0;color:#20242b;font-size:27px;line-height:1;font-weight:950;letter-spacing:.6px}
+.workflow-hero p{margin:9px 0 0;color:#68717d;font-size:12px;line-height:1.5}
+.workflow-stage-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:17px;background:#d71920;color:white;font-size:17px;font-weight:950;box-shadow:0 7px 16px rgba(215,25,32,.2)}
+.workflow-hero-shipping .workflow-stage-icon{background:#1769c2;box-shadow:0 7px 16px rgba(23,105,194,.2)}
+.workflow-card{margin:0 0 16px;padding:22px;border:1px solid #e5e8ed;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(22,28,38,.055)}
+.workflow-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.workflow-card-heading>div{min-width:0;flex:1}
+.workflow-card-heading h2{margin:0;color:#242a32;font-size:17px;font-weight:900}
+.workflow-card-heading p{margin:5px 0 0;color:#77808c;font-size:11px;line-height:1.45}
+.workflow-step{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#d71920;color:white;font-size:14px;font-weight:900}
+.workflow-step-done{background:#16834a}.workflow-step-blue{background:#1769c2}
+.workflow-label{display:block;margin:0 0 7px;color:#3c444e;font-size:11px;font-weight:850}
+.workflow-input-row{display:flex;gap:8px;align-items:stretch}
+.workflow-input-row input,.workflow-form-grid input,.workflow-pda-row input,.workflow-shipping-operator input{width:100%;min-width:0;min-height:44px;padding:11px 12px;border:1px solid #dfe4ea;border-radius:11px;background:#fff;color:#252a31;font:inherit;font-size:13px}
+.workflow-input-row input{flex:1}
+.workflow-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid transparent;border-radius:11px;font-size:10px;font-weight:900;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.workflow-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(20,25,35,.12)}
+.workflow-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.workflow-btn-dark{background:#22262d;color:#fff}.workflow-btn-blue{background:#1769c2;color:#fff}
+.workflow-btn-red{background:linear-gradient(110deg,#e21b27,#bd0010);color:#fff;box-shadow:0 7px 16px rgba(215,25,32,.18)}
+.workflow-btn-light{border-color:#dce2e9;background:#fff;color:#303740}
+.workflow-pda-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px;border:1px solid #e9edf2;border-radius:12px;background:#f8fafc}
+.workflow-pda-label{flex:none;color:#555e69;font-size:10px;font-weight:850}
+.workflow-pda-row input{flex:1}
+.workflow-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.workflow-form-grid>div{min-width:0}
+.workflow-upload-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding:14px;border:1px dashed #d8dee7;border-radius:13px;background:#fbfcfd}
+.workflow-upload-box>div:first-child{display:grid;gap:4px}
+.workflow-upload-box strong{color:#343b45;font-size:11px;font-weight:900}
+.workflow-upload-box small{color:#838b96;font-size:10px}
+.workflow-upload-actions{display:flex;gap:7px}
+.workflow-upload-actions input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.workflow-photo-count{margin-top:10px;color:#737d88;font-size:10px;font-weight:750}
+.workflow-photo-preview{display:flex;gap:9px;overflow-x:auto;margin-top:8px;padding:2px 0 8px}
+.workflow-photo-card{position:relative;flex:none;width:92px;height:86px;overflow:hidden;border:1px solid #e4e8ed;border-radius:10px;background:#f5f6f8}
+.workflow-photo-card img{width:100%;height:100%;object-fit:cover}
+.workflow-photo-card button{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:8px;background:rgba(20,24,30,.82);color:#fff;font-size:16px}
+.workflow-save{width:100%;min-height:48px;margin-top:17px}
+.workflow-notice{min-height:20px;margin-top:11px;color:#53606d;font-size:11px;line-height:1.5}
+.workflow-notice.is-success{color:#16834a;font-weight:800}.workflow-notice.is-error{color:#c41922;font-weight:800}.workflow-notice.is-warning{color:#a96b00;font-weight:800}
+.workflow-camera{margin-top:12px;padding:10px;border:1px solid #e4e8ee;border-radius:14px;background:#161a20}
+.workflow-camera[hidden]{display:none!important}
+.workflow-camera>div[id$="Reader"]{min-height:220px;overflow:hidden;border-radius:9px}
+.workflow-camera>button{margin-top:8px}
+.workflow-status-card{margin-top:15px;padding:15px;border:1px solid #e1e7ef;border-radius:15px;background:linear-gradient(140deg,#fbfcfe,#fff)}
+.workflow-status-card[hidden]{display:none!important}
+.workflow-status-top,.workflow-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.workflow-status-top>div{display:grid;gap:4px;min-width:0}
+.workflow-status-top small{color:#7b8591;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.5px}
+.workflow-status-top strong{color:#20252c;font-size:17px;font-weight:900;overflow-wrap:anywhere}
+.workflow-status-badge{padding:7px 10px;border-radius:99px;background:#fff0cf;color:#856000;font-size:9px;font-weight:900;white-space:nowrap}
+.workflow-status-badge.is-ready{background:#e4f5eb;color:#167044}
+.workflow-progress-copy{margin-top:16px;color:#414a55;font-size:11px}
+.workflow-progress-copy span{color:#c41922;font-weight:800}
+.workflow-progress{height:10px;margin-top:8px;overflow:hidden;border-radius:99px;background:#e9edf2}
+.workflow-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffbd24,#16834a);transition:width .25s ease}
+.workflow-missing-box{margin-top:13px;padding:12px;border:1px solid #f1d8aa;border-radius:11px;background:#fffaf0}
+.workflow-missing-box[hidden]{display:none!important}
+.workflow-missing-box strong{color:#865400;font-size:10px}
+.workflow-missing-box>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.workflow-missing-box span{padding:5px 7px;border:1px solid #f0dfbd;border-radius:7px;background:#fff;color:#5c4a29;font-size:9px;font-weight:800}
+.packing-label-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.packing-label-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #e2e6ec;border-radius:12px;background:#fff}
+.packing-label-card>div:first-child{flex:none;width:74px;height:74px}
+.packing-label-card canvas,.packing-label-card img{width:74px!important;height:74px!important}
+.packing-label-copy{display:grid;gap:4px;min-width:0}
+.packing-label-copy strong{color:#252a32;font-size:10px}
+.packing-label-copy span{color:#66707b;font-size:9px;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .workflow-hero{margin-bottom:12px;padding:15px;border-radius:15px}
+ .workflow-hero h1{font-size:22px}.workflow-hero p{max-width:270px;font-size:10px}
+ .workflow-stage-icon{width:45px;height:45px;border-radius:13px;font-size:14px}
+ .workflow-card{padding:15px;border-radius:15px}
+ .workflow-card-heading{gap:9px;margin-bottom:15px}
+ .workflow-card-heading h2{font-size:15px}.workflow-card-heading p{font-size:10px}
+ .workflow-step{width:34px;height:34px}
+ .workflow-input-row{flex-wrap:wrap}
+ .workflow-input-row input{flex:1 1 100%}
+ .workflow-input-row .workflow-btn{flex:1;min-width:0}
+ .workflow-pda-row{flex-wrap:wrap}
+ .workflow-pda-label{width:100%}
+ .workflow-pda-row input{flex:1 1 100%}
+ .workflow-pda-row .workflow-btn{flex:1}
+ .workflow-form-grid{grid-template-columns:1fr;gap:10px}
+ .workflow-upload-box{align-items:flex-start;flex-direction:column}
+ .workflow-upload-actions{width:100%}
+ .workflow-upload-actions .workflow-btn{flex:1}
+ .packing-label-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .packing-label-card{align-items:flex-start;flex-direction:column}
+ .workflow-status-top strong{font-size:14px}
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
@@ -808,7 +910,7 @@ body.page-scanner .scanner-panel .save{min-height:48px;border-radius:12px;box-sh
 <div class="nav-brand"><img class="nav-brand-logo" src="./assets/sany-logo.jpg" alt="SANY"><span class="nav-brand-copy"><small>WAREHOUSE &amp; DISTRIBUTION</small></span></div>
 <div class="nav-section-label">WORKSPACE</div>
 <button class="nav-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMobileNav()" title="Buka menu">☰ <span>Menu</span></button>
-<button class="nav-item active" data-page="dashboard">Dashboard</button><button class="nav-item" data-page="scanner">Rekap Surat Jalan</button><button class="nav-item" data-page="shipping">Bukti Pengiriman</button><button class="nav-item" data-page="monitoring">Delivery Pending Monitoring</button><button class="nav-item" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option></select></label>
+<button class="nav-item active" data-page="dashboard">Dashboard</button><button class="nav-item" data-page="scanner">Rekap Surat Jalan</button><button class="nav-item" data-page="packing">Packing</button><button class="nav-item" data-page="dispatch">Shipping</button><button class="nav-item" data-page="shipping">Bukti Pengiriman</button><button class="nav-item" data-page="monitoring">Delivery Pending Monitoring</button><button class="nav-item" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option></select></label>
 <button class="pwa-install-button" id="pwaInstallButton" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="install-icon" aria-hidden="true">↓</span><span class="install-label">Install App</span></button>
 </nav>
 <header class="hero">
@@ -874,6 +976,45 @@ body.page-scanner .scanner-panel .save{min-height:48px;border-radius:12px;box-sh
  <button type="button" class="shipping-method-change" id="shippingMethodChange" onclick="toggleShippingMethodPicker()"><span class="shipping-method-change-icon" aria-hidden="true">⇄</span><span class="shipping-method-change-label">Pilih jalur lain</span><span class="shipping-method-change-chevron" aria-hidden="true">⌄</span></button>
 </section>
 
+<section class="workflow-page" id="packingWorkflowPage" hidden>
+ <div class="workflow-hero workflow-hero-packing"><div><span class="workflow-kicker">SANY WAREHOUSE &amp; DISTRIBUTION</span><h1>PACKING</h1><p>Scan DO, catat jumlah koli setelah selesai packing, unggah foto, lalu buat label unik setiap koli.</p></div><span class="workflow-stage-icon" aria-hidden="true">01</span></div>
+ <section class="workflow-card">
+  <div class="workflow-card-heading"><span class="workflow-step">1</span><div><h2>Data Packing</h2><p>Jumlah koli ditetapkan setelah barang selesai dipacking.</p></div></div>
+  <label class="workflow-label" for="packingDoInput">Nomor DO</label>
+  <div class="workflow-input-row"><input id="packingDoInput" type="text" placeholder="Scan atau masukkan Nomor DO" autocomplete="off"><button class="workflow-btn workflow-btn-dark" type="button" onclick="startWorkflowCamera('packing')">▣ Scan DO</button><button class="workflow-btn workflow-btn-light" type="button" onclick="checkPackingDO()">Cek DO</button></div>
+  <div class="workflow-camera" id="packingCameraBox" hidden><div id="packingReader"></div><button class="workflow-btn workflow-btn-light" type="button" onclick="stopWorkflowCamera()">Tutup Kamera</button></div>
+  <div class="workflow-pda-row"><span class="workflow-pda-label">Scanner PDA</span><input id="packingPdaInput" type="text" inputmode="none" autocomplete="off" placeholder="Aktifkan PDA lalu scan DO"><button class="workflow-btn workflow-btn-dark" type="button" onclick="activateWorkflowPda('packing')">Aktifkan PDA</button></div>
+  <div class="workflow-form-grid">
+   <div><label class="workflow-label" for="packingPackageCount">Jumlah koli setelah packing *</label><input id="packingPackageCount" type="number" min="1" max="200" inputmode="numeric" placeholder="Contoh: 3"></div>
+   <div><label class="workflow-label" for="packingOperator">Petugas packing</label><input id="packingOperator" type="text" placeholder="Nama petugas (opsional)"></div>
+  </div>
+  <div class="workflow-upload-box"><div><strong>Foto Bukti Packing *</strong><small>Minimal 1 foto, maksimal 15 foto untuk satu DO.</small></div><div class="workflow-upload-actions"><label class="workflow-btn workflow-btn-light">▣ Ambil Foto<input id="packingCameraInput" type="file" accept="image/*" capture="environment"></label><label class="workflow-btn workflow-btn-light">▧ Pilih Galeri<input id="packingGalleryInput" type="file" accept="image/*" multiple></label></div></div>
+  <div class="workflow-photo-count" id="packingPhotoCount">0 foto dipilih</div><div class="workflow-photo-preview" id="packingPhotoPreview"></div>
+  <button class="workflow-btn workflow-btn-red workflow-save" id="savePackingButton" type="button" onclick="savePackingRecord()">SIMPAN &amp; SELESAIKAN PACKING</button>
+  <div class="workflow-notice" id="packingNotice" role="status" aria-live="polite"></div>
+ </section>
+ <section class="workflow-card" id="packingLabelsCard" hidden>
+  <div class="workflow-card-heading"><span class="workflow-step workflow-step-done">✓</span><div><h2 id="packingResultTitle">Finish Packing</h2><p id="packingResultSummary"></p></div><button class="workflow-btn workflow-btn-dark" type="button" onclick="printPackageLabels()">Cetak Label Koli</button></div>
+  <div class="packing-label-grid" id="packingLabelGrid"></div>
+ </section>
+</section>
+<section class="workflow-page" id="dispatchWorkflowPage" hidden>
+ <div class="workflow-hero workflow-hero-shipping"><div><span class="workflow-kicker">SANY WAREHOUSE &amp; DISTRIBUTION</span><h1>SHIPPING</h1><p>Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.</p></div><span class="workflow-stage-icon" aria-hidden="true">02</span></div>
+ <section class="workflow-card">
+  <div class="workflow-card-heading"><span class="workflow-step workflow-step-blue">1</span><div><h2>Scan Koli untuk Shipping</h2><p>Scan label yang menempel pada barang, bukan DO pada dokumen.</p></div></div>
+  <label class="workflow-label" for="shippingPackageInput">Barcode Package ID</label>
+  <div class="workflow-input-row"><input id="shippingPackageInput" type="text" autocomplete="off" placeholder="Scan QR/barcode koli atau masukkan Package ID"><button class="workflow-btn workflow-btn-blue" type="button" onclick="startWorkflowCamera('dispatch')">▣ Scan Koli</button><button class="workflow-btn workflow-btn-dark" type="button" onclick="activateWorkflowPda('dispatch')">Aktifkan PDA</button></div>
+  <div class="workflow-camera" id="dispatchCameraBox" hidden><div id="dispatchReader"></div><button class="workflow-btn workflow-btn-light" type="button" onclick="stopWorkflowCamera()">Tutup Kamera</button></div>
+  <div class="workflow-shipping-operator"><label class="workflow-label" for="shippingOperator">Petugas Shipping (opsional)</label><input id="shippingOperator" type="text" placeholder="Nama petugas"></div>
+  <div class="workflow-notice" id="dispatchNotice" role="status" aria-live="polite">Siap menerima scan barcode koli.</div>
+  <div class="workflow-status-card" id="dispatchStatusCard" hidden>
+   <div class="workflow-status-top"><div><small>Nomor DO</small><strong id="dispatchDoNumber">—</strong></div><span id="dispatchStatusBadge" class="workflow-status-badge">—</span></div>
+   <div class="workflow-progress-copy"><strong id="dispatchPackageProgress">0 / 0 koli discan</strong><span id="dispatchRemaining">—</span></div>
+   <div class="workflow-progress"><span id="dispatchProgressBar"></span></div>
+   <div class="workflow-missing-box" id="dispatchMissingBox" hidden><strong>Koli belum ditemukan</strong><div id="dispatchMissingList"></div></div>
+  </div>
+ </section>
+</section>
 <section class="scanner-recap-banner">
  <div class="scanner-recap-copy"><span class="scanner-recap-kicker">SANY WAREHOUSE &amp; DISTRIBUTION</span><h1>Rekap Surat Jalan</h1><p>Catat dan rekap nomor surat jalan dengan pemindaian kamera atau PDA.</p></div>
  <div class="scanner-recap-limit"><span aria-hidden="true">▦</span><strong>MAKS. 200 DO</strong><small>DALAM SATU BATCH</small></div>
@@ -1488,7 +1629,7 @@ function postPayload(data,preserveAction=false){
  if(!validateEndpoint())return false;
  try{
   if(activeScannerMode==="shipping"&&!preserveAction){const map={submitBatch:"submitShippingBatch",getStats:"getShippingStats",getInitialData:"getShippingInitialData",checkDO:"checkShippingDO"};if(map[data.action])data.action=map[data.action]}
-  data.requestId="sany-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+  data.requestId=data.requestId||"sany-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
   $("payload").value=JSON.stringify(data);$("backendForm").submit();return true;
  }catch(err){console.error("Gagal mengirim payload:",err);return false}
 }
@@ -1655,6 +1796,7 @@ window.addEventListener("message",event=>{
  const result=message&&message.__sanyScanner?message.result:message;
  if(!result||typeof result.success!=="boolean")return;
  const rawAction=result.action;
+ if(["getWorkflowStatus","savePacking","scanShippingPackage"].includes(rawAction)){handleWorkflowResponse(result,message&&message.requestId||"");return}
  if(rawAction==="getStats"||rawAction==="getShippingStats"){
   const source=rawAction==="getStats"?"scanner":"shipping";
   if(statsInFlight&&dashboardStatsPending[source]){
@@ -1824,8 +1966,228 @@ function switchScannerMode(mode){
  setPage(mode);
  requestStats()
 }
-function setPage(name){const mobileNav=document.querySelector(".app-nav");if(mobileNav)mobileNav.classList.remove("nav-expanded");const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping");document.body.classList.add("page-"+name,"page-transitioning");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});clearTimeout(pageTransitionTimer);pageTransitionTimer=setTimeout(()=>document.body.classList.remove("page-transitioning"),260);if(name==="monitoring")loadMonitoring();if(name==="dashboard")loadMonitoring(true);}
-document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="scanner"||b.dataset.page==="shipping")switchScannerMode(b.dataset.page);else setPage(b.dataset.page)}));
+function setPage(name){if(name!=="packing"&&name!=="dispatch")stopWorkflowCamera();const mobileNav=document.querySelector(".app-nav");if(mobileNav)mobileNav.classList.remove("nav-expanded");const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch");document.body.classList.add("page-"+name,"page-transitioning");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});clearTimeout(pageTransitionTimer);pageTransitionTimer=setTimeout(()=>document.body.classList.remove("page-transitioning"),260);if(name==="monitoring")loadMonitoring();if(name==="dashboard")loadMonitoring(true);}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="scanner"||b.dataset.page==="shipping")switchScannerMode(b.dataset.page);else if(b.dataset.page==="packing"||b.dataset.page==="dispatch")enterWorkflowPage(b.dataset.page);else setPage(b.dataset.page)}));
+<script>
+let packingPhotos=[];
+let workflowPendingRequest=null;
+let workflowCameras={packing:null,dispatch:null};
+let workflowActiveCamera="";
+let workflowCameraGeneration=0;
+let workflowLastPackageCode="";
+let workflowLastPackageAt=0;
+
+function requestWorkflowAction(action,payload){
+ if(workflowPendingRequest){setWorkflowNotice(action==="savePacking"?"packingNotice":"dispatchNotice","Sedang memproses permintaan sebelumnya.","warning");return false}
+ const requestId="sany-workflow-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+ payload.action=action;payload.requestId=requestId;
+ workflowPendingRequest={action:action,requestId:requestId};
+ const button=$(action==="savePacking"?"savePackingButton":null);
+ if(button)button.disabled=true;
+ if(!postPayload(payload,true)){
+  workflowPendingRequest=null;if(button)button.disabled=false;
+  setWorkflowNotice(action==="savePacking"?"packingNotice":"dispatchNotice","Gagal mengirim permintaan. Periksa koneksi dan URL Apps Script.","error");
+  return false;
+ }
+ return true;
+}
+function setWorkflowNotice(id,message,state){
+ const el=$(id);if(!el)return;
+ el.textContent=message||"";el.className="workflow-notice"+(state?" is-"+state:"");
+}
+function workflowOperator(id){return String($(id)?.value||"").trim()}
+function currentUiLang(){return localStorage.getItem(LANG_STORAGE_KEY)||"id"}
+function applyWorkflowLanguage(){if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())}
+
+async function startWorkflowCamera(kind){
+ const page=kind==="packing"?"packing":"dispatch";
+ if(typeof Html5Qrcode==="undefined"){setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice","Library pemindai belum dimuat. Periksa koneksi internet.","error");return}
+ if(workflowActiveCamera===kind){return}
+ const generation=++workflowCameraGeneration;
+ await stopWorkflowCamera(false);
+ if(generation!==workflowCameraGeneration)return;
+ const box=$(kind==="packing"?"packingCameraBox":"dispatchCameraBox"),readerId=kind==="packing"?"packingReader":"dispatchReader";
+ if(box)box.hidden=false;
+ try{
+  if(!workflowCameras[kind])workflowCameras[kind]=new Html5Qrcode(readerId,{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13],verbose:false});
+  const scanner=workflowCameras[kind];
+  const config={fps:12,qrbox:(w,h)=>({width:Math.max(140,Math.floor(w*.78)),height:Math.max(120,Math.floor(h*.5))}),disableFlip:false,videoConstraints:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}};
+  const onScan=async text=>{
+   const code=String(text||"").trim();if(!code)return;
+   if(kind==="packing"){
+    $("packingDoInput").value=normalizeDO(code);
+    setWorkflowNotice("packingNotice","DO "+normalizeDO(code)+" terbaca. Isi jumlah koli dan foto packing.","success");
+    await stopWorkflowCamera();
+   }else{
+    const norm=normalizeDO(code),now=Date.now();
+    if(norm===workflowLastPackageCode&&now-workflowLastPackageAt<2600)return;
+    workflowLastPackageCode=norm;workflowLastPackageAt=now;
+    recordWarehousePackageScan(norm);
+   }
+  };
+  try{await scanner.start({facingMode:"environment"},config,onScan,()=>{})}
+  catch(first){
+   const cameras=await Html5Qrcode.getCameras();if(!cameras.length)throw first;
+   const back=cameras.slice().reverse().find(c=>/back|rear|environment|belakang|world/i.test(c.label||""))||cameras[cameras.length-1];
+   await scanner.start(back.id,config,onScan,()=>{});
+  }
+  if(generation!==workflowCameraGeneration){await stopWorkflowCamera();return}
+  workflowActiveCamera=kind;
+  setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice",kind==="packing"?"Kamera aktif. Arahkan ke barcode DO.":"Kamera aktif. Arahkan ke label koli.","success");
+ }catch(err){
+  if(box)box.hidden=true;
+  workflowActiveCamera="";
+  setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice","Kamera gagal dibuka. Periksa izin kamera dan koneksi HTTPS, atau gunakan PDA.","error");
+ }
+}
+async function stopWorkflowCamera(invalidate=true){
+ if(invalidate)workflowCameraGeneration++;
+ const kind=workflowActiveCamera;
+ if(!kind)return;
+ const scanner=workflowCameras[kind];
+ workflowActiveCamera="";
+ try{if(scanner&&scanner.isScanning)await scanner.stop()}catch(err){console.warn("Kamera workflow:",err)}
+ try{if(scanner)await scanner.clear()}catch(err){}
+ const box=$(kind==="packing"?"packingCameraBox":"dispatchCameraBox");if(box)box.hidden=true;
+}
+function activateWorkflowPda(kind){
+ const input=$(kind==="packing"?"packingPdaInput":"shippingPackageInput");
+ if(!input)return;input.focus({preventScroll:true});
+ setWorkflowNotice(kind==="packing"?"packingNotice":"dispatchNotice","PDA aktif. Scan barcode "+(kind==="packing"?"DO.":"koli."),"success");
+}
+$("packingPdaInput").addEventListener("keydown",event=>{
+ if(event.key!=="Enter")return;event.preventDefault();
+ const code=normalizeDO(event.currentTarget.value);event.currentTarget.value="";
+ if(!code)return;$("packingDoInput").value=code;
+ setWorkflowNotice("packingNotice","DO "+code+" terbaca dari PDA. Isi jumlah koli dan foto packing.","success");
+});
+$("shippingPackageInput").addEventListener("keydown",event=>{
+ if(event.key!=="Enter")return;event.preventDefault();
+ const code=event.currentTarget.value.trim();event.currentTarget.value="";
+ if(code)recordWarehousePackageScan(code);
+});
+$("packingDoInput").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();checkPackingDO()}});
+$("packingCameraInput").addEventListener("change",async event=>{await addPackingPhotos(event.target.files);event.target.value=""});
+$("packingGalleryInput").addEventListener("change",async event=>{await addPackingPhotos(event.target.files);event.target.value=""});
+
+async function addPackingPhotos(fileList){
+ const files=Array.from(fileList||[]);if(!files.length)return;
+ const remaining=15-packingPhotos.length;if(remaining<=0){setWorkflowNotice("packingNotice","Maksimal 15 foto packing per DO.","error");return}
+ setWorkflowNotice("packingNotice","Memproses foto packing...","");
+ try{
+  for(const file of files.slice(0,remaining)){
+   if(!file.type.startsWith("image/"))continue;
+   const data=await compressPhoto(file,null);packingPhotos.push({name:file.name,data:data});
+  }
+  renderPackingPhotos();setWorkflowNotice("packingNotice",packingPhotos.length+" foto siap disimpan bersama DO.","success");
+ }catch(err){setWorkflowNotice("packingNotice",err.message||"Foto gagal diproses.","error")}
+}
+function renderPackingPhotos(){
+ const preview=$("packingPhotoPreview");if(!preview)return;
+ preview.innerHTML="";$("packingPhotoCount").textContent=packingPhotos.length+" foto dipilih";
+ packingPhotos.forEach((photo,index)=>{
+  const card=document.createElement("div");card.className="workflow-photo-card";
+  const img=document.createElement("img");img.src=photo.data;img.alt="Foto packing "+(index+1);
+  const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.title="Hapus foto";remove.onclick=()=>{packingPhotos.splice(index,1);renderPackingPhotos()};
+  card.append(img,remove);preview.appendChild(card);
+ });
+}
+function checkPackingDO(){
+ const doNumber=normalizeDO($("packingDoInput").value);
+ if(!doNumber){setWorkflowNotice("packingNotice","Scan atau masukkan Nomor DO terlebih dahulu.","error");$("packingDoInput").focus();return}
+ $("packingDoInput").value=doNumber;
+ requestWorkflowAction("getWorkflowStatus",{doNumber:doNumber});
+}
+function savePackingRecord(){
+ const doNumber=normalizeDO($("packingDoInput").value),count=Number($("packingPackageCount").value);
+ if(!doNumber){setWorkflowNotice("packingNotice","Nomor DO wajib diisi.","error");$("packingDoInput").focus();return}
+ if(!Number.isInteger(count)||count<1||count>200){setWorkflowNotice("packingNotice","Jumlah koli harus antara 1 dan 200.","error");$("packingPackageCount").focus();return}
+ if(!packingPhotos.length){setWorkflowNotice("packingNotice","Minimal satu foto Bukti Packing wajib ditambahkan.","error");$("packingCameraInput").closest(".workflow-card").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(!confirm("Selesaikan packing DO "+doNumber+" dengan "+count+" koli dan "+packingPhotos.length+" foto?"))return;
+ requestWorkflowAction("savePacking",{doNumber:doNumber,packageCount:count,photos:packingPhotos.map(photo=>photo.data),operator:workflowOperator("packingOperator")});
+ setWorkflowNotice("packingNotice","Menyimpan data packing dan membuat label koli...","");
+}
+async function recordWarehousePackageScan(packageId){
+ const code=String(packageId||"").trim().replace(/\s+/g,"").toUpperCase();if(!code)return;
+ $("dispatchStatusCard").hidden=false;
+ setWorkflowNotice("dispatchNotice","Memeriksa barcode koli "+code+"...","");
+ requestWorkflowAction("scanShippingPackage",{packageId:code,operator:workflowOperator("shippingOperator")});
+}
+function renderWorkflowStatus(record){
+ if(!record||!record.found)return;
+ $("dispatchStatusCard").hidden=false;$("dispatchDoNumber").textContent=record.doNumber||"—";
+ const expected=Number(record.expectedPackages)||0,scanned=Number(record.scannedPackages)||0;
+ $("dispatchPackageProgress").textContent=scanned+" / "+expected+" koli discan";
+ const remaining=Math.max(0,expected-scanned);
+ $("dispatchRemaining").textContent=remaining?("Kurang "+remaining+" koli"):"Lengkap";
+ $("dispatchProgressBar").style.width=(expected?Math.min(100,scanned/expected*100):0)+"%";
+ const badge=$("dispatchStatusBadge");badge.textContent=record.status||"—";badge.classList.toggle("is-ready",record.status==="Ready to Ship"||record.status==="Already Shipped");
+ const missing=Array.isArray(record.missingPackageIds)?record.missingPackageIds:[];
+ const missingBox=$("dispatchMissingBox"),missingList=$("dispatchMissingList");missingBox.hidden=!missing.length;missingList.innerHTML="";
+ missing.forEach(id=>{const tag=document.createElement("span");tag.textContent=id;missingList.appendChild(tag)});
+ applyWorkflowLanguage();
+}
+function renderPackingRecord(record){
+ const card=$("packingLabelsCard");
+ if(!record||!record.found){card.hidden=true;return}
+ card.hidden=false;$("packingResultTitle").textContent=record.status||"Finish Packing";
+ $("packingResultSummary").textContent=record.doNumber+" • "+record.expectedPackages+" koli • "+(record.photoUrls||[]).length+" foto";
+ renderPackageLabels(record.packageIds||[]);
+ applyWorkflowLanguage();
+}
+function renderPackageLabels(ids){
+ const grid=$("packingLabelGrid");grid.innerHTML="";
+ (ids||[]).forEach((id,index)=>{
+  const card=document.createElement("div");card.className="packing-label-card";
+  const qr=document.createElement("div");qr.className="package-qr";
+  const copy=document.createElement("div");copy.className="packing-label-copy";
+  const title=document.createElement("strong");title.textContent="KOLI "+String(index+1).padStart(2,"0");
+  const code=document.createElement("span");code.textContent=id;
+  copy.append(title,code);card.append(qr,copy);grid.appendChild(card);
+  if(window.QRCode)new QRCode(qr,{text:id,width:148,height:148,correctLevel:QRCode.CorrectLevel.M});
+  else qr.textContent=id;
+ });
+}
+function printPackageLabels(){
+ const cards=[...document.querySelectorAll(".packing-label-card")];
+ if(!cards.length){setWorkflowNotice("packingNotice","Belum ada label untuk dicetak.","error");return}
+ const win=window.open("","_blank","width=900,height=700");if(!win){setWorkflowNotice("packingNotice","Izinkan pop-up browser untuk mencetak label koli.","error");return}
+ const labels=cards.map(card=>{
+  const canvas=card.querySelector("canvas"),img=card.querySelector("img"),src=canvas?canvas.toDataURL("image/png"):(img?img.src:"");
+  const title=card.querySelector("strong").textContent,code=card.querySelector(".packing-label-copy span").textContent;
+  return '<article class="label"><img src="'+src+'"><b>'+title+'</b><small>'+code+'</small></article>'
+ }).join("");
+ win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};</script></body></html>');
+ win.document.close();
+}
+function workflowStatusForNotice(record){
+ if(record.duplicate)return {message:"Scan duplikat. Koli ini sudah tercatat sebelumnya.",state:"warning"};
+ if(record.unknown)return {message:record.message||"Barcode koli tidak ditemukan.",state:"error"};
+ if(record.status==="Ready to Ship")return {message:"Lengkap: semua "+record.expectedPackages+" koli DO "+record.doNumber+" sudah discan. Ready to Ship.",state:"success"};
+ return {message:"DO "+record.doNumber+": "+record.scannedPackages+" dari "+record.expectedPackages+" koli. Masih kurang "+Math.max(0,record.expectedPackages-record.scannedPackages)+".",state:"warning"};
+}
+function handleWorkflowResponse(result,requestId){
+ const pending=workflowPendingRequest;if(!pending||pending.requestId!==requestId)return;
+ workflowPendingRequest=null;const saveButton=$("savePackingButton");if(saveButton)saveButton.disabled=false;
+ if(!result.success){setWorkflowNotice(pending.action==="savePacking"||pending.action==="getWorkflowStatus"?"packingNotice":"dispatchNotice",result.message||"Permintaan gagal.","error");return}
+ if(pending.action==="savePacking"){
+  packingPhotos=[];renderPackingPhotos();renderPackingRecord(Object.assign({found:true},result));
+  setWorkflowNotice("packingNotice",result.message||"Packing selesai dan label koli siap dicetak.","success");
+ }else if(pending.action==="getWorkflowStatus"){
+  if(!result.found){$("packingLabelsCard").hidden=true;setWorkflowNotice("packingNotice","DO belum memiliki catatan packing. Lanjutkan proses packing.","");return}
+  renderPackingRecord(result);setWorkflowNotice("packingNotice","Data packing ditemukan: "+result.expectedPackages+" koli, status "+result.status+".","success");
+ }else if(pending.action==="scanShippingPackage"){
+  if(result.found)renderWorkflowStatus(result);
+  const notice=workflowStatusForNotice(result);setWorkflowNotice("dispatchNotice",notice.message,notice.state);
+  if(!result.duplicate&&!result.unknown&&result.packageId)playScanTone("success");
+ }
+}
+function enterWorkflowPage(name){
+ stopScanner();setPage(name);
+ if(name==="packing"){$("packingDoInput").focus({preventScroll:true})}
+ if(name==="dispatch"){$("shippingPackageInput").focus({preventScroll:true})}
+}
+</script>
 function monitoringRequest(payload){return new Promise((resolve,reject)=>{if(monitoringWaiter){reject(new Error("Permintaan monitoring sedang berjalan."));return}if(!postPayload(payload)){reject(new Error("Gagal mengirim permintaan ke Apps Script."));return}const timer=setTimeout(()=>{monitoringWaiter=null;reject(new Error("Apps Script belum merespons. Pastikan endpoint monitoring sudah dipasang."))},20000);monitoringWaiter={resolve,reject,timer}})}
 window.addEventListener("message",event=>{let m=event.data;if(typeof m==="string"){try{m=JSON.parse(m)}catch(e){return}}const r=m&&m.__sanyScanner?m.result:m;if(!r||!["getMonitoring","saveMonitoring"].includes(r.action))return;if(!monitoringWaiter)return;clearTimeout(monitoringWaiter.timer);const w=monitoringWaiter;monitoringWaiter=null;w.resolve(r)});
 function monitorNotice(msg){$("monitorNotice").textContent=msg||""}
@@ -2049,6 +2411,35 @@ Object.assign(LANG_TEXT.zh,{
  "Catat dan rekap nomor surat jalan dengan pemindaian kamera atau PDA.":"使用相机或PDA扫描并汇总送货单编号。",
  "MAKS. 200 DO":"最多200个DO",
  "DALAM SATU BATCH":"每批次"
+});
+Object.assign(LANG_TEXT.en,{
+ "Packing":"Packing","Shipping":"Shipping","Bukti Pengiriman":"Delivery Proof",
+ "SANY WAREHOUSE & DISTRIBUTION":"SANY WAREHOUSE & DISTRIBUTION",
+ "PACKING":"PACKING","Scan DO, catat jumlah koli setelah selesai packing, unggah foto, lalu buat label unik setiap koli.":"Scan the DO, enter the final package count after packing, upload photos, then create a unique label for each package.",
+ "Data Packing":"Packing Details","Jumlah koli ditetapkan setelah barang selesai dipacking.":"Enter the package count after packing is complete.",
+ "Nomor DO":"DO Number","Scan atau masukkan Nomor DO":"Scan or enter the DO number","Scan DO":"Scan DO","Cek DO":"Check DO","Tutup Kamera":"Close Camera",
+ "Jumlah koli setelah packing *":"Packages after packing *","Contoh: 3":"Example: 3","Petugas packing":"Packing operator","Nama petugas (opsional)":"Operator name (optional)",
+ "Foto Bukti Packing *":"Packing Proof Photos *","Minimal 1 foto, maksimal 15 foto untuk satu DO.":"At least 1 photo, maximum 15 photos per DO.",
+ "Ambil Foto":"Take Photo","Pilih Galeri":"Choose Gallery","foto dipilih":"photos selected","SIMPAN & SELESAIKAN PACKING":"SAVE & FINISH PACKING","Cetak Label Koli":"Print Package Labels","Finish Packing":"Finish Packing",
+ "Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.":"Scan the unique barcode on every package. The DO is ready to ship after all packed packages are matched.",
+ "Scan Koli untuk Shipping":"Scan Packages for Shipping","Scan label yang menempel pada barang, bukan DO pada dokumen.":"Scan the label attached to the goods, not the DO on the document.",
+ "Barcode Package ID":"Package ID Barcode","Scan QR/barcode koli atau masukkan Package ID":"Scan a package QR/barcode or enter the Package ID",
+ "Aktifkan PDA":"Activate PDA","Petugas Shipping (opsional)":"Shipping operator (optional)","Nama petugas":"Operator name",
+ "Siap menerima scan barcode koli.":"Ready to scan package barcodes.","Nomor DO":"DO Number","0 / 0 koli discan":"0 / 0 packages scanned","Koli belum ditemukan":"Packages not scanned yet"
+});
+Object.assign(LANG_TEXT.zh,{
+ "Packing":"包装","Shipping":"发运核对","Bukti Pengiriman":"发货凭证",
+ "PACKING":"包装","Scan DO, catat jumlah koli setelah selesai packing, unggah foto, lalu buat label unik setiap koli.":"扫描DO，包装完成后填写件数并上传照片，然后为每件生成唯一标签。",
+ "Data Packing":"包装信息","Jumlah koli ditetapkan setelah barang selesai dipacking.":"包装完成后填写最终件数。",
+ "Nomor DO":"DO编号","Scan atau masukkan Nomor DO":"扫描或输入DO编号","Scan DO":"扫描DO","Cek DO":"查询DO","Tutup Kamera":"关闭相机",
+ "Jumlah koli setelah packing *":"包装后件数 *","Contoh: 3":"例如：3","Petugas packing":"包装人员","Nama petugas (opsional)":"人员姓名（可选）",
+ "Foto Bukti Packing *":"包装照片 *","Minimal 1 foto, maksimal 15 foto untuk satu DO.":"每个DO至少1张照片，最多15张。",
+ "Ambil Foto":"拍照","Pilih Galeri":"选择相册","foto dipilih":"张照片已选择","SIMPAN & SELESAIKAN PACKING":"保存并完成包装","Cetak Label Koli":"打印包裹标签","Finish Packing":"包装完成",
+ "Scan barcode unik pada setiap koli. DO siap dikirim setelah seluruh koli packing berhasil dicocokkan.":"扫描每件货物上的唯一条码。所有包装件核对完成后，DO即可发运。",
+ "Scan Koli untuk Shipping":"扫描发运包裹","Scan label yang menempel pada barang, bukan DO pada dokumen.":"扫描货物上的标签，不要扫描单据上的DO。",
+ "Barcode Package ID":"包裹条码","Scan QR/barcode koli atau masukkan Package ID":"扫描包裹二维码/条码或输入包裹编号",
+ "Aktifkan PDA":"启用PDA","Petugas Shipping (opsional)":"发运人员（可选）","Nama petugas":"人员姓名",
+ "Siap menerima scan barcode koli.":"准备扫描包裹条码。","0 / 0 koli discan":"已扫描0 / 0件","Koli belum ditemukan":"尚未扫描的包裹"
 });
 function applyUiLanguage(lang){
  lang=LANG_TEXT[lang]?lang:"id";document.documentElement.lang=lang==="zh"?"zh-CN":lang;
