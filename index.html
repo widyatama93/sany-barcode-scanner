@@ -1190,6 +1190,115 @@ body.page-dashboard #warehouseFlowPanel{display:block;width:min(1180px,100%);mar
   .nav-item,.pwa-install-button{transition:none!important}
 }
 </style>
+<style id="sany-dashboard-pipeline-style">
+#warehouseFlowPanel{display:none!important}
+#dashboardPipelinePanel{display:none}
+body.page-dashboard #dashboardPipelinePanel{display:block;width:min(1180px,100%);margin:18px auto 24px;padding:22px;border:1px solid #e2e6ec;border-top:4px solid #d71920;border-radius:19px;background:linear-gradient(180deg,#fff 0%,#fcfcfd 100%);box-shadow:0 12px 30px rgba(20,25,35,.06)}
+.wdp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:17px}
+.wdp-kicker{display:block;margin:0 0 5px;color:#d71920;font-size:9px;font-weight:900;letter-spacing:1.25px}
+.wdp-head h2{margin:0;color:#1c2229;font-size:21px;line-height:1.2;font-weight:900;letter-spacing:-.35px}
+.wdp-head p{margin:6px 0 0;color:#727b86;font-size:11px;line-height:1.45}
+.wdp-head-actions{display:flex;align-items:center;gap:8px;flex:none}
+.wdp-updated{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #d9eadf;border-radius:30px;background:#f3fbf6;color:#197143;font-size:9px;font-weight:800;white-space:nowrap}
+.wdp-updated i{width:7px;height:7px;border-radius:50%;background:#20a05a;box-shadow:0 0 0 3px rgba(32,160,90,.12)}
+.wdp-refresh{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 10px;border:1px solid #e0e3e8;border-radius:9px;background:#fff;color:#333a43;font-size:10px;font-weight:800}
+.wdp-refresh:hover{border-color:#d71920;color:#d71920}
+.wdp-stage-panel,.wdp-exceptions,.wdp-detail{min-width:0;border:1px solid #e4e7ed;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(20,25,35,.035)}
+.wdp-stage-panel{padding:15px 15px 13px}
+.wdp-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.wdp-section-head h3,.wdp-box-head h3{margin:0;color:#20252c;font-size:12px;font-weight:900}
+.wdp-section-head small{color:#818995;font-size:10px}
+.wdp-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wdp-stage{position:relative;min-width:0;text-align:center;padding:0 6px}
+.wdp-stage:not(:last-child):after{position:absolute;content:"";height:2px;left:calc(50% + 22px);right:calc(-50% + 22px);top:17px;background:#e0e3e8}
+.wdp-stage.is-complete:not(:last-child):after{background:#d87a7e}
+.wdp-stage-icon{position:relative;z-index:1;display:grid;place-items:center;width:35px;height:35px;margin:0 auto 7px;border:1px solid #e2e5ea;border-radius:11px;background:#f7f8fa;color:#9299a3;font-size:15px}
+.wdp-stage.is-complete .wdp-stage-icon{border-color:#d6eadf;background:#f0f9f3;color:#198754}
+.wdp-stage.is-current .wdp-stage-icon{border-color:#d71920;background:#d71920;color:#fff;box-shadow:0 4px 11px rgba(215,25,32,.2)}
+.wdp-stage-name{display:block;min-height:26px;color:#3b424c;font-size:9px;font-weight:850;line-height:1.25}
+.wdp-stage-count{display:inline-flex;align-items:baseline;gap:3px;margin-top:4px;color:#20252c;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.wdp-stage-count small{color:#858c96;font-size:9px;font-weight:700}
+.wdp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:11px 0 15px}
+.wdp-summary-item{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 11px;border:1px solid #e4e7ed;border-radius:11px;background:#fff}
+.wdp-summary-icon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#fff0f1;color:#d71920;font-size:14px}
+.wdp-summary-text small{display:block;color:#77808b;font-size:9px}
+.wdp-summary-text strong{display:block;margin-top:1px;color:#20252c;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.wdp-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:12px;align-items:start}
+.wdp-exceptions,.wdp-detail{padding:14px}
+.wdp-box-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.wdp-box-head p{margin:4px 0 0;color:#818995;font-size:10px}
+.wdp-count-badge{padding:5px 7px;border-radius:20px;background:#fff2e6;color:#9b4a0a;font-size:9px;font-weight:900;white-space:nowrap}
+.wdp-search{display:flex;align-items:center;gap:7px;margin-bottom:7px;padding:0 10px;border:1px solid #e0e4ea;border-radius:8px;background:#f8f9fb;color:#7a838e}
+.wdp-search input{width:100%;min-width:0;height:35px;border:0;outline:none;background:transparent;color:#20252c;font-size:11px}
+.wdp-search input:focus{box-shadow:none}
+.wdp-case-head,.wdp-case{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(130px,1.2fr) minmax(115px,auto) 56px;align-items:center;gap:7px}
+.wdp-case-head{padding:5px 7px;color:#8b929d;font-size:8px;font-weight:900;letter-spacing:.55px;text-transform:uppercase}
+.wdp-case{padding:9px 7px;border-bottom:1px solid #edf0f3;border-radius:8px}
+.wdp-case:last-child{border-bottom:0}
+.wdp-case.is-selected{background:#fff9e5}
+.wdp-do{color:#20252c;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums}
+.wdp-issue{color:#727b86;font-size:9px;line-height:1.3}
+.wdp-status{display:inline-flex;width:max-content;max-width:100%;padding:5px 7px;border-radius:20px;background:#fff1e6;color:#94500f;font-size:8px;font-weight:900;white-space:nowrap}
+.wdp-status.status-incomplete{background:#fff0f0;color:#a90f16}
+.wdp-status.status-ready{background:#edf5ff;color:#155ba9}
+.wdp-status.status-finish{background:#f1f2f4;color:#505864}
+.wdp-open{padding:5px 7px;border:1px solid #e0e4ea;border-radius:7px;background:#fff;color:#303740;font-size:9px;font-weight:850;white-space:nowrap}
+.wdp-open:hover{border-color:#d71920;color:#d71920}
+.wdp-empty{padding:18px 8px;text-align:center;color:#78818d;font-size:10px}
+.wdp-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+.wdp-detail-top small{display:block;color:#818995;font-size:9px}
+.wdp-detail-top strong{display:block;margin-top:3px;color:#1c2229;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.wdp-detail-status{padding:5px 7px;border-radius:20px;background:#fff1e6;color:#94500f;font-size:8px;font-weight:900;text-align:right}
+.wdp-packages{padding:10px;border-radius:10px;background:#f6f7f9}
+.wdp-package-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;color:#65707d;font-size:10px}
+.wdp-package-head strong{color:#20252c;font-size:11px;font-weight:900}
+.wdp-progress{height:7px;overflow:hidden;border-radius:10px;background:#e1e4e9}
+.wdp-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d71920,#ee7277);transition:width .2s ease}
+.wdp-missing{display:flex;align-items:center;gap:6px;margin-top:8px;color:#8b4717;font-size:9px}
+.wdp-missing-list{display:flex;flex-wrap:wrap;gap:4px}
+.wdp-missing-chip{padding:3px 6px;border-radius:6px;background:#fff0e4;color:#8b4717;font-weight:850}
+.wdp-history-title{margin:13px 0 7px;color:#343b45;font-size:10px;font-weight:900}
+.wdp-history{display:grid}
+.wdp-event{position:relative;display:grid;grid-template-columns:15px minmax(0,1fr) auto;gap:6px;align-items:start;min-height:27px;color:#818995;font-size:9px}
+.wdp-event:not(:last-child):before{position:absolute;content:"";left:6px;top:13px;bottom:-2px;width:1px;background:#e2e5ea}
+.wdp-event-dot{position:relative;z-index:1;display:grid;place-items:center;width:13px;height:13px;border:1px solid #bfc5cd;border-radius:50%;background:#fff;font-size:8px}
+.wdp-event.done .wdp-event-dot{border-color:#198754;background:#198754;color:#fff}
+.wdp-event.current{color:#20252c;font-weight:900}
+.wdp-event.current .wdp-event-dot{border-color:#d71920;background:#d71920;color:#fff}
+.wdp-event time{color:#9299a3;font-size:8px;white-space:nowrap}
+.wdp-message{margin:9px 0 0;color:#78818d;font-size:10px}
+.wdp-message.is-error{color:#b4232c}
+.wdp-note{margin:11px 1px 0;color:#8b929d;font-size:9px}
+@media(max-width:760px){
+ body.page-dashboard #dashboardPipelinePanel{margin:12px auto 18px;padding:14px;border-radius:15px}
+ .wdp-head{align-items:flex-start;flex-direction:column;gap:10px}
+ .wdp-head-actions{width:100%;justify-content:space-between}
+ .wdp-head h2{font-size:18px}
+ .wdp-stage-panel{padding:12px 9px}
+ .wdp-section-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .wdp-stages{grid-template-columns:1fr}
+ .wdp-stage{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 2px;text-align:left}
+ .wdp-stage:not(:last-child):after{left:19px;right:auto;top:34px;bottom:-5px;width:2px;height:auto}
+ .wdp-stage-icon{grid-row:1/3;width:33px;height:33px;margin:0}
+ .wdp-stage-name{min-height:0;font-size:10px}
+ .wdp-stage-count{grid-column:3;grid-row:1/3;margin:0}
+ .wdp-summary{grid-template-columns:1fr;gap:6px;margin:9px 0 12px}
+ .wdp-summary-item{padding:8px 10px}
+ .wdp-lower{grid-template-columns:1fr;gap:9px}
+ .wdp-exceptions,.wdp-detail{padding:12px}
+ .wdp-case-head{display:none}
+ .wdp-case{grid-template-columns:minmax(80px,.8fr) minmax(0,1.2fr) 56px;gap:5px;padding:8px 4px}
+ .wdp-status{grid-column:1/3;grid-row:2;max-width:none}
+ .wdp-open{grid-column:3;grid-row:1/3}
+}
+@media(max-width:380px){
+ body.page-dashboard #dashboardPipelinePanel{padding:11px}
+ .wdp-case{grid-template-columns:minmax(75px,.75fr) minmax(0,1.25fr) 52px}
+ .wdp-do{font-size:9px}
+ .wdp-open{padding:5px}
+}
+@media(prefers-reduced-motion:reduce){#dashboardPipelinePanel *{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
@@ -1251,7 +1360,44 @@ body.page-dashboard #warehouseFlowPanel{display:block;width:min(1180px,100%);mar
  <div class="warehouse-flow-lookup"><div class="warehouse-flow-lookup-copy"><strong>Cek status satu DO</strong><span>Hasil berasal dari data alur Packing dan Shipping yang sama.</span></div><div class="warehouse-flow-controls"><input id="dashboardWorkflowDo" type="text" autocomplete="off" placeholder="Nomor DO untuk dicek"><button id="dashboardWorkflowCheck" class="warehouse-flow-check" type="button" onclick="checkDashboardWorkflowStatus()">Cek Status</button></div></div>
  <div id="dashboardWorkflowNotice" class="warehouse-flow-notice" role="status" aria-live="polite">Masukkan Nomor DO untuk melihat tahap prosesnya.</div>
  <div id="dashboardWorkflowResult" class="warehouse-flow-result" hidden><div class="warehouse-flow-result-top"><div><small>STATUS DO</small><strong id="dashboardWorkflowStatus">—</strong></div><span id="dashboardWorkflowDoNumber"></span></div><div id="dashboardWorkflowProgressWrap" class="warehouse-flow-progress-wrap" hidden><div><strong id="dashboardWorkflowProgress">0 / 0 koli</strong><span id="dashboardWorkflowRemaining"></span></div><div class="warehouse-flow-progress"><i id="dashboardWorkflowProgressBar"></i></div></div><div id="dashboardWorkflowMissing" class="warehouse-flow-missing" hidden><strong>Label koli belum ditemukan</strong><div id="dashboardWorkflowMissingList"></div></div><button type="button" class="warehouse-flow-open" onclick="document.querySelector('.nav-item[data-page=&quot;dispatch&quot;]').click()">Buka Menu Shipping <span>→</span></button></div>
-</section><section id="monitoringPanel" class="panel monitoring-panel">
+</section><section id="dashboardPipelinePanel" aria-labelledby="dashboardPipelineTitle">
+ <header class="wdp-head">
+  <div><span class="wdp-kicker">PACKING → SHIPPING → BUKTI PENGIRIMAN</span><h2 id="dashboardPipelineTitle">Alur dan Kendala Pengiriman</h2><p>Pantau perjalanan DO, cocokkan koli, dan tangani bukti pengiriman yang belum tercatat.</p></div>
+  <div class="wdp-head-actions"><span class="wdp-updated"><i></i><span id="dashboardPipelineUpdated">Menyiapkan data…</span></span><button class="wdp-refresh" id="dashboardPipelineRefresh" type="button">↻ Perbarui</button></div>
+ </header>
+ <section class="wdp-stage-panel" aria-labelledby="dashboardPipelineStagesTitle">
+  <div class="wdp-section-head"><h3 id="dashboardPipelineStagesTitle">Status alur pengiriman</h3><small><span id="dashboardPipelineTotal">—</span> DO tercatat di alur Packing dan Shipping</small></div>
+  <div class="wdp-stages" role="list" aria-label="Jumlah DO pada setiap tahap">
+   <div class="wdp-stage" data-stage="Packing" role="listitem"><span class="wdp-stage-icon">▤</span><span class="wdp-stage-name">Packing</span><span class="wdp-stage-count"><b data-stage-count="packing">—</b><small>DO</small></span></div>
+   <div class="wdp-stage" data-stage="Finish Packing" role="listitem"><span class="wdp-stage-icon">✓</span><span class="wdp-stage-name">Finish Packing</span><span class="wdp-stage-count"><b data-stage-count="finishPacking">—</b><small>DO</small></span></div>
+   <div class="wdp-stage" data-stage="Shipping Incomplete" role="listitem"><span class="wdp-stage-icon">!</span><span class="wdp-stage-name">Shipping Incomplete</span><span class="wdp-stage-count"><b data-stage-count="shippingIncomplete">—</b><small>DO</small></span></div>
+   <div class="wdp-stage" data-stage="Ready to Ship" role="listitem"><span class="wdp-stage-icon">→</span><span class="wdp-stage-name">Ready to Ship</span><span class="wdp-stage-count"><b data-stage-count="readyToShip">—</b><small>DO</small></span></div>
+   <div class="wdp-stage" data-stage="Already Shipped" role="listitem"><span class="wdp-stage-icon">▣</span><span class="wdp-stage-name">Already Shipped</span><span class="wdp-stage-count"><b data-stage-count="alreadyShipped">—</b><small>DO</small></span></div>
+  </div>
+ </section>
+ <section class="wdp-summary" aria-label="Ringkasan tindak lanjut">
+  <div class="wdp-summary-item"><span class="wdp-summary-icon">!</span><span class="wdp-summary-text"><small>Perlu tindak lanjut</small><strong id="dashboardPipelineAttention">— DO</strong></span></div>
+  <div class="wdp-summary-item"><span class="wdp-summary-icon">□</span><span class="wdp-summary-text"><small>Selisih label koli</small><strong id="dashboardPipelineMismatch">— DO</strong></span></div>
+  <div class="wdp-summary-item"><span class="wdp-summary-icon">▧</span><span class="wdp-summary-text"><small>Menunggu bukti pengiriman</small><strong id="dashboardPipelineProofPending">— DO</strong></span></div>
+ </section>
+ <div class="wdp-lower">
+  <section class="wdp-exceptions" aria-labelledby="dashboardPipelineExceptionsTitle">
+   <div class="wdp-box-head"><div><h3 id="dashboardPipelineExceptionsTitle">Perlu tindak lanjut</h3><p>DO tertahan atau masih menunggu penyelesaian tahap</p></div><span class="wdp-count-badge" id="dashboardPipelineExceptionCount">— DO</span></div>
+   <label class="wdp-search"><span aria-hidden="true">⌕</span><input id="dashboardPipelineSearch" type="search" placeholder="Cari DO atau kendala · Enter untuk cek DO lain" aria-label="Cari DO atau kendala"></label>
+   <div class="wdp-case-head" aria-hidden="true"><span>Nomor DO</span><span>Kendala</span><span>Status</span><span></span></div>
+   <div id="dashboardPipelineCases" aria-live="polite"><div class="wdp-empty">Memuat status dari Apps Script…</div></div>
+   <div id="dashboardPipelineMessage" class="wdp-message" role="status" aria-live="polite"></div>
+  </section>
+  <aside class="wdp-detail" aria-label="Rincian status DO terpilih">
+   <div class="wdp-box-head"><div><h3>Rincian perjalanan DO</h3><p>Jumlah koli dan waktu perubahan status</p></div></div>
+   <div class="wdp-detail-top"><div><small>Nomor DO</small><strong id="dashboardPipelineDo">Pilih DO</strong></div><span class="wdp-detail-status" id="dashboardPipelineStatus">—</span></div>
+   <div class="wdp-packages"><div class="wdp-package-head"><span>Label koli dipindai</span><strong id="dashboardPipelinePackageCount">— / —</strong></div><div class="wdp-progress" role="progressbar" aria-label="Jumlah label koli yang sudah dipindai"><i id="dashboardPipelineProgress"></i></div><div class="wdp-missing" id="dashboardPipelineMissing" hidden><span>Belum ditemukan:</span><span class="wdp-missing-list" id="dashboardPipelineMissingList"></span></div></div>
+   <h4 class="wdp-history-title">Riwayat status</h4><div class="wdp-history" id="dashboardPipelineHistory"><div class="wdp-empty">Pilih satu DO untuk melihat riwayatnya.</div></div>
+  </aside>
+ </div>
+ <p class="wdp-note">Status DO ini menggunakan data alur Warehouse yang sama dengan menu Packing dan Shipping.</p>
+</section>
+<section id="monitoringPanel" class="panel monitoring-panel">
 <div class="panel-head"><h2 class="section-title">DELIVERY PENDING MONITORING</h2><button class="btn btn-dark" type="button" onclick="loadMonitoring()">↻ REFRESH</button></div>
 <div class="monitor-toolbar"><input id="monitorSearch" type="search" placeholder="Cari SO, DO, Company, PIC..." aria-label="Cari monitoring"><select id="monitorStatus"><option value="">Semua status</option><option>Pending</option><option>Ready to Ship</option><option>Shipped</option></select><button class="btn btn-red" type="button" onclick="openMonitorForm()">+ Tambah Monitoring</button></div>
 <div id="monitorNotice" class="monitor-notice" role="status"></div>
@@ -2897,5 +3043,92 @@ document.addEventListener("DOMContentLoaded",()=>{if(typeof LANG_TEXT==="undefin
  Object.assign(LANG_TEXT.zh,{"Alur Status Pengiriman":"发货状态流程","Ikuti status DO secara berurutan dari mulai packing hingga bukti pengiriman tersimpan.":"按顺序跟踪DO，从包装开始直到保存发货凭证。","TERHUBUNG KE STATUS DO":"已连接DO状态","DO dipindai dan pekerjaan packing dimulai.":"扫描DO并开始包装。","Jumlah koli dan foto packing disimpan.":"已保存件数和包装照片。","Masih ada label koli yang belum dipindai.":"仍有包裹标签尚未扫描。","Semua label koli unik sudah dipindai.":"所有唯一包裹标签均已扫描。","Bukti pengiriman DO sudah disimpan.":"已保存该DO的发货凭证。","Cek status satu DO":"查询单个DO状态","Hasil berasal dari data alur Packing dan Shipping yang sama.":"结果来自相同的包装和发运流程数据。","Nomor DO untuk dicek":"待查询的DO编号","Cek Status":"查询状态","Masukkan Nomor DO untuk melihat tahap prosesnya.":"输入DO编号以查看处理阶段。","Nomor DO untuk dicek":"待查询的DO编号","STATUS DO":"DO状态","koli dipindai":"件已扫描","Kurang ":"缺少","Semua koli lengkap":"所有包裹已完成","Label koli belum ditemukan":"未找到的包裹标签","Buka Menu Shipping":"打开Shipping","Masukkan Nomor DO terlebih dahulu.":"请先输入DO编号。","Memeriksa status DO ":"正在查询DO状态 ","Belum ada respons dari Apps Script. Coba cek kembali beberapa saat lagi.":"Apps Script尚未响应，请稍后重试。","Gagal mengirim permintaan. Periksa koneksi Apps Script.":"无法发送请求，请检查Apps Script连接。","Tunggu proses sebelumnya selesai, lalu cek kembali.":"请等待当前请求完成后再查询。","DO belum ditemukan pada alur Packing.":"在包装流程中未找到DO。","Status tidak dapat dimuat.":"无法加载状态。","Shipping belum lengkap. Periksa label koli yang masih kurang.":"发运尚未完成，请检查缺少的包裹标签。","Status DO berhasil diperbarui.":"DO状态已更新。"});
  const language=localStorage.getItem(LANG_STORAGE_KEY)||"id";if(typeof applyUiLanguage==="function")applyUiLanguage(language)
 });
-</script></body>
+</script><script>
+(function(){
+ const root=document.getElementById("dashboardPipelinePanel");if(!root)return;
+ const langPack={
+  en:{"Alur dan Kendala Pengiriman":"Delivery Flow and Exceptions","Pantau perjalanan DO, cocokkan koli, dan tangani bukti pengiriman yang belum tercatat.":"Track DO progress, reconcile packages, and follow up on missing delivery proof.","Menyiapkan data…":"Loading data…","Status alur pengiriman":"Delivery workflow status","DO tercatat di alur Packing dan Shipping":"DOs recorded in Packing and Shipping","Perlu tindak lanjut":"Needs attention","Selisih label koli":"Package label mismatch","Menunggu bukti pengiriman":"Awaiting delivery proof","DO tertahan atau masih menunggu penyelesaian tahap":"DOs delayed or waiting for a stage to be completed","Cari DO atau kendala · Enter untuk cek DO lain":"Search DO or issue · press Enter to check another DO","Cari DO atau kendala":"Search DO or issue","Nomor DO":"DO number","Kendala":"Issue","Status":"Status","Rincian perjalanan DO":"DO journey details","Jumlah koli dan waktu perubahan status":"Package count and status timestamps","Label koli dipindai":"Package labels scanned","Belum ditemukan:":"Not found:","Riwayat status":"Status history","Pilih DO":"Select a DO","Pilih satu DO untuk melihat riwayatnya.":"Select a DO to view its history.","Memuat status dari Apps Script…":"Loading status from Apps Script…","Tidak ada DO aktif yang perlu ditindaklanjuti.":"No active DOs need follow-up.","Tidak ada yang cocok di daftar kendala. Tekan Enter untuk mencari nomor DO ini.":"No matching exception found. Press Enter to look up this DO number.","Tidak ada DO atau kendala yang cocok.":"No matching DO or issue.","DO belum tercatat pada alur Warehouse.":"This DO has not been recorded in the Warehouse workflow.","Gagal memuat ringkasan status. Periksa deployment Apps Script.":"Unable to load workflow summary. Check the Apps Script deployment.","Memeriksa status DO…":"Checking DO status…","Status DO ditemukan.":"DO status found.","Ringkasan diperbarui":"Summary updated","Packing":"Packing","Finish Packing":"Finish Packing","Shipping Incomplete":"Shipping Incomplete","Ready to Ship":"Ready to Ship","Already Shipped":"Already Shipped","Packing dimulai":"Packing started","Packing selesai":"Packing completed","Pemindaian label koli":"Package label scanning","Siap dikirim":"Ready to ship","Bukti pengiriman tersimpan":"Delivery proof saved","Menunggu pemindaian label koli oleh Shipping":"Waiting for Shipping to scan package labels","Bukti pengiriman belum tercatat":"Delivery proof has not been recorded","Packing belum diselesaikan":"Packing has not been completed","Tertahan":"Delayed","Memproses":"In progress","DO":"DO"},
+  zh:{"Alur dan Kendala Pengiriman":"发货流程与异常","Pantau perjalanan DO, cocokkan koli, dan tangani bukti pengiriman yang belum tercatat.":"跟踪 DO 进度、核对包件，并处理尚未记录的送货凭证。","Menyiapkan data…":"正在加载数据…","Status alur pengiriman":"发货流程状态","DO tercatat di alur Packing dan Shipping":"已记录在包装与发货流程中的 DO","Perlu tindak lanjut":"需要跟进","Selisih label koli":"包件标签不匹配","Menunggu bukti pengiriman":"等待送货凭证","DO tertahan atau masih menunggu penyelesaian tahap":"已延迟或仍待完成流程的 DO","Cari DO atau kendala · Enter untuk cek DO lain":"搜索 DO 或问题 · 按 Enter 查询其他 DO","Cari DO atau kendala":"搜索 DO 或问题","Nomor DO":"DO 编号","Kendala":"问题","Status":"状态","Rincian perjalanan DO":"DO 流程详情","Jumlah koli dan waktu perubahan status":"包件数量和状态时间","Label koli dipindai":"已扫描包件标签","Belum ditemukan:":"尚未找到：","Riwayat status":"状态记录","Pilih DO":"选择 DO","Pilih satu DO untuk melihat riwayatnya.":"选择一个 DO 查看其记录。","Memuat status dari Apps Script…":"正在从 Apps Script 加载状态…","Tidak ada DO aktif yang perlu ditindaklanjuti.":"没有需要跟进的活动 DO。","Tidak ada yang cocok di daftar kendala. Tekan Enter untuk mencari nomor DO ini.":"没有匹配的异常记录。按 Enter 查询此 DO 编号。","Tidak ada DO atau kendala yang cocok.":"没有匹配的 DO 或问题。","DO belum tercatat pada alur Warehouse.":"此 DO 尚未记录在仓库流程中。","Gagal memuat ringkasan status. Periksa deployment Apps Script.":"无法加载流程摘要。请检查 Apps Script 部署。","Memeriksa status DO…":"正在查询 DO 状态…","Status DO ditemukan.":"已找到 DO 状态。","Ringkasan diperbarui":"摘要已更新","Packing":"包装中","Finish Packing":"包装完成","Shipping Incomplete":"发货未完成","Ready to Ship":"准备发货","Already Shipped":"已发货","Packing dimulai":"开始包装","Packing selesai":"包装完成","Pemindaian label koli":"扫描包件标签","Siap dikirim":"准备发货","Bukti pengiriman tersimpan":"送货凭证已保存","Menunggu pemindaian label koli oleh Shipping":"等待发货人员扫描包件标签","Bukti pengiriman belum tercatat":"尚未记录送货凭证","Packing belum diselesaikan":"包装尚未完成","Tertahan":"已延迟","Memproses":"处理中","DO":"DO"}
+ };
+ const t=function(value){const lang=typeof currentUiLang==="function"?currentUiLang():(localStorage.getItem(LANG_STORAGE_KEY)||"id");return (langPack[lang]&&langPack[lang][value])||value};
+ const state={records:[],selected:null,counts:null,requestId:"",lookupId:"",timer:0,lookupTimer:0};
+ const $=id=>document.getElementById(id);
+ function message(text,error){$("dashboardPipelineMessage").textContent=text||"";$("dashboardPipelineMessage").classList.toggle("is-error",!!error)}
+ function fmtTime(value){if(!value)return "—";const date=new Date(value);if(isNaN(date.getTime()))return "—";return new Intl.DateTimeFormat(currentUiLang()==="zh"?"zh-CN":currentUiLang()==="en"?"en-GB":"id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(date)}
+ function normalizeStatus(record){const status=String(record.status||"").trim();if(Number(record.expectedPackages)>0&&Number(record.scannedPackages)>0&&Number(record.scannedPackages)<Number(record.expectedPackages)&&status!=="Already Shipped")return "Shipping Incomplete";return status}
+ function stageIndex(status){return status==="Packing"?0:status==="Finish Packing"?1:status==="Shipping Incomplete"?2:status==="Ready to Ship"?3:status==="Already Shipped"?4:-1}
+ function issue(record){if(record.issue)return record.issue;const status=normalizeStatus(record);if(status==="Shipping Incomplete")return "Kurang "+Math.max(0,Number(record.expectedPackages)-Number(record.scannedPackages))+" dari "+Number(record.expectedPackages)+" label koli";if(status==="Ready to Ship")return "Bukti pengiriman belum tercatat";if(status==="Finish Packing")return "Menunggu pemindaian label koli oleh Shipping";if(status==="Packing")return "Packing belum diselesaikan";return "Perlu pemeriksaan status DO"}
+ function statusClass(status){return status==="Shipping Incomplete"?"status-incomplete":status==="Ready to Ship"?"status-ready":status==="Finish Packing"?"status-finish":""}
+ function setCounts(counts){const keys=["packing","finishPacking","shippingIncomplete","readyToShip","alreadyShipped"];keys.forEach(key=>root.querySelector('[data-stage-count="'+key+'"]').textContent=Number(counts[key])||0);$("dashboardPipelineTotal").textContent=Number(counts.total)||0;$("dashboardPipelineAttention").textContent=(Number(counts.needsAttention)||0)+" "+t("DO");$("dashboardPipelineMismatch").textContent=(Number(counts.packageMismatch)||0)+" "+t("DO");$("dashboardPipelineProofPending").textContent=(Number(counts.proofPending)||0)+" "+t("DO");$("dashboardPipelineExceptionCount").textContent=state.records.length+" "+t("DO")}
+ function selectRecord(record){state.selected=record;renderDetail(record);renderCases($("dashboardPipelineSearch").value)}
+ function renderDetail(record){
+  if(!record){$("dashboardPipelineDo").textContent=t("Pilih DO");$("dashboardPipelineStatus").textContent="—";$("dashboardPipelinePackageCount").textContent="— / —";$("dashboardPipelineProgress").style.width="0%";$("dashboardPipelineMissing").hidden=true;$("dashboardPipelineHistory").innerHTML='<div class="wdp-empty">'+t("Pilih satu DO untuk melihat riwayatnya.")+'</div>';return}
+  const status=normalizeStatus(record),expected=Number(record.expectedPackages)||0,scanned=Number(record.scannedPackages)||0,index=stageIndex(status);
+  $("dashboardPipelineDo").textContent=record.doNumber||"—";$("dashboardPipelineStatus").textContent=t(status||"—");$("dashboardPipelineStatus").className="wdp-detail-status "+statusClass(status);
+  $("dashboardPipelinePackageCount").textContent=scanned+" / "+expected;$("dashboardPipelineProgress").style.width=(expected?Math.min(100,scanned/expected*100):0)+"%";
+  const progress=$("dashboardPipelineProgress").parentElement;progress.setAttribute("aria-valuenow",String(scanned));progress.setAttribute("aria-valuemax",String(expected));
+  const missing=Array.isArray(record.missingPackageIds)?record.missingPackageIds:[];$("dashboardPipelineMissing").hidden=!missing.length;$("dashboardPipelineMissingList").replaceChildren();
+  missing.slice(0,20).forEach(id=>{const chip=document.createElement("span");chip.className="wdp-missing-chip";chip.textContent=String(id);$("dashboardPipelineMissingList").appendChild(chip)});
+  const items=[["Packing dimulai",status==="Packing"?record.packedAt:""],["Packing selesai",status==="Packing"?"":record.packedAt],["Pemindaian label koli",record.lastShippingScanAt],["Siap dikirim",index>=3?record.lastShippingScanAt:""],["Bukti pengiriman tersimpan",record.shippedAt]];
+  $("dashboardPipelineHistory").replaceChildren();
+  items.forEach((item,i)=>{const row=document.createElement("div");row.className="wdp-event"+(i<index?" done":i===index?" current":"");const dot=document.createElement("span");dot.className="wdp-event-dot";dot.textContent=i<index?"✓":i===index?"•":String(i+1);const label=document.createElement("span");label.textContent=t(item[0]);const time=document.createElement("time");time.textContent=fmtTime(item[1]);row.append(dot,label,time);$("dashboardPipelineHistory").appendChild(row)});
+ }
+ function renderCases(query){
+  const q=String(query||"").trim().toLowerCase(),filtered=state.records.filter(r=>[r.doNumber,issue(r),normalizeStatus(r)].join(" ").toLowerCase().includes(q));
+  const box=$("dashboardPipelineCases");box.replaceChildren();
+  if(!filtered.length){const empty=document.createElement("div");empty.className="wdp-empty";empty.textContent=q?t("Tidak ada yang cocok di daftar kendala. Tekan Enter untuk mencari nomor DO ini."):t("Tidak ada DO aktif yang perlu ditindaklanjuti.");box.appendChild(empty);return}
+  filtered.forEach(record=>{const status=normalizeStatus(record),row=document.createElement("div");row.className="wdp-case"+(state.selected&&state.selected.doNumber===record.doNumber?" is-selected":"");
+   const doCell=document.createElement("strong");doCell.className="wdp-do";doCell.textContent=record.doNumber;
+   const issueCell=document.createElement("span");issueCell.className="wdp-issue";issueCell.textContent=t(issue(record));
+   const badge=document.createElement("span");badge.className="wdp-status "+statusClass(status);badge.textContent=t(status);
+   const button=document.createElement("button");button.className="wdp-open";button.type="button";button.textContent="Lihat";button.setAttribute("data-wdp-open",record.doNumber);
+   row.append(doCell,issueCell,badge,button);box.appendChild(row);
+  });
+ }
+ function requestDashboard(){
+  if(state.requestId)return;
+  if(typeof postPayload!=="function"){message(t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true);return}
+  if((typeof monitoringWaiter!=="undefined"&&monitoringWaiter)||(typeof workflowPendingRequest!=="undefined"&&workflowPendingRequest)||(typeof saving!=="undefined"&&saving)||(typeof statsInFlight!=="undefined"&&statsInFlight)){setTimeout(requestDashboard,600);return}
+  const id="sany-flow-dashboard-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);state.requestId=id;message(t("Memuat status dari Apps Script…"));
+  if(!postPayload({action:"getWorkflowDashboard",requestId:id},true)){state.requestId="";message(t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true);return}
+  clearTimeout(state.timer);state.timer=setTimeout(()=>{if(state.requestId!==id)return;state.requestId="";message(t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true)},20000);
+ }
+ function requestLookup(doNumber){
+  if(state.lookupId||!doNumber)return;const id="sany-flow-lookup-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);state.lookupId=id;message(t("Memeriksa status DO…"));
+  if(!postPayload({action:"getWorkflowStatus",doNumber:doNumber,requestId:id},true)){state.lookupId="";message(t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true);return}
+  clearTimeout(state.lookupTimer);state.lookupTimer=setTimeout(()=>{if(state.lookupId!==id)return;state.lookupId="";message(t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true)},20000);
+ }
+ function handleMessage(event){
+  let m=event.data;if(typeof m==="string"){try{m=JSON.parse(m)}catch(e){return}}
+  const result=m&&m.__sanyScanner?m.result:m;if(!result)return;
+  const responseId=m&&m.requestId||result.requestId||"";
+  if(result.action==="getWorkflowDashboard"&&state.requestId&&responseId===state.requestId){
+   clearTimeout(state.timer);state.requestId="";
+   if(!result.success){message(result.message||t("Gagal memuat ringkasan status. Periksa deployment Apps Script."),true);return}
+   state.counts=result.counts||{};state.records=Array.isArray(result.records)?result.records:[];
+   setCounts(state.counts);$("dashboardPipelineUpdated").textContent=t("Ringkasan diperbarui")+" · "+fmtTime(result.updatedAt);
+   if(!state.selected&&state.records.length)state.selected=state.records[0];
+   if(state.selected&&!state.records.some(r=>r.doNumber===state.selected.doNumber)&&!state.lookupId)state.selected=null;
+   renderDetail(state.selected);renderCases($("dashboardPipelineSearch").value);message("");
+   return;
+  }
+  if(result.action==="getWorkflowStatus"&&state.lookupId&&responseId===state.lookupId){
+   clearTimeout(state.lookupTimer);state.lookupId="";
+   if(result.success&&result.found){state.selected=result;renderDetail(result);renderCases($("dashboardPipelineSearch").value);message(t("Status DO ditemukan."));}
+   else message(result.message||t("DO belum tercatat pada alur Warehouse."),true);
+  }
+ }
+ window.addEventListener("message",handleMessage);
+ $("dashboardPipelineRefresh").addEventListener("click",requestDashboard);
+ $("dashboardPipelineSearch").addEventListener("input",event=>renderCases(event.target.value));
+ $("dashboardPipelineSearch").addEventListener("keydown",event=>{if(event.key!=="Enter")return;event.preventDefault();const q=event.target.value.trim();const selected=state.records.find(r=>String(r.doNumber).toLowerCase()===q.toLowerCase());if(selected){selectRecord(selected);message("");return}if(q)requestLookup(q.replace(/\\s+/g,"").toUpperCase())});
+ $("dashboardPipelineCases").addEventListener("click",event=>{const button=event.target.closest("[data-wdp-open]");if(!button)return;const record=state.records.find(r=>r.doNumber===button.getAttribute("data-wdp-open"));if(record)selectRecord(record)});
+ const language=$("languageSelect");if(language)language.addEventListener("change",()=>{renderDetail(state.selected);renderCases($("dashboardPipelineSearch").value);if(state.counts)setCounts(state.counts)});
+ document.querySelectorAll('.nav-item[data-page="dashboard"]').forEach(button=>button.addEventListener("click",()=>setTimeout(requestDashboard,350)));
+ window.addEventListener("load",()=>setTimeout(requestDashboard,700));
+ const registerTranslations=()=>{if(typeof LANG_TEXT==="undefined")return;Object.assign(LANG_TEXT.en,langPack.en);Object.assign(LANG_TEXT.zh,langPack.zh);if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",registerTranslations,{once:true});else registerTranslations();
+})();
+</script>
+</body>
 </html>
