@@ -1299,6 +1299,157 @@ body.page-dashboard #dashboardPipelinePanel{display:block;width:min(1180px,100%)
 }
 @media(prefers-reduced-motion:reduce){#dashboardPipelinePanel *{transition:none!important}}
 </style>
+<style id="dashboard-premium-redesign">
+/* SANY operations dashboard: clear hierarchy, strong status colors, responsive layout */
+#dashboardPipelinePanel{
+ --wdp-ink:#17191f;--wdp-muted:#707987;--wdp-line:#e6e9ef;--wdp-red:#e30613;--wdp-gold:#ffc629;
+ position:relative;isolation:isolate;margin:28px 0 34px;padding:0;overflow:hidden;
+ border:1px solid #dfe3e9;border-radius:26px;background:#f5f6f8;
+ box-shadow:0 22px 58px rgba(24,31,43,.12),0 3px 10px rgba(24,31,43,.05)
+}
+#dashboardPipelinePanel:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#e30613 0 34%,#ffc629 34% 36%,#22252b 36% 100%)}
+#dashboardPipelinePanel .wdp-head{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;
+ min-height:190px;padding:34px 38px;color:#fff;overflow:hidden;
+ background:radial-gradient(ellipse at 90% 8%,rgba(255,198,41,.18),transparent 24%),linear-gradient(112deg,#191b20 0%,#252931 68%,#3b4048 100%)
+}
+#dashboardPipelinePanel .wdp-head:after{content:"";position:absolute;right:-30px;top:-155px;width:390px;height:390px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 62px rgba(255,255,255,.025),0 0 0 100px rgba(255,255,255,.018);pointer-events:none}
+#dashboardPipelinePanel .wdp-head>div:first-child{position:relative;z-index:1;max-width:740px}
+#dashboardPipelinePanel .wdp-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:13px;color:#ffd34d;font-size:10px;font-weight:900;letter-spacing:2px}
+#dashboardPipelinePanel .wdp-kicker:before{content:"";width:23px;height:3px;border-radius:3px;background:#e30613}
+#dashboardPipelinePanel .wdp-head h2{margin:0;color:#fff;font-size:clamp(25px,3.2vw,38px);line-height:1.08;font-weight:900;letter-spacing:-.8px}
+#dashboardPipelinePanel .wdp-head p{margin:11px 0 0;color:#cbd0d8;font-size:13px;line-height:1.65;max-width:590px}
+#dashboardPipelinePanel .wdp-head-actions{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#dashboardPipelinePanel .wdp-updated{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.08);color:#e7e9ed;font-size:11px;white-space:nowrap;backdrop-filter:blur(8px)}
+#dashboardPipelinePanel .wdp-updated i{width:7px;height:7px;border-radius:50%;background:#5ee19a;box-shadow:0 0 0 4px rgba(94,225,154,.13)}
+#dashboardPipelinePanel .wdp-refresh{border:0;border-radius:12px;padding:12px 16px;background:#e30613;color:#fff;font-weight:850;font-size:12px;box-shadow:0 7px 18px rgba(227,6,19,.3);transition:.2s}
+#dashboardPipelinePanel .wdp-refresh:hover{background:#bc0010;transform:translateY(-1px);box-shadow:0 10px 22px rgba(227,6,19,.35)}
+#dashboardPipelinePanel .wdp-stage-panel{margin:22px 24px 0;padding:22px 22px 24px;border:1px solid var(--wdp-line);border-radius:20px;background:linear-gradient(145deg,#fff,#fafbfc);box-shadow:0 8px 24px rgba(25,32,44,.045)}
+#dashboardPipelinePanel .wdp-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 19px}
+#dashboardPipelinePanel .wdp-section-head h3{margin:0;color:var(--wdp-ink);font-size:17px;font-weight:900;letter-spacing:-.25px}
+#dashboardPipelinePanel .wdp-section-head small{color:var(--wdp-muted);font-size:11px}
+#dashboardPipelinePanel .wdp-section-head small span{color:#17191f;font-weight:900;font-size:15px}
+#dashboardPipelinePanel .wdp-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#dashboardPipelinePanel .wdp-stage{position:relative;display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;gap:7px 11px;min-height:112px;padding:16px 14px;border:1px solid #e7e9ee;border-radius:16px;background:#fff;box-shadow:0 5px 13px rgba(20,28,39,.04);transition:transform .2s,box-shadow .2s,border-color .2s}
+#dashboardPipelinePanel .wdp-stage:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(20,28,39,.09)}
+#dashboardPipelinePanel .wdp-stage-icon{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#f0f1f4;color:#565e69;font-weight:900;font-size:18px}
+#dashboardPipelinePanel .wdp-stage-name{align-self:end;color:#454c57;font-size:11px;font-weight:850;line-height:1.25}
+#dashboardPipelinePanel .wdp-stage-count{display:flex;align-items:baseline;gap:5px}
+#dashboardPipelinePanel .wdp-stage-count b{color:#17191f;font-size:25px;line-height:1;font-weight:950;letter-spacing:-.8px}
+#dashboardPipelinePanel .wdp-stage-count small{color:#8a909a;font-size:10px;font-weight:700}
+#dashboardPipelinePanel .wdp-stage[data-stage="Packing"]{border-top:3px solid #f2a900}
+#dashboardPipelinePanel .wdp-stage[data-stage="Packing"] .wdp-stage-icon{background:#fff4d5;color:#ac7300}
+#dashboardPipelinePanel .wdp-stage[data-stage="Finish Packing"]{border-top:3px solid #21a366}
+#dashboardPipelinePanel .wdp-stage[data-stage="Finish Packing"] .wdp-stage-icon{background:#e8f7ef;color:#16834a}
+#dashboardPipelinePanel .wdp-stage[data-stage="Shipping Incomplete"]{border-top:3px solid #e88a16}
+#dashboardPipelinePanel .wdp-stage[data-stage="Shipping Incomplete"] .wdp-stage-icon{background:#fff2df;color:#bb6500}
+#dashboardPipelinePanel .wdp-stage[data-stage="Ready to Ship"]{border-top:3px solid #2674d9}
+#dashboardPipelinePanel .wdp-stage[data-stage="Ready to Ship"] .wdp-stage-icon{background:#eaf2ff;color:#2467c4}
+#dashboardPipelinePanel .wdp-stage[data-stage="Already Shipped"]{border-top:3px solid #20242b}
+#dashboardPipelinePanel .wdp-stage[data-stage="Already Shipped"] .wdp-stage-icon{background:#eceef1;color:#242830}
+#dashboardPipelinePanel .wdp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 24px 22px}
+#dashboardPipelinePanel .wdp-summary-item{display:flex;align-items:center;gap:13px;min-height:82px;padding:15px 17px;border:1px solid #e8eaf0;border-radius:16px;background:#fff;box-shadow:0 5px 17px rgba(20,28,39,.04)}
+#dashboardPipelinePanel .wdp-summary-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#fff2d8;color:#a96e00;font-size:18px;font-weight:950}
+#dashboardPipelinePanel .wdp-summary-item:nth-child(2) .wdp-summary-icon{background:#fff0e7;color:#d3551c}
+#dashboardPipelinePanel .wdp-summary-item:nth-child(3) .wdp-summary-icon{background:#eaf2ff;color:#286fc7}
+#dashboardPipelinePanel .wdp-summary-text{display:grid;gap:4px}
+#dashboardPipelinePanel .wdp-summary-text small{color:#757d89;font-size:10px;font-weight:750}
+#dashboardPipelinePanel .wdp-summary-text strong{color:#20232a;font-size:18px;font-weight:950}
+#dashboardPipelinePanel .wdp-lower{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,.82fr);gap:16px;margin:0 24px 19px}
+#dashboardPipelinePanel .wdp-exceptions,#dashboardPipelinePanel .wdp-detail{min-width:0;padding:20px;border:1px solid #e5e8ed;border-radius:19px;background:#fff;box-shadow:0 8px 25px rgba(20,28,39,.055)}
+#dashboardPipelinePanel .wdp-box-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+#dashboardPipelinePanel .wdp-box-head h3{margin:0;color:#20232a;font-size:16px;font-weight:900;letter-spacing:-.25px}
+#dashboardPipelinePanel .wdp-box-head p{margin:5px 0 0;color:#7c8490;font-size:11px;line-height:1.45}
+#dashboardPipelinePanel .wdp-count-badge{padding:7px 10px;border:1px solid #ffd5d8;border-radius:99px;background:#fff1f2;color:#c6101c;font-size:10px;font-weight:900;white-space:nowrap}
+#dashboardPipelinePanel .wdp-search{display:flex;align-items:center;gap:10px;height:45px;margin-bottom:14px;padding:0 13px;border:1px solid #e3e6ec;border-radius:12px;background:#f8f9fb;color:#8a919c}
+#dashboardPipelinePanel .wdp-search:focus-within{border-color:#e30613;box-shadow:0 0 0 3px rgba(227,6,19,.08);background:#fff}
+#dashboardPipelinePanel .wdp-search>span{font-size:21px}
+#dashboardPipelinePanel .wdp-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#222;font-size:12px}
+#dashboardPipelinePanel .wdp-case-head,#dashboardPipelinePanel .wdp-case{display:grid;grid-template-columns:minmax(88px,.75fr) minmax(120px,1.45fr) minmax(105px,.85fr) 54px;align-items:center;gap:10px}
+#dashboardPipelinePanel .wdp-case-head{padding:0 11px 8px;color:#9097a1;font-size:9px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}
+#dashboardPipelinePanel .wdp-case{min-height:60px;padding:9px 11px;border-top:1px solid #f0f1f4;transition:background .18s}
+#dashboardPipelinePanel .wdp-case:hover,#dashboardPipelinePanel .wdp-case.is-selected{background:#fff8e7}
+#dashboardPipelinePanel .wdp-do{color:#22252b;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+#dashboardPipelinePanel .wdp-issue{overflow:hidden;color:#69717d;font-size:10px;line-height:1.4;text-overflow:ellipsis}
+#dashboardPipelinePanel .wdp-status{justify-self:start;padding:6px 8px;border-radius:8px;background:#f2f3f5;color:#515862;font-size:9px;font-weight:850;white-space:nowrap}
+#dashboardPipelinePanel .wdp-status-incomplete{background:#fff0df;color:#a85c00}
+#dashboardPipelinePanel .wdp-status-ready{background:#eaf2ff;color:#205eae}
+#dashboardPipelinePanel .wdp-status-finish{background:#e7f7ee;color:#167445}
+#dashboardPipelinePanel .wdp-open{border:1px solid #e5e7eb;border-radius:8px;padding:7px 8px;background:#fff;color:#363b43;font-size:9px;font-weight:850;transition:.18s}
+#dashboardPipelinePanel .wdp-open:hover{border-color:#e30613;background:#e30613;color:#fff}
+#dashboardPipelinePanel .wdp-empty{padding:22px 13px;border:1px dashed #dce0e6;border-radius:12px;background:#fafbfc;color:#818995;text-align:center;font-size:11px;line-height:1.5}
+#dashboardPipelinePanel .wdp-message{min-height:18px;margin-top:9px;color:#318257;font-size:11px}
+#dashboardPipelinePanel .wdp-message.is-error{color:#c8202b}
+#dashboardPipelinePanel .wdp-detail{position:relative;overflow:hidden}
+#dashboardPipelinePanel .wdp-detail:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#e30613,#ffc629)}
+#dashboardPipelinePanel .wdp-detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 15px;padding:16px;border:1px solid #eceef2;border-radius:14px;background:linear-gradient(120deg,#fafbfc,#fff)}
+#dashboardPipelinePanel .wdp-detail-top>div{display:grid;gap:6px;min-width:0}
+#dashboardPipelinePanel .wdp-detail-top small{color:#858c97;font-size:9px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
+#dashboardPipelinePanel .wdp-detail-top strong{overflow-wrap:anywhere;color:#20232a;font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+#dashboardPipelinePanel .wdp-detail-status{padding:7px 10px;border-radius:9px;background:#fff1d5;color:#916200;font-size:10px;font-weight:900;text-align:center}
+#dashboardPipelinePanel .wdp-packages{padding:14px;border:1px solid #eceef2;border-radius:13px;background:#fafbfc}
+#dashboardPipelinePanel .wdp-package-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;color:#68717d;font-size:10px}
+#dashboardPipelinePanel .wdp-package-head strong{color:#20232a;font-size:12px;font-weight:900}
+#dashboardPipelinePanel .wdp-progress{height:8px;overflow:hidden;border-radius:99px;background:#e9ebef}
+#dashboardPipelinePanel .wdp-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e30613,#ffc629);transition:width .35s ease}
+#dashboardPipelinePanel .wdp-missing{display:grid;gap:8px;margin-top:11px;color:#a45c0a;font-size:10px;font-weight:800}
+#dashboardPipelinePanel .wdp-missing-list{display:flex;flex-wrap:wrap;gap:5px}
+#dashboardPipelinePanel .wdp-missing-chip{padding:5px 7px;border:1px solid #f2c897;border-radius:7px;background:#fff7ed;color:#914b00;font-size:9px}
+#dashboardPipelinePanel .wdp-history-title{margin:19px 0 10px;color:#343941;font-size:12px;font-weight:900}
+#dashboardPipelinePanel .wdp-history{display:grid}
+#dashboardPipelinePanel .wdp-event{position:relative;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:39px;color:#9ba1aa;font-size:10px}
+#dashboardPipelinePanel .wdp-event:not(:last-child):after{content:"";position:absolute;left:11px;top:27px;bottom:-11px;width:1px;background:#e5e8ed}
+#dashboardPipelinePanel .wdp-event-dot{z-index:1;display:grid;place-items:center;width:23px;height:23px;border:1px solid #e1e4e9;border-radius:50%;background:#fff;color:#9ba1aa;font-size:9px;font-weight:900}
+#dashboardPipelinePanel .wdp-event.done{color:#5c6874}
+#dashboardPipelinePanel .wdp-event.done .wdp-event-dot{border-color:#bfe6ce;background:#eaf8f0;color:#16834a}
+#dashboardPipelinePanel .wdp-event.current{color:#242831;font-weight:850}
+#dashboardPipelinePanel .wdp-event.current .wdp-event-dot{border-color:#f3c746;background:#fff4ce;color:#a87000}
+#dashboardPipelinePanel .wdp-event time{color:#969da7;font-size:9px;white-space:nowrap}
+#dashboardPipelinePanel .wdp-note{margin:0;padding:0 26px 20px;color:#808792;font-size:10px;line-height:1.5}
+@media(max-width:900px){
+ #dashboardPipelinePanel .wdp-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dashboardPipelinePanel .wdp-lower{grid-template-columns:1fr}
+ #dashboardPipelinePanel .wdp-detail{min-height:0}
+}
+@media(max-width:600px){
+ #dashboardPipelinePanel{margin:20px 0 26px;border-radius:20px}
+ #dashboardPipelinePanel .wdp-head{display:block;min-height:0;padding:27px 20px 22px}
+ #dashboardPipelinePanel .wdp-head:after{right:-210px;top:-170px}
+ #dashboardPipelinePanel .wdp-head h2{font-size:27px}
+ #dashboardPipelinePanel .wdp-head p{font-size:12px}
+ #dashboardPipelinePanel .wdp-head-actions{flex-direction:row;align-items:center;justify-content:space-between;margin-top:18px}
+ #dashboardPipelinePanel .wdp-updated{max-width:70%;overflow:hidden;text-overflow:ellipsis;font-size:9px}
+ #dashboardPipelinePanel .wdp-refresh{padding:10px 12px;font-size:10px;white-space:nowrap}
+ #dashboardPipelinePanel .wdp-stage-panel{margin:13px 12px 0;padding:17px 13px;border-radius:16px}
+ #dashboardPipelinePanel .wdp-section-head{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:14px}
+ #dashboardPipelinePanel .wdp-section-head h3{font-size:15px}
+ #dashboardPipelinePanel .wdp-stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #dashboardPipelinePanel .wdp-stage{min-height:94px;padding:11px 9px;grid-template-columns:34px 1fr;gap:5px 8px;border-radius:13px}
+ #dashboardPipelinePanel .wdp-stage-icon{width:34px;height:34px;border-radius:10px;font-size:15px}
+ #dashboardPipelinePanel .wdp-stage-name{font-size:9px}
+ #dashboardPipelinePanel .wdp-stage-count b{font-size:22px}
+ #dashboardPipelinePanel .wdp-summary{grid-template-columns:1fr;gap:8px;margin:11px 12px 14px}
+ #dashboardPipelinePanel .wdp-summary-item{min-height:64px;padding:10px 13px;border-radius:13px}
+ #dashboardPipelinePanel .wdp-summary-icon{width:35px;height:35px;flex-basis:35px}
+ #dashboardPipelinePanel .wdp-summary-text strong{font-size:16px}
+ #dashboardPipelinePanel .wdp-lower{gap:11px;margin:0 12px 14px}
+ #dashboardPipelinePanel .wdp-exceptions,#dashboardPipelinePanel .wdp-detail{padding:15px 12px;border-radius:15px}
+ #dashboardPipelinePanel .wdp-box-head h3{font-size:14px}
+ #dashboardPipelinePanel .wdp-box-head p{font-size:10px}
+ #dashboardPipelinePanel .wdp-case-head{display:none}
+ #dashboardPipelinePanel .wdp-case{grid-template-columns:minmax(0,1fr) auto;gap:7px 8px;padding:11px 7px}
+ #dashboardPipelinePanel .wdp-do{font-size:12px}
+ #dashboardPipelinePanel .wdp-issue{grid-column:1;grid-row:2;font-size:9px}
+ #dashboardPipelinePanel .wdp-status{grid-column:2;grid-row:1;justify-self:end;font-size:8px}
+ #dashboardPipelinePanel .wdp-open{grid-column:2;grid-row:2;justify-self:end;padding:6px 8px}
+ #dashboardPipelinePanel .wdp-detail-top{align-items:flex-start;flex-direction:column;padding:13px;margin-top:14px}
+ #dashboardPipelinePanel .wdp-detail-top strong{font-size:17px}
+ #dashboardPipelinePanel .wdp-event{grid-template-columns:22px 1fr;gap:7px;font-size:9px}
+ #dashboardPipelinePanel .wdp-event time{grid-column:2;margin-top:-4px;font-size:8px}
+ #dashboardPipelinePanel .wdp-event:not(:last-child):after{left:10px}
+ #dashboardPipelinePanel .wdp-note{padding:0 14px 17px;font-size:9px}
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
