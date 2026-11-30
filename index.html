@@ -1821,6 +1821,7 @@ window.addEventListener("message",event=>{
    const saved=Number(result.totalSaved!==undefined?result.totalSaved:(result.doNumber?1:0));
    const duplicates=Array.isArray(result.duplicates)?result.duplicates:[];
    let messageText=(result.message||saved+" DO berhasil disimpan.");
+   if(Number(result.workflowStatusUpdated)>0)messageText+=" Status workflow diperbarui menjadi Already Shipped untuk "+Number(result.workflowStatusUpdated)+" DO.";
    if(duplicates.length)messageText+=" DO duplikat: "+duplicates.join(", ");
    if(saved>0){
     showStatus("BERHASIL! "+messageText+" Foto batch: "+(Number(result.totalPhotos)||0)+".","ok");
