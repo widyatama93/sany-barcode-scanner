@@ -1591,6 +1591,100 @@ body.page-dashboard #claimDashboardPanel{display:block;width:min(1180px,100%);ma
 @media(max-width:760px){body.page-dashboard #claimDashboardPanel{margin:14px auto 20px;padding:16px;border-radius:17px}.claim-head{display:block}.claim-head-actions{justify-content:space-between;margin-top:14px}.claim-updated{font-size:10px}.claim-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.claim-kpis article{min-height:98px;padding:13px}.claim-kpis article strong{font-size:27px}.claim-units{grid-template-columns:1fr}.claim-unit h4{min-height:0}.claim-category-rows{grid-template-columns:repeat(2,minmax(0,1fr))}.claim-source{align-items:flex-start;flex-wrap:wrap}.claim-source a{margin-left:0}.claim-panel-heading{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){#claimDashboardPanel *{transition:none!important}}
 </style>
+<style id="sany-dashboard-command-center">
+/* Command center refresh: scoped to Dashboard to protect the other menus. */
+body.page-dashboard .hero{min-height:292px;margin-bottom:22px;border-radius:24px;box-shadow:0 20px 46px rgba(15,20,30,.19)}
+body.page-dashboard .hero-copy{max-width:590px}
+body.page-dashboard .hero h1{letter-spacing:-1px}
+body.page-dashboard .hero-tag{border:1px solid rgba(255,201,40,.38);background:rgba(20,24,31,.62);backdrop-filter:blur(8px)}
+body.page-dashboard .dashboard-statistics{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:17px;margin:20px 0 12px}
+body.page-dashboard .dashboard-stat-group{padding:19px;border-radius:20px;box-shadow:0 12px 30px rgba(20,28,45,.065);transition:transform .18s ease,box-shadow .18s ease}
+body.page-dashboard .dashboard-stat-group:hover{transform:translateY(-2px);box-shadow:0 17px 34px rgba(20,28,45,.1)}
+body.page-dashboard .dashboard-stat-card{min-height:112px;border-radius:15px}
+body.page-dashboard .dashboard-stat-card strong{font-size:30px}
+body.page-dashboard .dashboard-stat-foot{font-size:10px}
+body.page-dashboard .stats-bar{min-height:48px;margin:0 0 18px;padding:10px 14px;border:1px solid #303844;border-radius:13px;background:linear-gradient(110deg,#171b24,#252b34);color:#eef1f5;box-shadow:0 8px 18px rgba(20,25,35,.11)}
+body.page-dashboard #statsInfo{color:#c9ced6}
+body.page-dashboard #refreshButton{border:1px solid rgba(255,201,40,.45);border-radius:9px;background:#ffc928;color:#171b24;font-weight:900}
+body.page-dashboard #refreshButton:hover{filter:brightness(1.04);transform:translateY(-1px)}
+body.page-dashboard #dashboardExtra{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:17px;margin:0 0 18px}
+body.page-dashboard #dashboardExtra .dash-box{position:relative;overflow:hidden;padding:20px;border:1px solid #e2e6ed;border-radius:20px;background:linear-gradient(155deg,#fff 0%,#fbfcfe 100%);box-shadow:0 11px 28px rgba(20,28,45,.065)}
+body.page-dashboard #dashboardExtra .dash-box:before{position:absolute;content:"";inset:0 0 auto;height:3px;background:linear-gradient(90deg,#e30613 0%,#ffc928 70%,transparent 100%)}
+body.page-dashboard #dashboardExtra .dash-box h3{margin:0 0 16px;color:#202630;font-size:17px;font-weight:900;letter-spacing:-.2px}
+body.page-dashboard #dashboardExtra .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+body.page-dashboard #dashboardExtra .stat-card{min-width:0;min-height:99px;padding:13px 12px;border:1px solid #e6e9ef;border-left:3px solid #d71920;border-radius:13px;background:#fff;box-shadow:0 4px 12px rgba(20,25,35,.035)}
+body.page-dashboard #dashboardExtra .stat-top{min-height:26px;color:#747d89;font-size:9px;font-weight:900;letter-spacing:.55px;line-height:1.25;text-transform:uppercase}
+body.page-dashboard #dashboardExtra .stat-value{margin-top:7px;color:#171b24;font-size:25px;font-weight:950;font-variant-numeric:tabular-nums;line-height:1}
+body.page-dashboard #statusBars{margin-top:17px;padding-top:14px;border-top:1px solid #eceff3}
+body.page-dashboard #statusBars .status-line{grid-template-columns:minmax(96px,135px) minmax(80px,1fr) 32px;gap:9px;color:#505864;font-size:11px}
+body.page-dashboard #statusBars .bar-track{height:9px;border:1px solid #e9ecf1;background:#f1f3f6}
+body.page-dashboard #statusBars .bar-fill{background:linear-gradient(90deg,#e30613,#ffc928)}
+body.page-dashboard #dashboardUpdated{margin:13px 0 0;color:#9299a3;font-size:10px}
+body.page-dashboard #recentActivity{gap:8px}
+body.page-dashboard #recentActivity .activity-item{padding:12px 13px;border:1px solid #e8ebf0;border-radius:13px;background:#fff;transition:border-color .15s ease,transform .15s ease}
+body.page-dashboard #recentActivity .activity-item:hover{transform:translateX(2px);border-color:#f0c2c5}
+body.page-dashboard #warehouseFlowPanel{margin:0 auto 15px;padding:11px 14px;border:1px solid #eadcae;border-top:3px solid #ffc928;border-radius:15px;background:linear-gradient(110deg,#fffdf5,#fff);box-shadow:0 7px 18px rgba(20,28,45,.045)}
+body.page-dashboard #warehouseFlowPanel .warehouse-flow-heading,
+body.page-dashboard #warehouseFlowPanel .warehouse-flow-steps{display:none}
+body.page-dashboard #warehouseFlowPanel .warehouse-flow-lookup{margin:0;padding:0;border:0;background:transparent}
+body.page-dashboard #warehouseFlowPanel .warehouse-flow-lookup-copy strong{font-size:12px}
+body.page-dashboard #warehouseFlowPanel .warehouse-flow-controls{width:min(450px,58%)}
+body.page-dashboard #dashboardWorkflowNotice{margin:7px 2px 0;color:#747d88;font-size:10px}
+body.page-dashboard #dashboardPipelinePanel{margin:0 auto 20px;padding:22px;border-radius:21px;border-top:5px solid #e30613;box-shadow:0 15px 34px rgba(20,28,45,.075)}
+body.page-dashboard .wdp-head h2{font-size:24px}
+body.page-dashboard .wdp-stage-panel{padding:17px;border-radius:16px;background:linear-gradient(180deg,#fff,#fcfcfd)}
+body.page-dashboard .wdp-stage-name{font-size:10px}
+body.page-dashboard .wdp-stage-count{font-size:18px}
+body.page-dashboard .wdp-summary-item{padding:11px 13px;border-radius:13px}
+body.page-dashboard .wdp-exceptions,
+body.page-dashboard .wdp-detail{border-radius:16px;box-shadow:0 6px 18px rgba(20,25,35,.045)}
+body.page-dashboard #claimDashboardPanel{margin:0 auto 28px;padding:25px;border-radius:22px;border-top:5px solid #20252d;box-shadow:0 15px 34px rgba(20,28,45,.075)}
+body.page-dashboard .claim-unit{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 5px 14px rgba(20,25,35,.035);transition:transform .16s ease,box-shadow .16s ease}
+body.page-dashboard .claim-unit:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(20,25,35,.08)}
+body.page-dashboard .claim-unit:nth-child(3){border-color:#eedb9e;background:linear-gradient(155deg,#fffdf5,#fff)}
+body.page-dashboard .claim-category-panel{border-radius:16px;background:linear-gradient(160deg,#fff,#fcfcfd)}
+@media(max-width:1050px){
+ body.page-dashboard .dashboard-statistics{grid-template-columns:1fr}
+ body.page-dashboard #dashboardExtra{grid-template-columns:minmax(0,1fr)}
+ body.page-dashboard #dashboardExtra .stats-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.page-dashboard .hero{min-height:250px;margin-bottom:15px;padding:25px 22px;border-radius:20px}
+ body.page-dashboard .dashboard-statistics{gap:12px;margin:14px 0 10px}
+ body.page-dashboard .dashboard-stat-group{padding:15px 14px;border-radius:17px}
+ body.page-dashboard .dashboard-stat-card{min-height:98px}
+ body.page-dashboard #dashboardExtra{grid-template-columns:1fr;gap:12px;margin-bottom:13px}
+ body.page-dashboard #dashboardExtra .dash-box{padding:16px;border-radius:17px}
+ body.page-dashboard #dashboardExtra .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.page-dashboard #dashboardExtra .stat-card{min-height:88px;padding:11px}
+ body.page-dashboard #dashboardExtra .stat-value{font-size:23px}
+ body.page-dashboard .stats-bar{gap:8px;margin-bottom:13px}
+ body.page-dashboard #warehouseFlowPanel{padding:13px;margin-bottom:12px}
+ body.page-dashboard #warehouseFlowPanel .warehouse-flow-lookup{align-items:stretch;flex-direction:column;gap:9px}
+ body.page-dashboard #warehouseFlowPanel .warehouse-flow-controls{width:100%}
+ body.page-dashboard #dashboardPipelinePanel{margin-bottom:14px;padding:15px;border-radius:18px}
+ body.page-dashboard .wdp-head{flex-direction:column;gap:10px}
+ body.page-dashboard .wdp-head-actions{width:100%;justify-content:space-between}
+ body.page-dashboard .wdp-summary{grid-template-columns:1fr}
+ body.page-dashboard .wdp-lower{grid-template-columns:minmax(0,1fr)}
+ body.page-dashboard #claimDashboardPanel{margin-bottom:19px;padding:16px;border-radius:18px}
+}
+@media(max-width:420px){
+ body.page-dashboard .dashboard-stat-card strong{font-size:24px}
+ body.page-dashboard .stats-bar{align-items:flex-start;flex-direction:column}
+ body.page-dashboard #refreshButton{width:100%}
+ body.page-dashboard .claim-kpis{gap:8px}
+ body.page-dashboard .claim-kpis article{min-height:93px;padding:12px}
+ body.page-dashboard .claim-kpis article strong{font-size:25px}
+ body.page-dashboard .wdp-stage-panel{padding:12px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.page-dashboard .dashboard-stat-group,
+ body.page-dashboard .claim-unit,
+ body.page-dashboard #recentActivity .activity-item{transition:none}
+}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
@@ -1640,23 +1734,7 @@ body.page-dashboard #claimDashboardPanel{display:block;width:min(1180px,100%);ma
   <footer class="dashboard-stat-foot"><span>▧ &nbsp; Data Bukti Pengiriman</span><time id="shippingStatsUpdated">Belum diperbarui</time></footer>
  </article>
 </section>
-<div class="stats-bar"><span id="statsInfo">Memuat statistik Barcode Scanner dan Bukti Pengiriman…</span><button class="text-button" id="refreshButton" type="button" onclick="manualRefreshStats()">↻ REFRESH DATA</button></div><section class="dashboard-extra" id="dashboardExtra"><article class="dash-box"><h3>Delivery Monitoring</h3><div class="stats-grid"><div class="stat-card"><div class="stat-top">Total DO Monitoring</div><div class="stat-value" id="monTotal">—</div></div><div class="stat-card"><div class="stat-top">Pending</div><div class="stat-value" id="monPending">—</div></div><div class="stat-card"><div class="stat-top">Ready to Ship</div><div class="stat-value" id="monReady">—</div></div><div class="stat-card"><div class="stat-top">Shipped</div><div class="stat-value" id="monShipped">—</div></div><div class="stat-card"><div class="stat-top">Terlambat (&gt;7 hari)</div><div class="stat-value" id="monLate">—</div></div></div><div id="statusBars" class="status-bars"></div><p id="dashboardUpdated">Menunggu data backend…</p></article><article class="dash-box"><h3>Aktivitas Terbaru</h3><div id="recentActivity" class="activity-list">Memuat data…</div></article></section><section id="claimDashboardPanel" aria-labelledby="claimDashboardTitle">
- <header class="claim-head">
-  <div><span class="claim-kicker">SANY · CLAIM MONITORING</span><h2 id="claimDashboardTitle">Dashboard Monitoring Claim</h2><p id="claimSubtitle">Ringkasan klaim dan status penyelesaian dari laporan terbaru.</p></div>
-  <div class="claim-head-actions"><span id="claimUpdated" class="claim-updated">Menunggu data…</span><button id="claimRefresh" type="button">↻ Perbarui</button></div>
- </header>
- <div class="claim-source"><span>SUMBER DATA</span><strong id="claimSource">NEW CLAIM TRACKING 2026 · REPORT CLAIM</strong></div>
- <div class="claim-kpis" aria-label="Ringkasan klaim">
-  <article><span id="claimLabelTotal">TOTAL KLAIM</span><strong id="claimTotal">—</strong><small id="claimHintTotal">Dari semua bagian laporan</small></article>
-  <article><span id="claimLabelClosed">SELESAI</span><strong id="claimClosed">—</strong><small id="claimHintClosed">Status Closed</small></article>
-  <article><span id="claimLabelProgress">DALAM PROSES</span><strong id="claimProgress">—</strong><small id="claimHintProgress">Belum berstatus Closed</small></article>
-  <article class="claim-kpi-rate"><span id="claimLabelRate">TINGKAT PENYELESAIAN</span><strong id="claimRate">—</strong><small id="claimHintRate">Rasio klaim Closed</small></article>
- </div>
- <div class="claim-panel-heading"><div><span class="claim-kicker">RINCIAN</span><h3 id="claimUnitsTitle">Ringkasan per unit</h3></div><span id="claimGroupNote">Mengikuti kelompok Grand Total pada sheet</span></div>
- <div id="claimUnitCards" class="claim-units"><div class="claim-empty">Memuat data klaim…</div></div>
- <div class="claim-category-panel"><div class="claim-panel-heading"><div><span class="claim-kicker">KATEGORI</span><h3 id="claimCategoriesTitle">Jenis klaim</h3></div></div><div id="claimCategoryRows" class="claim-category-rows"><div class="claim-empty">Menyiapkan ringkasan kategori…</div></div></div>
- <p id="claimDashboardNotice" class="claim-notice" role="status"></p>
-</section>
+<div class="stats-bar"><span id="statsInfo">Memuat statistik Barcode Scanner dan Bukti Pengiriman…</span><button class="text-button" id="refreshButton" type="button" onclick="manualRefreshStats()">↻ REFRESH DATA</button></div><section class="dashboard-extra" id="dashboardExtra"><article class="dash-box"><h3>Delivery Monitoring</h3><div class="stats-grid"><div class="stat-card"><div class="stat-top">Total DO Monitoring</div><div class="stat-value" id="monTotal">—</div></div><div class="stat-card"><div class="stat-top">Pending</div><div class="stat-value" id="monPending">—</div></div><div class="stat-card"><div class="stat-top">Ready to Ship</div><div class="stat-value" id="monReady">—</div></div><div class="stat-card"><div class="stat-top">Shipped</div><div class="stat-value" id="monShipped">—</div></div><div class="stat-card"><div class="stat-top">Terlambat (&gt;7 hari)</div><div class="stat-value" id="monLate">—</div></div></div><div id="statusBars" class="status-bars"></div><p id="dashboardUpdated">Menunggu data backend…</p></article><article class="dash-box"><h3>Aktivitas Terbaru</h3><div id="recentActivity" class="activity-list">Memuat data…</div></article></section>
 <section id="warehouseFlowPanel" class="warehouse-flow-panel" aria-labelledby="warehouseFlowTitle">
  <div class="warehouse-flow-heading"><div><span class="warehouse-flow-kicker">PACKING → SHIPPING → BUKTI PENGIRIMAN</span><h2 id="warehouseFlowTitle">Alur Status Pengiriman</h2><p>Ikuti status DO secara berurutan dari mulai packing hingga bukti pengiriman tersimpan.</p></div><span class="warehouse-flow-live"><i></i> TERHUBUNG KE STATUS DO</span></div>
  <div class="warehouse-flow-steps" aria-label="Urutan status DO">
@@ -1705,6 +1783,23 @@ body.page-dashboard #claimDashboardPanel{display:block;width:min(1180px,100%);ma
   </aside>
  </div>
  <p class="wdp-note">Status DO ini menggunakan data alur Warehouse yang sama dengan menu Packing dan Shipping.</p>
+</section>
+<section id="claimDashboardPanel" aria-labelledby="claimDashboardTitle">
+ <header class="claim-head">
+  <div><span class="claim-kicker">SANY · CLAIM MONITORING</span><h2 id="claimDashboardTitle">Dashboard Monitoring Claim</h2><p id="claimSubtitle">Ringkasan klaim dan status penyelesaian dari laporan terbaru.</p></div>
+  <div class="claim-head-actions"><span id="claimUpdated" class="claim-updated">Menunggu data…</span><button id="claimRefresh" type="button">↻ Perbarui</button></div>
+ </header>
+ <div class="claim-source"><span>SUMBER DATA</span><strong id="claimSource">NEW CLAIM TRACKING 2026 · REPORT CLAIM</strong></div>
+ <div class="claim-kpis" aria-label="Ringkasan klaim">
+  <article><span id="claimLabelTotal">TOTAL KLAIM</span><strong id="claimTotal">—</strong><small id="claimHintTotal">Dari semua bagian laporan</small></article>
+  <article><span id="claimLabelClosed">SELESAI</span><strong id="claimClosed">—</strong><small id="claimHintClosed">Status Closed</small></article>
+  <article><span id="claimLabelProgress">DALAM PROSES</span><strong id="claimProgress">—</strong><small id="claimHintProgress">Belum berstatus Closed</small></article>
+  <article class="claim-kpi-rate"><span id="claimLabelRate">TINGKAT PENYELESAIAN</span><strong id="claimRate">—</strong><small id="claimHintRate">Rasio klaim Closed</small></article>
+ </div>
+ <div class="claim-panel-heading"><div><span class="claim-kicker">RINCIAN</span><h3 id="claimUnitsTitle">Ringkasan per unit</h3></div><span id="claimGroupNote">Mengikuti kelompok Grand Total pada sheet</span></div>
+ <div id="claimUnitCards" class="claim-units"><div class="claim-empty">Memuat data klaim…</div></div>
+ <div class="claim-category-panel"><div class="claim-panel-heading"><div><span class="claim-kicker">KATEGORI</span><h3 id="claimCategoriesTitle">Jenis klaim</h3></div></div><div id="claimCategoryRows" class="claim-category-rows"><div class="claim-empty">Menyiapkan ringkasan kategori…</div></div></div>
+ <p id="claimDashboardNotice" class="claim-notice" role="status"></p>
 </section>
 <section id="monitoringPanel" class="panel monitoring-panel">
 <div class="panel-head"><h2 class="section-title">DELIVERY PENDING MONITORING</h2><button class="btn btn-dark" type="button" onclick="loadMonitoring()">↻ REFRESH</button></div>
