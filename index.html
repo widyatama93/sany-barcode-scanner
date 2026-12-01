@@ -1683,6 +1683,37 @@ body.page-dashboard .claim-category-panel{border-radius:16px;background:linear-g
  body.page-dashboard .claim-unit,
  body.page-dashboard #recentActivity .activity-item{transition:none}
 }
+
+/* Align dashboard panels within the workspace beside the fixed sidebar. */
+@media(min-width:901px){
+ body.page-dashboard .dashboard-statistics,
+ body.page-dashboard #dashboardExtra{
+  position:relative;
+  left:clamp(0px,calc(50vw - 450px),159px);
+ }
+}
+/* Give both operational statistic groups a balanced, easy-to-scan layout. */
+body.page-dashboard .dashboard-statistics{
+ grid-template-columns:minmax(0,1fr);
+ align-items:stretch;
+ gap:13px;
+}
+body.page-dashboard .dashboard-stat-group--scanner .dashboard-stat-cards{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body.page-dashboard .dashboard-stat-group--shipping .dashboard-stat-cards{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+body.page-dashboard .dashboard-stat-card{min-height:104px}
+@media(max-width:1050px){
+ body.page-dashboard .dashboard-stat-group--shipping .dashboard-stat-cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+@media(max-width:900px){
+ body.page-dashboard .dashboard-statistics,
+ body.page-dashboard #dashboardExtra{left:0}
+}
 </style>
 
 </head>
