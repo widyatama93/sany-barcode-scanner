@@ -1543,6 +1543,54 @@ body:has(.dashboard-statistics){background:radial-gradient(ellipse at 58% 5%,#ff
 #dashboardExtra .stat-top{display:flex;align-items:flex-start;min-height:2.6em}
 #dashboardExtra .stat-value{margin-top:8px}
 </style>
+<style id="sany-claim-dashboard-style">
+#claimDashboardPanel{display:none}
+body.page-dashboard #claimDashboardPanel{display:block;width:min(1180px,100%);margin:22px auto 28px;padding:24px;border:1px solid #e0e5eb;border-top:5px solid #d71920;border-radius:22px;background:linear-gradient(180deg,#fff,#fafbfc);box-shadow:0 14px 34px rgba(20,25,35,.08)}
+.claim-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:3px 0 18px}
+.claim-kicker{display:block;color:#d71920;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.claim-head h2{margin:7px 0 5px;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.5px;color:#20242b}
+.claim-head p{margin:0;color:#747d88;font-size:12px}
+.claim-head-actions{display:flex;align-items:center;gap:9px;flex:none}
+.claim-updated{color:#717a85;font-size:11px;font-weight:700}
+#claimRefresh{border:0;border-radius:11px;background:#d71920;color:#fff;font-weight:850;padding:11px 15px;box-shadow:0 6px 14px rgba(215,25,32,.18)}
+#claimRefresh:disabled{opacity:.6;cursor:wait}
+.claim-source{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border:1px solid #f0e3be;border-radius:12px;background:#fffaf0;color:#333}
+.claim-source span{color:#8b6a12;font-size:9px;font-weight:900;letter-spacing:1.3px}
+.claim-source strong{font-size:11px;letter-spacing:.25px}
+.claim-source a{margin-left:auto;color:#a80f17;font-size:11px;font-weight:800;text-decoration:none}
+.claim-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.claim-kpis article{min-height:112px;padding:16px 17px;border:1px solid #e3e7ed;border-top:3px solid #d71920;border-radius:14px;background:#fff;box-shadow:0 7px 18px rgba(22,29,38,.035)}
+.claim-kpis article span{display:block;color:#78818b;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.claim-kpis article strong{display:block;margin:7px 0 2px;color:#20242b;font-size:31px;font-weight:950;line-height:1}
+.claim-kpis article small{color:#89919b;font-size:10px}
+.claim-kpis .claim-kpi-rate{border-top-color:#e4ad00;background:linear-gradient(160deg,#fffdf5,#fff)}
+.claim-panel-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.claim-panel-heading h3{margin:4px 0 0;color:#20242b;font-size:17px;font-weight:900}
+.claim-panel-heading>span{color:#838b95;font-size:10px}
+.claim-units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.claim-unit{padding:16px;border:1px solid #e4e8ee;border-radius:14px;background:#fff}
+.claim-unit h4{min-height:34px;margin:0 0 12px;color:#252a31;font-size:13px;font-weight:850;line-height:1.35}
+.claim-unit-group{margin:-6px 0 11px;color:#88909a;font-size:9px}
+.claim-unit-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.claim-unit-metric{padding:9px 8px;border-radius:9px;background:#f5f6f8}
+.claim-unit-metric b{display:block;color:#22262d;font-size:16px}
+.claim-unit-metric span{color:#7b838e;font-size:8px;font-weight:850;letter-spacing:.5px;text-transform:uppercase}
+.claim-progress{height:7px;margin-top:13px;border-radius:99px;background:#f1e5e5;overflow:hidden}
+.claim-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d71920,#f05a60)}
+.claim-unit-rate{display:flex;justify-content:space-between;margin-top:7px;color:#78818b;font-size:10px}
+.claim-unit-rate b{color:#17824a}
+.claim-category-panel{margin-top:8px;padding:16px;border:1px solid #e4e8ee;border-radius:14px;background:#fff}
+.claim-category-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.claim-category-row{display:grid;grid-template-columns:minmax(70px,1fr) auto;align-items:center;gap:3px 10px;padding:10px 11px;border-radius:10px;background:#f7f8fa}
+.claim-category-row strong{color:#272b32;font-size:11px}
+.claim-category-row span{color:#747d88;font-size:10px}
+.claim-category-row i{grid-column:1/3;display:block;height:5px;border-radius:99px;background:#eceff2;overflow:hidden}
+.claim-category-row i b{display:block;height:100%;border-radius:99px;background:#ffc629}
+.claim-empty{grid-column:1/-1;padding:22px;text-align:center;color:#8a929c;font-size:12px}
+.claim-notice{margin:12px 0 0;color:#ba1a22;font-size:11px}
+@media(max-width:760px){body.page-dashboard #claimDashboardPanel{margin:14px auto 20px;padding:16px;border-radius:17px}.claim-head{display:block}.claim-head-actions{justify-content:space-between;margin-top:14px}.claim-updated{font-size:10px}.claim-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.claim-kpis article{min-height:98px;padding:13px}.claim-kpis article strong{font-size:27px}.claim-units{grid-template-columns:1fr}.claim-unit h4{min-height:0}.claim-category-rows{grid-template-columns:repeat(2,minmax(0,1fr))}.claim-source{align-items:flex-start;flex-wrap:wrap}.claim-source a{margin-left:0}.claim-panel-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){#claimDashboardPanel *{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
@@ -1592,7 +1640,24 @@ body:has(.dashboard-statistics){background:radial-gradient(ellipse at 58% 5%,#ff
   <footer class="dashboard-stat-foot"><span>▧ &nbsp; Data Bukti Pengiriman</span><time id="shippingStatsUpdated">Belum diperbarui</time></footer>
  </article>
 </section>
-<div class="stats-bar"><span id="statsInfo">Memuat statistik Barcode Scanner dan Bukti Pengiriman…</span><button class="text-button" id="refreshButton" type="button" onclick="manualRefreshStats()">↻ REFRESH DATA</button></div><section class="dashboard-extra" id="dashboardExtra"><article class="dash-box"><h3>Delivery Monitoring</h3><div class="stats-grid"><div class="stat-card"><div class="stat-top">Total DO Monitoring</div><div class="stat-value" id="monTotal">—</div></div><div class="stat-card"><div class="stat-top">Pending</div><div class="stat-value" id="monPending">—</div></div><div class="stat-card"><div class="stat-top">Ready to Ship</div><div class="stat-value" id="monReady">—</div></div><div class="stat-card"><div class="stat-top">Shipped</div><div class="stat-value" id="monShipped">—</div></div><div class="stat-card"><div class="stat-top">Terlambat (&gt;7 hari)</div><div class="stat-value" id="monLate">—</div></div></div><div id="statusBars" class="status-bars"></div><p id="dashboardUpdated">Menunggu data backend…</p></article><article class="dash-box"><h3>Aktivitas Terbaru</h3><div id="recentActivity" class="activity-list">Memuat data…</div></article></section><section id="warehouseFlowPanel" class="warehouse-flow-panel" aria-labelledby="warehouseFlowTitle">
+<div class="stats-bar"><span id="statsInfo">Memuat statistik Barcode Scanner dan Bukti Pengiriman…</span><button class="text-button" id="refreshButton" type="button" onclick="manualRefreshStats()">↻ REFRESH DATA</button></div><section class="dashboard-extra" id="dashboardExtra"><article class="dash-box"><h3>Delivery Monitoring</h3><div class="stats-grid"><div class="stat-card"><div class="stat-top">Total DO Monitoring</div><div class="stat-value" id="monTotal">—</div></div><div class="stat-card"><div class="stat-top">Pending</div><div class="stat-value" id="monPending">—</div></div><div class="stat-card"><div class="stat-top">Ready to Ship</div><div class="stat-value" id="monReady">—</div></div><div class="stat-card"><div class="stat-top">Shipped</div><div class="stat-value" id="monShipped">—</div></div><div class="stat-card"><div class="stat-top">Terlambat (&gt;7 hari)</div><div class="stat-value" id="monLate">—</div></div></div><div id="statusBars" class="status-bars"></div><p id="dashboardUpdated">Menunggu data backend…</p></article><article class="dash-box"><h3>Aktivitas Terbaru</h3><div id="recentActivity" class="activity-list">Memuat data…</div></article></section><section id="claimDashboardPanel" aria-labelledby="claimDashboardTitle">
+ <header class="claim-head">
+  <div><span class="claim-kicker">SANY · CLAIM MONITORING</span><h2 id="claimDashboardTitle">Dashboard Monitoring Claim</h2><p id="claimSubtitle">Ringkasan klaim dan status penyelesaian dari laporan terbaru.</p></div>
+  <div class="claim-head-actions"><span id="claimUpdated" class="claim-updated">Menunggu data…</span><button id="claimRefresh" type="button">↻ Perbarui</button></div>
+ </header>
+ <div class="claim-source"><span>SUMBER DATA</span><strong id="claimSource">NEW CLAIM TRACKING 2026 · REPORT CLAIM</strong><a href="https://docs.google.com/spreadsheets/d/1lfMSJa9YypS6Cy9IQyVzh3SJk5jy_iG_gXynqqHz1eU/edit?gid=1437787320#gid=1437787320" target="_blank" rel="noopener">Buka spreadsheet ↗</a></div>
+ <div class="claim-kpis" aria-label="Ringkasan klaim">
+  <article><span id="claimLabelTotal">TOTAL KLAIM</span><strong id="claimTotal">—</strong><small id="claimHintTotal">Dari semua bagian laporan</small></article>
+  <article><span id="claimLabelClosed">SELESAI</span><strong id="claimClosed">—</strong><small id="claimHintClosed">Status Closed</small></article>
+  <article><span id="claimLabelProgress">DALAM PROSES</span><strong id="claimProgress">—</strong><small id="claimHintProgress">Belum berstatus Closed</small></article>
+  <article class="claim-kpi-rate"><span id="claimLabelRate">TINGKAT PENYELESAIAN</span><strong id="claimRate">—</strong><small id="claimHintRate">Rasio klaim Closed</small></article>
+ </div>
+ <div class="claim-panel-heading"><div><span class="claim-kicker">RINCIAN</span><h3 id="claimUnitsTitle">Ringkasan per unit</h3></div><span id="claimGroupNote">Mengikuti kelompok Grand Total pada sheet</span></div>
+ <div id="claimUnitCards" class="claim-units"><div class="claim-empty">Memuat data klaim…</div></div>
+ <div class="claim-category-panel"><div class="claim-panel-heading"><div><span class="claim-kicker">KATEGORI</span><h3 id="claimCategoriesTitle">Jenis klaim</h3></div></div><div id="claimCategoryRows" class="claim-category-rows"><div class="claim-empty">Menyiapkan ringkasan kategori…</div></div></div>
+ <p id="claimDashboardNotice" class="claim-notice" role="status"></p>
+</section>
+<section id="warehouseFlowPanel" class="warehouse-flow-panel" aria-labelledby="warehouseFlowTitle">
  <div class="warehouse-flow-heading"><div><span class="warehouse-flow-kicker">PACKING → SHIPPING → BUKTI PENGIRIMAN</span><h2 id="warehouseFlowTitle">Alur Status Pengiriman</h2><p>Ikuti status DO secara berurutan dari mulai packing hingga bukti pengiriman tersimpan.</p></div><span class="warehouse-flow-live"><i></i> TERHUBUNG KE STATUS DO</span></div>
  <div class="warehouse-flow-steps" aria-label="Urutan status DO">
   <article class="warehouse-flow-step"><span class="flow-step-number">01</span><span class="flow-step-icon">▦</span><h3>Packing</h3><p>DO dipindai dan pekerjaan packing dimulai.</p></article>
@@ -3375,6 +3440,22 @@ document.addEventListener("DOMContentLoaded",()=>{if(typeof LANG_TEXT==="undefin
  const registerTranslations=()=>{if(typeof LANG_TEXT==="undefined")return;Object.assign(LANG_TEXT.en,langPack.en);Object.assign(LANG_TEXT.zh,langPack.zh);if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",registerTranslations,{once:true});else registerTranslations();
 })();
+</script>
+<script id="sany-claim-dashboard-script">
+let claimDashboardWaiter=null,claimDashboardLoading=false,claimDashboardCache=null;
+const CLAIM_DASHBOARD_COPY={
+ id:{total:"TOTAL KLAIM",closed:"SELESAI",progress:"DALAM PROSES",rate:"TINGKAT PENYELESAIAN",all:"Dari semua bagian laporan",closedHint:"Status Closed",progressHint:"Belum berstatus Closed",rateHint:"Rasio klaim Closed",units:"Ringkasan per unit",categories:"Jenis klaim",group:"Mengikuti kelompok Grand Total pada sheet",loading:"Memuat data klaim…",refresh:"↻ Perbarui",updated:"Diperbarui",unitTotal:"Total",unitClosed:"Closed",unitProgress:"Proses",rateLabel:"Tingkat penyelesaian",error:"Data klaim gagal dimuat."},
+ en:{total:"TOTAL CLAIMS",closed:"CLOSED",progress:"IN PROGRESS",rate:"CLOSURE RATE",all:"Across all report sections",closedHint:"Closed status",progressHint:"Not yet closed",rateHint:"Share of claims closed",units:"Summary by unit",categories:"Claim categories",group:"Based on the Grand Total group in the sheet",loading:"Loading claim data…",refresh:"↻ Refresh",updated:"Updated",unitTotal:"Total",unitClosed:"Closed",unitProgress:"In progress",rateLabel:"Closure rate",error:"Could not load claim data."},
+ zh:{total:"索赔总数",closed:"已关闭",progress:"处理中",rate:"关闭率",all:"所有报告部分合计",closedHint:"已关闭状态",progressHint:"尚未关闭",rateHint:"已关闭索赔占比",units:"按单位汇总",categories:"索赔类别",group:"依据表格中的 Grand Total 汇总",loading:"正在加载索赔数据…",refresh:"↻ 刷新",updated:"更新于",unitTotal:"总数",unitClosed:"已关闭",unitProgress:"处理中",rateLabel:"关闭率",error:"无法加载索赔数据。"}
+};
+function claimCopy(){const key=localStorage.getItem(LANG_STORAGE_KEY)||"id";return CLAIM_DASHBOARD_COPY[key]||CLAIM_DASHBOARD_COPY.id}
+function claimNumber(value){return new Intl.NumberFormat(({id:"id-ID",en:"en-US",zh:"zh-CN"})[localStorage.getItem(LANG_STORAGE_KEY)||"id"]||"id-ID").format(Number(value)||0)}
+function claimEscape(value){return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function claimDashboardRequest(){return new Promise((resolve,reject)=>{if(claimDashboardWaiter){reject(new Error("Permintaan Dashboard Claim sedang berjalan."));return}const requestId="claim-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const timer=setTimeout(()=>{if(claimDashboardWaiter&&claimDashboardWaiter.requestId===requestId){claimDashboardWaiter=null;reject(new Error("Apps Script belum merespons Dashboard Claim."))}},25000);claimDashboardWaiter={resolve,reject,timer,requestId};if(!postPayload({action:"getClaimDashboard",requestId})){clearTimeout(timer);claimDashboardWaiter=null;reject(new Error("Gagal mengirim permintaan ke Apps Script."))}})}
+window.addEventListener("message",event=>{let message=event.data;if(typeof message==="string"){try{message=JSON.parse(message)}catch(err){return}}const result=message&&message.__sanyScanner?message.result:message;if(!result||result.action!=="getClaimDashboard"||!claimDashboardWaiter)return;const id=message&&message.requestId||result.requestId||"";if(id&&id!==claimDashboardWaiter.requestId)return;clearTimeout(claimDashboardWaiter.timer);const waiter=claimDashboardWaiter;claimDashboardWaiter=null;waiter.resolve(result)});
+function renderClaimDashboard(data){const copy=claimCopy(),summary=data.summary||{};document.getElementById("claimLabelTotal").textContent=copy.total;document.getElementById("claimLabelClosed").textContent=copy.closed;document.getElementById("claimLabelProgress").textContent=copy.progress;document.getElementById("claimLabelRate").textContent=copy.rate;document.getElementById("claimHintTotal").textContent=copy.all;document.getElementById("claimHintClosed").textContent=copy.closedHint;document.getElementById("claimHintProgress").textContent=copy.progressHint;document.getElementById("claimHintRate").textContent=copy.rateHint;document.getElementById("claimUnitsTitle").textContent=copy.units;document.getElementById("claimCategoriesTitle").textContent=copy.categories;document.getElementById("claimGroupNote").textContent=copy.group;document.getElementById("claimRefresh").textContent=copy.refresh;document.getElementById("claimTotal").textContent=claimNumber(summary.total);document.getElementById("claimClosed").textContent=claimNumber(summary.closed);document.getElementById("claimProgress").textContent=claimNumber(summary.inProgress);document.getElementById("claimRate").textContent=(Number(summary.closeRate)||0).toLocaleString(({id:"id-ID",en:"en-US",zh:"zh-CN"})[localStorage.getItem(LANG_STORAGE_KEY)||"id"]||"id-ID",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";document.getElementById("claimSource").textContent=(data.source&&data.source.spreadsheet||"NEW CLAIM TRACKING 2026")+" · "+(data.source&&data.source.sheet||"REPORT CLAIM");document.getElementById("claimUpdated").textContent=copy.updated+" · "+new Date(data.updatedAt||Date.now()).toLocaleTimeString(({id:"id-ID",en:"en-US",zh:"zh-CN"})[localStorage.getItem(LANG_STORAGE_KEY)||"id"]||"id-ID");const sections=Array.isArray(data.sections)?data.sections:[];const unitHost=document.getElementById("claimUnitCards");unitHost.innerHTML=sections.map(section=>{const rate=Number(section.closeRate)||0;return '<article class="claim-unit"><h4>'+claimEscape(section.unit)+'</h4><div class="claim-unit-group">'+claimEscape(section.group||"")+'</div><div class="claim-unit-metrics"><div class="claim-unit-metric"><b>'+claimNumber(section.total)+'</b><span>'+claimEscape(copy.unitTotal)+'</span></div><div class="claim-unit-metric"><b>'+claimNumber(section.closed)+'</b><span>'+claimEscape(copy.unitClosed)+'</span></div><div class="claim-unit-metric"><b>'+claimNumber(section.inProgress)+'</b><span>'+claimEscape(copy.unitProgress)+'</span></div></div><div class="claim-progress"><i style="width:'+Math.max(0,Math.min(100,rate))+'%"></i></div><div class="claim-unit-rate"><span>'+claimEscape(copy.rateLabel)+'</span><b>'+rate.toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1})+'%</b></div></article>'}).join("")||'<div class="claim-empty">'+claimEscape(copy.error)+'</div>';const categories=Array.isArray(summary.categories)?summary.categories:[];const max=Math.max(1,...categories.map(item=>Number(item.total)||0));document.getElementById("claimCategoryRows").innerHTML=categories.map(item=>'<div class="claim-category-row"><strong>'+claimEscape(item.name)+'</strong><span>'+claimNumber(item.total)+' · '+claimNumber(item.closed)+' '+claimEscape(copy.unitClosed.toLowerCase())+'</span><i><b style="width:'+Math.max(0,Math.min(100,(Number(item.total)||0)*100/max))+'%"></b></i></div>').join("")||'<div class="claim-empty">'+claimEscape(copy.error)+'</div>';document.getElementById("claimDashboardNotice").textContent=""}
+async function loadClaimDashboard(force=false){if(claimDashboardLoading)return;if(claimDashboardCache&&!force){renderClaimDashboard(claimDashboardCache);return}claimDashboardLoading=true;const button=document.getElementById("claimRefresh"),notice=document.getElementById("claimDashboardNotice");if(button)button.disabled=true;if(notice)notice.textContent=claimCopy().loading;try{const result=await claimDashboardRequest();if(!result.success)throw new Error(result.message||claimCopy().error);claimDashboardCache=result;renderClaimDashboard(result)}catch(error){if(notice)notice.textContent=(error&&error.message)||claimCopy().error;document.getElementById("claimUnitCards").innerHTML='<div class="claim-empty">'+claimEscape((error&&error.message)||claimCopy().error)+'</div>'}finally{claimDashboardLoading=false;if(button)button.disabled=false}}
+document.getElementById("claimRefresh").addEventListener("click",()=>loadClaimDashboard(true));const claimLanguageSelect=document.getElementById("languageSelect");if(claimLanguageSelect)claimLanguageSelect.addEventListener("change",()=>{if(claimDashboardCache)renderClaimDashboard(claimDashboardCache)});setTimeout(()=>loadClaimDashboard(false),900);
 </script>
 </body>
 </html>
