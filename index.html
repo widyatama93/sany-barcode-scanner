@@ -1684,35 +1684,20 @@ body.page-dashboard .claim-category-panel{border-radius:16px;background:linear-g
  body.page-dashboard #recentActivity .activity-item{transition:none}
 }
 
-/* Align dashboard panels within the workspace beside the fixed sidebar. */
+/* Keep every dashboard section aligned to the same workspace center. */
 @media(min-width:901px){
- body.page-dashboard .dashboard-statistics,
- body.page-dashboard #dashboardExtra{
-  position:relative;
-  left:clamp(0px,calc(50vw - 450px),159px);
+ body.page-dashboard main.page{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
  }
-}
-/* Give both operational statistic groups a balanced, easy-to-scan layout. */
-body.page-dashboard .dashboard-statistics{
- grid-template-columns:minmax(0,1fr);
- align-items:stretch;
- gap:13px;
-}
-body.page-dashboard .dashboard-stat-group--scanner .dashboard-stat-cards{
- grid-template-columns:repeat(2,minmax(0,1fr));
-}
-body.page-dashboard .dashboard-stat-group--shipping .dashboard-stat-cards{
- grid-template-columns:repeat(4,minmax(0,1fr));
-}
-body.page-dashboard .dashboard-stat-card{min-height:104px}
-@media(max-width:1050px){
- body.page-dashboard .dashboard-stat-group--shipping .dashboard-stat-cards{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+ body.page-dashboard main.page>:not(.app-nav){
+  flex:0 0 auto;
+  width:min(1180px,100%);
+  max-width:1180px;
+  margin-left:0;
+  margin-right:0;
  }
-}
-@media(max-width:900px){
- body.page-dashboard .dashboard-statistics,
- body.page-dashboard #dashboardExtra{left:0}
 }
 </style>
 
