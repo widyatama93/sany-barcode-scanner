@@ -3367,16 +3367,86 @@ Object.assign(LANG_TEXT.zh,{
  "Aktifkan PDA":"启用PDA","Petugas Shipping (opsional)":"发运人员（可选）","Cek status DO":"查询DO状态","Masukkan Nomor DO untuk melihat status":"输入DO编号以查询状态","Cek Status":"查询状态","atau lanjutkan":"或继续","Scan Barcode Koli":"扫描包裹条码","DO belum ditemukan pada alur Packing.":"包装流程中未找到此DO。","Nama petugas":"人员姓名",
  "Siap menerima scan barcode koli.":"准备扫描包裹条码。","0 / 0 koli discan":"已扫描0 / 0件","Koli belum ditemukan":"尚未扫描的包裹"
 });
+/* Additional navigation, workflow, dashboard, and feedback vocabulary. */
+Object.assign(LANG_TEXT.en,{
+ "WORKSPACE":"WORKSPACE","Pasang Aplikasi":"Install App","Pasang aplikasi":"Install App","Install App":"Install App",
+ "Delivery Proof":"Delivery Proof","QR Monitoring Card":"QR Monitoring Card","Delivery Pending Monitoring":"Delivery Pending Monitoring",
+ "Aktivitas Terbaru":"Recent Activity","Data tersimpan":"Data saved","Data terbaru":"Latest data","Data diperbarui:":"Data updated:",
+ "TOTAL DO MONITORING":"TOTAL MONITORED DOs","PENDING":"PENDING","READY TO SHIP":"READY TO SHIP","SHIPPED":"SHIPPED","TERLAMBAT (>7 HARI)":"OVERDUE (>7 DAYS)",
+ "Alur dan Kendala Pengiriman":"Shipment Flow and Issues","PACKING → SHIPPING → BUKTI PENGIRIMAN":"PACKING → SHIPPING → DELIVERY PROOF",
+ "Pantau perjalanan DO, cocokkan koli, dan tangani bukti pengiriman yang belum tercatat.":"Track each DO, match packages, and follow up on missing delivery proof.",
+ "Status alur pengiriman":"Shipment workflow status","Ringkasan diperbarui":"Summary updated","Perbarui":"Refresh","Lihat":"View",
+ "Pilih satu DO untuk melihat riwayatnya.":"Select a DO to view its history.","Tidak ada DO aktif yang perlu ditindaklanjuti.":"No active DOs need follow-up.",
+ "Tidak ada yang cocok di daftar kendala. Tekan Enter untuk mencari nomor DO ini.":"No matching issues. Press Enter to search for this DO number.",
+ "Bukti pengiriman belum tercatat":"Delivery proof has not been recorded","Menunggu pemindaian label koli oleh Shipping":"Waiting for Shipping to scan package labels",
+ "Packing belum diselesaikan":"Packing is not complete","Perlu pemeriksaan status DO":"DO status needs review",
+ "Packing dimulai":"Packing started","Packing selesai":"Packing completed","Pemindaian label koli":"Package label scan","Siap dikirim":"Ready to ship","Bukti pengiriman tersimpan":"Delivery proof saved",
+ "DO aktif":"Active DOs","Jumlah koli":"Package count","Koli dipindai":"Packages scanned","Koli belum ditemukan":"Packages not found",
+ "Status DO ditemukan.":"DO status found.","Memeriksa status DO…":"Checking DO status…","Memuat status dari Apps Script…":"Loading status from Apps Script…",
+ "Gagal memuat ringkasan status. Periksa deployment Apps Script.":"Could not load the status summary. Check the Apps Script deployment.",
+ "Menunggu data…":"Waiting for data…","Belum diperbarui":"Not updated yet","Ringkasan per unit":"Summary by unit","Jenis klaim":"Claim categories",
+ "TOTAL KLAIM":"TOTAL CLAIMS","SELESAI":"CLOSED","DALAM PROSES":"IN PROGRESS","TINGKAT PENYELESAIAN":"COMPLETION RATE",
+ "ALL BRANCH & ALL CUSTOMER":"ALL BRANCH & ALL CUSTOMER","Tingkat penyelesaian":"Completion rate","Grand Total":"Grand Total",
+ "Bahasa":"Language","Pilih bahasa":"Choose language","Indonesia":"Indonesian","Inggris":"English","Chinese":"Chinese",
+ "Aksi tidak dikenal":"Unknown action","Gagal memuat data":"Failed to load data","Coba lagi":"Try again","Tidak ada data":"No data",
+ "Nomor DO tidak ditemukan":"DO number not found","Simpan berhasil":"Saved successfully","Gagal menyimpan":"Could not save",
+ "Foto wajib diisi":"A photo is required","Nomor resi wajib diisi":"Tracking number is required","Wajib diisi":"Required",
+ "Catatan (opsional)":"Notes (optional)","Pilih jalur lain":"Choose another route","Jalur aktif":"Active route",
+ "Ambil foto":"Take photo","Pilih dari galeri":"Choose from gallery","Foto tersimpan":"Photo saved","Hapus foto":"Remove photo",
+ "Buka QR":"Open QR","Cetak Kartu":"Print Card","Buka kartu":"Open card","Kembali":"Back",
+ "Data diperbarui secara otomatis":"Data updates automatically","Tidak ada hasil pencarian":"No search results"
+});
+Object.assign(LANG_TEXT.zh,{
+ "WORKSPACE":"工作区","Pasang Aplikasi":"安装应用","Pasang aplikasi":"安装应用","Install App":"安装应用",
+ "Delivery Proof":"发货凭证","QR Monitoring Card":"二维码监控卡","Delivery Pending Monitoring":"待发货监控",
+ "Aktivitas Terbaru":"最近活动","Data tersimpan":"数据已保存","Data terbaru":"最新数据","Data diperbarui:":"数据更新：",
+ "TOTAL DO MONITORING":"监控DO总数","PENDING":"待处理","READY TO SHIP":"待发运","SHIPPED":"已发运","TERLAMBAT (>7 HARI)":"逾期（超过7天）",
+ "Alur dan Kendala Pengiriman":"发运流程与问题","PACKING → SHIPPING → BUKTI PENGIRIMAN":"包装 → 发运 → 发货凭证",
+ "Pantau perjalanan DO, cocokkan koli, dan tangani bukti pengiriman yang belum tercatat.":"跟踪DO进度、核对包裹，并处理尚未记录的发货凭证。",
+ "Status alur pengiriman":"发运流程状态","Ringkasan diperbarui":"汇总已更新","Perbarui":"刷新","Lihat":"查看",
+ "Pilih satu DO untuk melihat riwayatnya.":"选择一个DO以查看记录。","Tidak ada DO aktif yang perlu ditindaklanjuti.":"没有需要跟进的进行中DO。",
+ "Tidak ada yang cocok di daftar kendala. Tekan Enter untuk mencari nomor DO ini.":"问题列表中没有匹配项。按Enter搜索此DO编号。",
+ "Bukti pengiriman belum tercatat":"尚未记录发货凭证","Menunggu pemindaian label koli oleh Shipping":"等待Shipping扫描包裹标签",
+ "Packing belum diselesaikan":"包装尚未完成","Perlu pemeriksaan status DO":"需要检查DO状态",
+ "Packing dimulai":"包装已开始","Packing selesai":"包装已完成","Pemindaian label koli":"包裹标签扫描","Siap dikirim":"待发运","Bukti pengiriman tersimpan":"发货凭证已保存",
+ "DO aktif":"进行中的DO","Jumlah koli":"包裹数量","Koli dipindai":"已扫描包裹","Koli belum ditemukan":"未找到的包裹",
+ "Status DO ditemukan.":"已找到DO状态。","Memeriksa status DO…":"正在查询DO状态…","Memuat status dari Apps Script…":"正在从Apps Script加载状态…",
+ "Gagal memuat ringkasan status. Periksa deployment Apps Script.":"无法加载状态汇总，请检查Apps Script部署。",
+ "Menunggu data…":"等待数据…","Belum diperbarui":"尚未更新","Ringkasan per unit":"按单位汇总","Jenis klaim":"索赔类别",
+ "TOTAL KLAIM":"索赔总数","SELESAI":"已关闭","DALAM PROSES":"处理中","TINGKAT PENYELESAIAN":"完成率",
+ "ALL BRANCH & ALL CUSTOMER":"所有分公司与客户","Tingkat penyelesaian":"完成率","Grand Total":"总计",
+ "Bahasa":"语言","Pilih bahasa":"选择语言","Indonesia":"印度尼西亚语","Inggris":"英语","Chinese":"中文",
+ "Aksi tidak dikenal":"未知操作","Gagal memuat data":"数据加载失败","Coba lagi":"重试","Tidak ada data":"没有数据",
+ "Nomor DO tidak ditemukan":"未找到DO编号","Simpan berhasil":"保存成功","Gagal menyimpan":"保存失败",
+ "Foto wajib diisi":"必须上传照片","Nomor resi wajib diisi":"必须填写运单号","Wajib diisi":"必填",
+ "Catatan (opsional)":"备注（可选）","Pilih jalur lain":"选择其他路线","Jalur aktif":"当前路线",
+ "Ambil foto":"拍照","Pilih dari galeri":"从相册选择","Foto tersimpan":"照片已保存","Hapus foto":"删除照片",
+ "Buka QR":"打开二维码","Cetak Kartu":"打印卡片","Buka kartu":"打开卡片","Kembali":"返回",
+ "Data diperbarui secara otomatis":"数据自动更新","Tidak ada hasil pencarian":"没有搜索结果"
+});
+function sanyCanonicalizeText(value){
+ let text=String(value??"");
+ const reverse=[];
+ [LANG_TEXT.en,LANG_TEXT.zh].forEach(dict=>Object.entries(dict).forEach(([source,target])=>{
+  if(target&&target!==source&&target.length>=5)reverse.push([target,source]);
+ }));
+ reverse.sort((a,b)=>b[0].length-a[0].length);
+ for(const [translated,source] of reverse){
+  if(text===translated){text=source;continue}
+  if(translated.length>=9&&text.includes(translated))text=text.split(translated).join(source);
+ }
+ return text;
+}
 function applyUiLanguage(lang){
  lang=LANG_TEXT[lang]?lang:"id";document.documentElement.lang=lang==="zh"?"zh-CN":lang;
  const dict=LANG_TEXT[lang];
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;while(node=walk.nextNode()){if(!node.__sanyOriginal)node.__sanyOriginal=node.nodeValue;const original=node.__sanyOriginal.trim();if(!original)continue;let value=original;
+ let node;while(node=walk.nextNode()){if(!node.__sanyOriginal)node.__sanyOriginal=node.nodeValue;const original=sanyCanonicalizeText(node.__sanyOriginal).trim();if(!original)continue;let value=original;
  for(const [from,to] of Object.entries(dict)){if(from&&value.includes(from))value=value.split(from).join(to)}
  node.nodeValue=value;
  }
- document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;let v=el.dataset.sanyPlaceholder;for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.placeholder=v});
- document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");let v=el.dataset.sanyAria;for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.setAttribute("aria-label",v)});
+ document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;let v=sanyCanonicalizeText(el.dataset.sanyPlaceholder);for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.placeholder=v});
+ document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");let v=sanyCanonicalizeText(el.dataset.sanyAria);for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.setAttribute("aria-label",v)});
  const select=$("languageSelect");if(select&&select.value!==lang)select.value=lang;localStorage.setItem(LANG_STORAGE_KEY,lang);
 }
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3573,7 +3643,7 @@ document.addEventListener("DOMContentLoaded",()=>{if(typeof LANG_TEXT==="undefin
  $("dashboardPipelineSearch").addEventListener("input",event=>renderCases(event.target.value));
  $("dashboardPipelineSearch").addEventListener("keydown",event=>{if(event.key!=="Enter")return;event.preventDefault();const q=event.target.value.trim();const selected=state.records.find(r=>String(r.doNumber).toLowerCase()===q.toLowerCase());if(selected){selectRecord(selected);message("");return}if(q)requestLookup(q.replace(/\s+/g,"").toUpperCase())});
  $("dashboardPipelineCases").addEventListener("click",event=>{const button=event.target.closest("[data-wdp-open]");if(!button)return;const record=state.records.find(r=>r.doNumber===button.getAttribute("data-wdp-open"));if(record)selectRecord(record)});
- const language=$("languageSelect");if(language)language.addEventListener("change",()=>{renderDetail(state.selected);renderCases($("dashboardPipelineSearch").value);if(state.counts)setCounts(state.counts)});
+ window.addEventListener("sany:languagechange",()=>{renderDetail(state.selected);renderCases($("dashboardPipelineSearch").value);if(state.counts)setCounts(state.counts)});
  document.querySelectorAll('.nav-item[data-page="dashboard"]').forEach(button=>button.addEventListener("click",()=>setTimeout(requestDashboard,350)));
  window.addEventListener("load",()=>setTimeout(requestDashboard,700));
  const registerTranslations=()=>{if(typeof LANG_TEXT==="undefined")return;Object.assign(LANG_TEXT.en,langPack.en);Object.assign(LANG_TEXT.zh,langPack.zh);if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())};
