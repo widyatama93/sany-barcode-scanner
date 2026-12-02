@@ -237,7 +237,7 @@ body.nav-compact .app-nav:not(.nav-expanded) .pwa-install-button{padding:5px;min
 body.nav-compact .app-nav:not(.nav-expanded) .pwa-install-button .install-label{display:none}
 body.nav-compact .app-nav:not(.nav-expanded) .pwa-install-button .install-icon{width:23px;height:23px}
 }
-@media(min-width:701px){.nav-menu-toggle{display:none!important}}
+@media(min-width:901px){.nav-menu-toggle{display:none!important}}
 
 /* Branding restored from the iPhone optimized version */
 .powered-footer{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:96px;padding:10px;margin:14px 0 0;background:#fff;border:1px solid #e5e7eb;border-radius:13px}
@@ -3378,7 +3378,7 @@ window.addEventListener("scroll",()=>{
  if(mobileNavFrame)return;
  mobileNavFrame=requestAnimationFrame(()=>{
   mobileNavFrame=0;
-  if(window.innerWidth<=700)document.body.classList.add("nav-compact");
+  if(window.innerWidth<=900)document.body.classList.add("nav-compact");
   else document.body.classList.remove("nav-compact");
  });
 },{passive:true});
