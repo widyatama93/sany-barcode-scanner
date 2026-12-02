@@ -1701,6 +1701,34 @@ body.page-dashboard .claim-category-panel{border-radius:16px;background:linear-g
 }
 </style>
 
+
+<style id="sany-pda-nav-fit">
+/* PDA: show the full navigation in a compact, scrollable two-column panel. */
+@media(max-width:900px){
+ .app-nav.nav-expanded{
+  position:fixed!important;top:8px!important;left:8px!important;right:8px!important;bottom:auto!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 16px)!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:stretch;
+  gap:6px;padding:11px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  border-radius:15px!important;z-index:1000!important;
+ }
+ .app-nav.nav-expanded .nav-brand,
+ .app-nav.nav-expanded .nav-section-label,
+ .app-nav.nav-expanded .nav-menu-toggle,
+ .app-nav.nav-expanded .pwa-install-button,
+ .app-nav.nav-expanded .language-picker{grid-column:1/-1}
+ .app-nav.nav-expanded .nav-menu-toggle{justify-self:start;margin:0 0 2px}
+ .app-nav.nav-expanded .nav-brand{padding:2px 4px 9px;margin:0}
+ .app-nav.nav-expanded .nav-section-label{padding:4px 8px}
+ .app-nav.nav-expanded .nav-item{
+  width:100%;min-width:0;min-height:42px;padding:7px 8px;gap:7px;
+  align-items:center;font-size:11px;line-height:1.15;white-space:normal
+ }
+ .app-nav.nav-expanded .nav-item:before{width:24px;height:24px;flex-basis:24px}
+ .app-nav.nav-expanded .pwa-install-button{margin-top:2px}
+ .app-nav.nav-expanded .language-picker{margin-top:0;padding-top:8px}
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
