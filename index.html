@@ -399,7 +399,7 @@ body.nav-compact .app-nav:not(.nav-expanded) .pwa-install-button .install-icon{w
 .pda-scan-status.is-error{color:#b10f17}
 @media(max-width:560px){.pda-scan-box{padding:13px}.pda-scan-row{grid-template-columns:1fr}.pda-scan-row .btn{width:100%}}
 
-\n/* Consistent menu transitions */\n.page{min-height:calc(100vh - 70px)}\n@keyframes menuEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}\nbody.page-transitioning.page-dashboard #dashboardExtra,body.page-transitioning.page-scanner .panel,body.page-transitioning.page-monitoring .monitoring-panel,body.page-transitioning.page-card .card-panel{animation:menuEnter .24s ease-out both}\nbody.page-card #monitorCard{min-height:420px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.page-transitioning.page-dashboard #dashboardExtra,body.page-transitioning.page-scanner .panel,body.page-transitioning.page-monitoring .monitoring-panel,body.page-transitioning.page-card .card-panel{animation:none}}\n\n/* Print label and QR only; scanned URL opens a focused monitoring card. */\n.monitor-print-body{grid-template-columns:minmax(0,1fr) minmax(220px, .8fr);align-items:stretch}\n.monitor-print-fields{grid-template-columns:1fr}\n.monitor-print-side{display:grid;grid-template-rows:auto 1fr;gap:12px}\n.monitor-print-reason{grid-column:auto;min-height:0}\n.monitor-print-qr{min-height:145px}\nbody:not(.card-only) .monitor-print-reason p{display:none}\nbody.card-only .topbar,body.card-only .app-nav,body.card-only .hero,body.card-only .stats-grid,body.card-only .stats-bar,body.card-only #dashboardExtra,body.card-only #monitoringPanel,body.card-only .powered-footer,body.card-only .card-actions{display:none!important}\nbody.card-only .page{width:min(960px,calc(100% - 24px));margin:18px auto}\nbody.card-only #cardPanel{display:block!important}\nbody.card-only .monitor-print-card{margin:0 auto}\nbody.card-only .monitor-print-reason p{display:block}\n@media(max-width:700px){.monitor-print-body{grid-template-columns:1fr}.monitor-print-fields{grid-template-columns:1fr 1fr}.monitor-print-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.monitor-print-qr{min-height:100%}}\n@media print{body:not(.card-only) .monitor-print-reason p{display:none}.monitor-print-body{grid-template-columns:minmax(0,1fr) 75mm}.monitor-print-fields{grid-template-columns:1fr}.monitor-print-side{grid-template-rows:auto 1fr}.monitor-print-reason{min-height:0}.monitor-print-qr{min-height:42mm}}\n
+\n/* Consistent menu transitions */\n.page{min-height:calc(100vh - 70px)}\n@keyframes menuEnter{from{opacity:.98}to{opacity:1}}\nbody.page-transitioning.page-dashboard #dashboardExtra,body.page-transitioning.page-scanner .panel,body.page-transitioning.page-monitoring .monitoring-panel,body.page-transitioning.page-card .card-panel{animation:menuEnter .12s ease-out both}\nbody.page-card #monitorCard{min-height:420px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.page-transitioning.page-dashboard #dashboardExtra,body.page-transitioning.page-scanner .panel,body.page-transitioning.page-monitoring .monitoring-panel,body.page-transitioning.page-card .card-panel{animation:none}}\n\n/* Print label and QR only; scanned URL opens a focused monitoring card. */\n.monitor-print-body{grid-template-columns:minmax(0,1fr) minmax(220px, .8fr);align-items:stretch}\n.monitor-print-fields{grid-template-columns:1fr}\n.monitor-print-side{display:grid;grid-template-rows:auto 1fr;gap:12px}\n.monitor-print-reason{grid-column:auto;min-height:0}\n.monitor-print-qr{min-height:145px}\nbody:not(.card-only) .monitor-print-reason p{display:none}\nbody.card-only .topbar,body.card-only .app-nav,body.card-only .hero,body.card-only .stats-grid,body.card-only .stats-bar,body.card-only #dashboardExtra,body.card-only #monitoringPanel,body.card-only .powered-footer,body.card-only .card-actions{display:none!important}\nbody.card-only .page{width:min(960px,calc(100% - 24px));margin:18px auto}\nbody.card-only #cardPanel{display:block!important}\nbody.card-only .monitor-print-card{margin:0 auto}\nbody.card-only .monitor-print-reason p{display:block}\n@media(max-width:700px){.monitor-print-body{grid-template-columns:1fr}.monitor-print-fields{grid-template-columns:1fr 1fr}.monitor-print-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.monitor-print-qr{min-height:100%}}\n@media print{body:not(.card-only) .monitor-print-reason p{display:none}.monitor-print-body{grid-template-columns:minmax(0,1fr) 75mm}.monitor-print-fields{grid-template-columns:1fr}.monitor-print-side{grid-template-rows:auto 1fr}.monitor-print-reason{min-height:0}.monitor-print-qr{min-height:42mm}}\n
 /* Requested label layout: SO, DO, Company stacked; delay appears only on scanned card */
 .monitor-print-fields{grid-template-columns:1fr!important;align-content:start}
 .monitor-print-field{min-height:0}
@@ -2662,10 +2662,11 @@ function requestStats(manual=false){
 }
 function manualRefreshStats(){if(statsInFlight){setStatsInfo("Pembaruan statistik sedang berjalan…");return}requestStats(true)}
 function startStatsAutoRefresh(){
- setTimeout(()=>requestStats(),1200);
+ setTimeout(()=>{if(isDashboardStatsView())requestStats()},1200);
  if(statsTimer)clearInterval(statsTimer);
- statsTimer=setInterval(()=>{if(!statsInFlight&&!saving)requestStats()},STATS_INTERVAL);
+ statsTimer=setInterval(()=>{if(isDashboardStatsView()&&!statsInFlight&&!saving)requestStats()},STATS_INTERVAL);
 }
+function isDashboardStatsView(){return ["page-dashboard","page-scanner","page-shipping"].some(name=>document.body.classList.contains(name))}
 function finishSaving(){clearTimeout(requestTimeout);saving=false;$("saveButton").disabled=false}
 function cancelStatsForSave(){
  clearStatsTimeout();
@@ -2769,7 +2770,7 @@ window.addEventListener("load",()=>{
  renderPhotos();
  if(validateEndpoint())startStatsAutoRefresh();
 });
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!statsInFlight&&!saving)requestStats()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&isDashboardStatsView()&&!statsInFlight&&!saving)requestStats()});
 
 // Monitoring API contract: the Apps Script deployment must support getMonitoring and saveMonitoring.
 let monitoringRows=[];let monitoringWaiter=null,monitoringRetryTimer=null,statsDeferredTimer=null;document.body.classList.add("page-dashboard");
@@ -2812,6 +2813,7 @@ function updateShippingMethodUI(){
   const state=button.querySelector(".shipping-method-state");
   if(state)state.textContent=selected?copy.active:(lang==="en"?"Choose route":lang==="zh"?"选择路线":"Pilih jalur");
  });
+ if(document.body.classList.contains("page-shipping")&&typeof applyUiLanguage==="function")applyUiLanguage(lang,document.querySelector(".scanner-panel"));
 }
 function toggleShippingMethodPicker(){
  if(activeScannerMode!=="shipping")return;
@@ -2866,7 +2868,20 @@ function switchScannerMode(mode){
  setPage(mode);
  requestStats()
 }
-function setPage(name){if(name!=="packing"&&name!=="dispatch")stopWorkflowCamera();const mobileNav=document.querySelector(".app-nav");if(mobileNav)mobileNav.classList.remove("nav-expanded");const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch");document.body.classList.add("page-"+name,"page-transitioning");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});clearTimeout(pageTransitionTimer);pageTransitionTimer=setTimeout(()=>document.body.classList.remove("page-transitioning"),260);if(name==="monitoring")loadMonitoring();if(name==="dashboard")loadMonitoring(true);}
+function setPage(name){
+ if(name!=="packing"&&name!=="dispatch")stopWorkflowCamera();
+ if(name!=="scanner"&&name!=="shipping"&&(scannerRunning||scannerStarting)){if(scannerStarting)cameraAutoStopPending=true;if(scannerRunning)stopScanner()}
+ const mobileNav=document.querySelector(".app-nav");if(mobileNav)mobileNav.classList.remove("nav-expanded");
+ const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
+ document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch");
+ document.body.classList.add("page-"+name,"page-transitioning");
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang());
+ clearTimeout(pageTransitionTimer);pageTransitionTimer=setTimeout(()=>document.body.classList.remove("page-transitioning"),160);
+ if(name==="monitoring")loadMonitoring();
+ if(name==="dashboard")loadMonitoring(true);
+}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="scanner"||b.dataset.page==="shipping")switchScannerMode(b.dataset.page);else if(b.dataset.page==="packing"||b.dataset.page==="dispatch")enterWorkflowPage(b.dataset.page);else setPage(b.dataset.page)}));
 </script>
 <script>
@@ -2898,7 +2913,7 @@ function setWorkflowNotice(id,message,state){
 }
 function workflowOperator(id){return String($(id)?.value||"").trim()}
 function currentUiLang(){return localStorage.getItem(LANG_STORAGE_KEY)||"id"}
-function applyWorkflowLanguage(){if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())}
+function applyWorkflowLanguage(){if(typeof applyUiLanguage==="function"){const root=$(document.body.classList.contains("page-packing")?"packingWorkflowPage":"dispatchWorkflowPage");if(root)applyUiLanguage(currentUiLang(),root)}}
 
 async function startWorkflowCamera(kind){
  const page=kind==="packing"?"packing":"dispatch";
@@ -3105,7 +3120,6 @@ function handleWorkflowResponse(result,requestId){
  }
 }
 function enterWorkflowPage(name){
- stopScanner();
  $("packingWorkflowPage").hidden=name!=="packing";
  $("dispatchWorkflowPage").hidden=name!=="dispatch";
  setPage(name);
@@ -3424,10 +3438,12 @@ Object.assign(LANG_TEXT.zh,{
  "Buka QR":"打开二维码","Cetak Kartu":"打印卡片","Buka kartu":"打开卡片","Kembali":"返回",
  "Data diperbarui secara otomatis":"数据自动更新","Tidak ada hasil pencarian":"没有搜索结果"
 });
-let sanyLanguageTools=null;
+let sanyLanguageTools=null,sanyTranslationVersion=0;
+const sanyTranslatedViews=new Set();
+const sanyLanguageChars=/[A-Za-z\u3400-\u9fff]/;
 function getSanyLanguageTools(){
  const en=LANG_TEXT.en||{},zh=LANG_TEXT.zh||{};
- const signature=Object.keys(en).length+":"+Object.keys(zh).length;
+ const signature=sanyTranslationVersion+":"+Object.keys(en).length+":"+Object.keys(zh).length;
  if(sanyLanguageTools&&sanyLanguageTools.signature===signature)return sanyLanguageTools;
  const reverseExact=new Map(),reversePairs=[];
  [en,zh].forEach(dict=>Object.entries(dict).forEach(([source,target])=>{
@@ -3444,6 +3460,7 @@ function getSanyLanguageTools(){
 }
 function sanyCanonicalizeText(value){
  const text=String(value??""),tools=getSanyLanguageTools();
+ if(!sanyLanguageChars.test(text))return text;
  const exact=tools.reverseExact.get(text);if(exact)return exact;
  let result=text;
  for(const [translated,source] of tools.reversePairs){if(result.includes(translated))result=result.split(translated).join(source)}
@@ -3451,30 +3468,76 @@ function sanyCanonicalizeText(value){
 }
 function sanyTranslateText(value,dict){
  let result=String(value??"");
+ if(!sanyLanguageChars.test(result))return result;
  const language=dict===LANG_TEXT.en?"en":"zh",pairs=getSanyLanguageTools().translationByLanguage[language]||[];
  for(const [source,target] of pairs){if(result.includes(source))result=result.split(source).join(target)}
  return result;
 }
-function applyUiLanguage(lang){
+function translateUiRoot(root,lang,dict){
+ if(!root)return;
+ const skipTags=new Set(["SCRIPT","STYLE","NOSCRIPT","TEMPLATE"]);
+ const translateNode=node=>{
+  const parent=node.parentElement;
+  if(!parent||parent.closest("script,style,noscript,template"))return;
+  if(node.__sanyOriginal===undefined)node.__sanyOriginal=node.nodeValue;
+  if(node.__sanyLanguage===lang&&node.__sanyLanguageVersion===sanyTranslationVersion)return;
+  const original=sanyCanonicalizeText(node.__sanyOriginal).trim();if(!original)return;
+  node.nodeValue=lang==="id"?original:sanyTranslateText(original,dict);
+  node.__sanyLanguage=lang;node.__sanyLanguageVersion=sanyTranslationVersion;
+ };
+ if(root.nodeType===Node.TEXT_NODE){translateNode(root);return}
+ if(root.nodeType!==Node.ELEMENT_NODE)return;
+ if(skipTags.has(root.tagName)||root.hidden||getComputedStyle(root).display==="none"||root.getClientRects().length===0)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+  acceptNode(node){
+   if(node.nodeType===Node.TEXT_NODE)return NodeFilter.FILTER_ACCEPT;
+   if(skipTags.has(node.tagName)||node.hidden||node.getAttribute("aria-hidden")==="true"||getComputedStyle(node).display==="none")return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_SKIP;
+  }
+ });
+ let node;while(node=walker.nextNode())translateNode(node);
+ const fields=[];
+ if(root.matches&&root.matches("[placeholder],[aria-label]"))fields.push(root);
+ fields.push(...root.querySelectorAll("[placeholder],[aria-label]"));
+ fields.forEach(el=>{
+  if(el.hidden||getComputedStyle(el).display==="none"||el.getClientRects().length===0)return;
+  if(el.dataset.sanyLanguage===lang&&el.dataset.sanyLanguageVersion===String(sanyTranslationVersion))return;
+  if(el.hasAttribute("placeholder")){if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;const v=sanyCanonicalizeText(el.dataset.sanyPlaceholder);el.placeholder=lang==="id"?v:sanyTranslateText(v,dict)}
+  if(el.hasAttribute("aria-label")){if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");const v=sanyCanonicalizeText(el.dataset.sanyAria);el.setAttribute("aria-label",lang==="id"?v:sanyTranslateText(v,dict))}
+  el.dataset.sanyLanguage=lang;el.dataset.sanyLanguageVersion=String(sanyTranslationVersion);
+ });
+}
+function applyUiLanguage(lang,root){
  lang=LANG_TEXT[lang]?lang:"id";document.documentElement.lang=lang==="zh"?"zh-CN":lang;
  const dict=LANG_TEXT[lang]||{};getSanyLanguageTools();
- const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;while(node=walk.nextNode()){
-  if(node.__sanyOriginal===undefined)node.__sanyOriginal=node.nodeValue;
-  const original=sanyCanonicalizeText(node.__sanyOriginal).trim();if(!original)continue;
-  node.nodeValue=lang==="id"?original:sanyTranslateText(original,dict);
- }
- document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;const v=sanyCanonicalizeText(el.dataset.sanyPlaceholder);el.placeholder=lang==="id"?v:sanyTranslateText(v,dict)});
- document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");const v=sanyCanonicalizeText(el.dataset.sanyAria);el.setAttribute("aria-label",lang==="id"?v:sanyTranslateText(v,dict))});
  const select=$("languageSelect");if(select&&select.value!==lang)select.value=lang;localStorage.setItem(LANG_STORAGE_KEY,lang);
+ let roots=root?[root]:null;
+ let activePage="";
+ if(!roots){
+  activePage=["dashboard","scanner","monitoring","card","shipping","packing","dispatch"].find(name=>document.body.classList.contains("page-"+name))||"";
+  roots=activePage?[document.querySelector(".page")||document.body]:[document.querySelector(".app-nav"),document.querySelector(".hero")].filter(Boolean);
+ }
+ const viewKey=activePage+":"+lang+":"+sanyTranslationVersion;
+ if(!root&&activePage&&sanyTranslatedViews.has(viewKey))return;
+ roots.forEach(item=>translateUiRoot(item,lang,dict));
+ if(!root&&activePage)sanyTranslatedViews.add(viewKey);
 }
 document.addEventListener("DOMContentLoaded",()=>{
  const select=$("languageSelect");if(!select)return;
  const saved=localStorage.getItem(LANG_STORAGE_KEY)||"id";select.value=saved;
- select.addEventListener("change",()=>{applyUiLanguage(select.value);if(typeof updateShippingMethodUI==="function")updateShippingMethodUI()});
+ select.addEventListener("change",()=>{applyUiLanguage(select.value);if(typeof updateShippingMethodUI==="function")updateShippingMethodUI();window.dispatchEvent(new CustomEvent("sany:languagechange",{detail:{language:select.value}}))});
+ document.querySelectorAll("details").forEach(details=>details.addEventListener("toggle",()=>{if(details.open)translateUiRoot(details,localStorage.getItem(LANG_STORAGE_KEY)||"id",LANG_TEXT[localStorage.getItem(LANG_STORAGE_KEY)||"id"]||{})}));
  applyUiLanguage(saved);
- let translationRefreshTimer=0;
- new MutationObserver(()=>{if(window.__sanyLangApplying)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(()=>{window.__sanyLangApplying=true;applyUiLanguage(localStorage.getItem(LANG_STORAGE_KEY)||"id");window.__sanyLangApplying=false},80)}).observe(document.body,{childList:true,subtree:true});
+ const mutationRoot=document.querySelector(".page")||document.body,pendingNodes=new Set();let translationFrame=0;
+ new MutationObserver(records=>{
+  records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE)pendingNodes.add(node)}));
+  if(!pendingNodes.size||translationFrame)return;
+  translationFrame=requestAnimationFrame(()=>{
+   translationFrame=0;const lang=localStorage.getItem(LANG_STORAGE_KEY)||"id",dict=LANG_TEXT[lang]||{},nodes=[...pendingNodes];
+   const roots=nodes.filter(node=>{let parent=node.parentNode;while(parent&&parent!==mutationRoot){if(pendingNodes.has(parent))return false;parent=parent.parentNode}return true});pendingNodes.clear();
+   roots.forEach(node=>translateUiRoot(node,lang,dict));
+  });
+ }).observe(mutationRoot,{childList:true,subtree:true});
 });
 
 
@@ -3491,6 +3554,7 @@ function toggleMobileNav(){
  const nav=document.querySelector(".app-nav");
  if(!nav)return;
  setMobileNavExpanded(!nav.classList.contains("nav-expanded"));
+ if(nav.classList.contains("nav-expanded")&&typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang(),nav);
 }
 window.addEventListener("scroll",()=>{
  if(mobileNavFrame)return;
@@ -3666,7 +3730,7 @@ document.addEventListener("DOMContentLoaded",()=>{if(typeof LANG_TEXT==="undefin
  window.addEventListener("sany:languagechange",()=>{renderDetail(state.selected);renderCases($("dashboardPipelineSearch").value);if(state.counts)setCounts(state.counts)});
  document.querySelectorAll('.nav-item[data-page="dashboard"]').forEach(button=>button.addEventListener("click",()=>setTimeout(requestDashboard,350)));
  window.addEventListener("load",()=>setTimeout(requestDashboard,700));
- const registerTranslations=()=>{if(typeof LANG_TEXT==="undefined")return;Object.assign(LANG_TEXT.en,langPack.en);Object.assign(LANG_TEXT.zh,langPack.zh);if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())};
+ const registerTranslations=()=>{if(typeof LANG_TEXT==="undefined")return;Object.assign(LANG_TEXT.en,langPack.en);Object.assign(LANG_TEXT.zh,langPack.zh);if(typeof sanyTranslationVersion!=="undefined"){sanyTranslationVersion++;sanyLanguageTools=null}if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang())};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",registerTranslations,{once:true});else registerTranslations();
 })();
 </script>
