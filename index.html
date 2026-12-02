@@ -3424,29 +3424,50 @@ Object.assign(LANG_TEXT.zh,{
  "Buka QR":"打开二维码","Cetak Kartu":"打印卡片","Buka kartu":"打开卡片","Kembali":"返回",
  "Data diperbarui secara otomatis":"数据自动更新","Tidak ada hasil pencarian":"没有搜索结果"
 });
-function sanyCanonicalizeText(value){
- let text=String(value??"");
- const reverse=[];
- [LANG_TEXT.en,LANG_TEXT.zh].forEach(dict=>Object.entries(dict).forEach(([source,target])=>{
-  if(target&&target!==source&&target.length>=5)reverse.push([target,source]);
+let sanyLanguageTools=null;
+function getSanyLanguageTools(){
+ const en=LANG_TEXT.en||{},zh=LANG_TEXT.zh||{};
+ const signature=Object.keys(en).length+":"+Object.keys(zh).length;
+ if(sanyLanguageTools&&sanyLanguageTools.signature===signature)return sanyLanguageTools;
+ const reverseExact=new Map(),reversePairs=[];
+ [en,zh].forEach(dict=>Object.entries(dict).forEach(([source,target])=>{
+  if(target&&target!==source&&target.length>=5){
+   if(!reverseExact.has(target))reverseExact.set(target,source);
+   if(target.length>=9)reversePairs.push([target,source]);
+  }
  }));
- reverse.sort((a,b)=>b[0].length-a[0].length);
- for(const [translated,source] of reverse){
-  if(text===translated){text=source;continue}
-  if(translated.length>=9&&text.includes(translated))text=text.split(translated).join(source);
- }
- return text;
+ reversePairs.sort((a,b)=>b[0].length-a[0].length);
+ const translationPairs=Object.entries(en).concat(Object.entries(zh));
+ const translateLookup=new Map();
+ translationPairs.forEach(([source,target])=>{if(source&&target&&source!==target)translateLookup.set(source,target)});
+ const translationKeys=[...translateLookup.keys()].sort((a,b)=>b.length-a.length);
+ const reverseLookup=new Map(reversePairs);
+ const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const translateRegex=translationKeys.length?new RegExp(translationKeys.map(escapeRegex).join("|"),"g"):null;
+ const reverseRegex=reversePairs.length?new RegExp(reversePairs.map(pair=>escapeRegex(pair[0])).join("|"),"g"):null;
+ sanyLanguageTools={signature,reverseExact,reverseLookup,translateLookup,translateRegex,reverseRegex};
+ return sanyLanguageTools;
+}
+function sanyCanonicalizeText(value){
+ const text=String(value??""),tools=getSanyLanguageTools();
+ const exact=tools.reverseExact.get(text);if(exact)return exact;
+ return tools.reverseRegex?text.replace(tools.reverseRegex,match=>tools.reverseLookup.get(match)||match):text;
+}
+function sanyTranslateText(value,dict){
+ const text=String(value??""),tools=getSanyLanguageTools();
+ return tools.translateRegex?text.replace(tools.translateRegex,match=>dict[match]||tools.translateLookup.get(match)||match):text;
 }
 function applyUiLanguage(lang){
  lang=LANG_TEXT[lang]?lang:"id";document.documentElement.lang=lang==="zh"?"zh-CN":lang;
- const dict=LANG_TEXT[lang];
+ const dict=LANG_TEXT[lang]||{};getSanyLanguageTools();
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;while(node=walk.nextNode()){if(!node.__sanyOriginal)node.__sanyOriginal=node.nodeValue;const original=sanyCanonicalizeText(node.__sanyOriginal).trim();if(!original)continue;let value=original;
- for(const [from,to] of Object.entries(dict)){if(from&&value.includes(from))value=value.split(from).join(to)}
- node.nodeValue=value;
+ let node;while(node=walk.nextNode()){
+  if(node.__sanyOriginal===undefined)node.__sanyOriginal=node.nodeValue;
+  const original=sanyCanonicalizeText(node.__sanyOriginal).trim();if(!original)continue;
+  node.nodeValue=lang==="id"?original:sanyTranslateText(original,dict);
  }
- document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;let v=sanyCanonicalizeText(el.dataset.sanyPlaceholder);for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.placeholder=v});
- document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");let v=sanyCanonicalizeText(el.dataset.sanyAria);for(const [a,b] of Object.entries(dict))v=v.split(a).join(b);el.setAttribute("aria-label",v)});
+ document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sanyPlaceholder)el.dataset.sanyPlaceholder=el.placeholder;const v=sanyCanonicalizeText(el.dataset.sanyPlaceholder);el.placeholder=lang==="id"?v:sanyTranslateText(v,dict)});
+ document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.sanyAria)el.dataset.sanyAria=el.getAttribute("aria-label");const v=sanyCanonicalizeText(el.dataset.sanyAria);el.setAttribute("aria-label",lang==="id"?v:sanyTranslateText(v,dict))});
  const select=$("languageSelect");if(select&&select.value!==lang)select.value=lang;localStorage.setItem(LANG_STORAGE_KEY,lang);
 }
 document.addEventListener("DOMContentLoaded",()=>{
