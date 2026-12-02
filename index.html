@@ -3437,25 +3437,23 @@ function getSanyLanguageTools(){
   }
  }));
  reversePairs.sort((a,b)=>b[0].length-a[0].length);
- const translationPairs=Object.entries(en).concat(Object.entries(zh));
- const translateLookup=new Map();
- translationPairs.forEach(([source,target])=>{if(source&&target&&source!==target)translateLookup.set(source,target)});
- const translationKeys=[...translateLookup.keys()].sort((a,b)=>b.length-a.length);
- const reverseLookup=new Map(reversePairs);
- const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
- const translateRegex=translationKeys.length?new RegExp(translationKeys.map(escapeRegex).join("|"),"g"):null;
- const reverseRegex=reversePairs.length?new RegExp(reversePairs.map(pair=>escapeRegex(pair[0])).join("|"),"g"):null;
- sanyLanguageTools={signature,reverseExact,reverseLookup,translateLookup,translateRegex,reverseRegex};
+ const translationByLanguage={};
+ [["en",en],["zh",zh]].forEach(([language,dict])=>{translationByLanguage[language]=Object.entries(dict).filter(([source,target])=>source&&target&&source!==target).sort((a,b)=>b[0].length-a[0].length)});
+ sanyLanguageTools={signature,reverseExact,reversePairs,translationByLanguage};
  return sanyLanguageTools;
 }
 function sanyCanonicalizeText(value){
  const text=String(value??""),tools=getSanyLanguageTools();
  const exact=tools.reverseExact.get(text);if(exact)return exact;
- return tools.reverseRegex?text.replace(tools.reverseRegex,match=>tools.reverseLookup.get(match)||match):text;
+ let result=text;
+ for(const [translated,source] of tools.reversePairs){if(result.includes(translated))result=result.split(translated).join(source)}
+ return result;
 }
 function sanyTranslateText(value,dict){
- const text=String(value??""),tools=getSanyLanguageTools();
- return tools.translateRegex?text.replace(tools.translateRegex,match=>dict[match]||tools.translateLookup.get(match)||match):text;
+ let result=String(value??"");
+ const language=dict===LANG_TEXT.en?"en":"zh",pairs=getSanyLanguageTools().translationByLanguage[language]||[];
+ for(const [source,target] of pairs){if(result.includes(source))result=result.split(source).join(target)}
+ return result;
 }
 function applyUiLanguage(lang){
  lang=LANG_TEXT[lang]?lang:"id";document.documentElement.lang=lang==="zh"?"zh-CN":lang;
@@ -3475,7 +3473,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  const saved=localStorage.getItem(LANG_STORAGE_KEY)||"id";select.value=saved;
  select.addEventListener("change",()=>{applyUiLanguage(select.value);if(typeof updateShippingMethodUI==="function")updateShippingMethodUI()});
  applyUiLanguage(saved);
- new MutationObserver(()=>{if(!window.__sanyLangApplying){window.__sanyLangApplying=true;applyUiLanguage(localStorage.getItem(LANG_STORAGE_KEY)||"id");window.__sanyLangApplying=false}}).observe(document.body,{childList:true,subtree:true});
+ let translationRefreshTimer=0;
+ new MutationObserver(()=>{if(window.__sanyLangApplying)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(()=>{window.__sanyLangApplying=true;applyUiLanguage(localStorage.getItem(LANG_STORAGE_KEY)||"id");window.__sanyLangApplying=false},80)}).observe(document.body,{childList:true,subtree:true});
 });
 
 
