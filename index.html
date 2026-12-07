@@ -1858,6 +1858,27 @@ body.page-cancelhandover #cancelHandoverPage .cancel-submit{min-height:50px;bord
 }
 @media(prefers-reduced-motion:reduce){body.page-cancelhandover #cancelHandoverPage *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
+<style id="cancel-handover-aesthetic-v2">
+/* Use a tablet layout before the fixed workspace sidebar makes content too narrow. */
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(112px,145px));gap:9px;align-items:center;justify-content:initial}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions .cancel-btn{min-width:0;width:100%}
+@media(max-width:1100px){
+ body.page-cancelhandover #cancelHandoverPage .cancel-hero{flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;text-align:left}
+ body.page-cancelhandover #cancelHandoverPage .cancel-hero-copy{width:100%;max-width:720px}
+ body.page-cancelhandover #cancelHandoverPage .cancel-hero h1{max-width:none}
+ body.page-cancelhandover #cancelHandoverPage .cancel-flow{align-self:flex-start;width:min(100%,370px);min-width:0}
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields label:first-child,
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields .cancel-other-category{grid-column:1/-1}
+ body.page-cancelhandover #cancelHandoverPage .cancel-work-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions{grid-template-columns:1fr}
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{grid-column:1}
+ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions .cancel-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields input,body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields select{transition:none}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
