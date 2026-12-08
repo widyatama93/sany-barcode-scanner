@@ -1957,6 +1957,90 @@ body.page-cancelhandover #cancelHandoverPage .cancel-submit{min-width:225px;min-
 }
 @media(prefers-reduced-motion:reduce){body.page-cancelhandover #cancelHandoverPage *{transition:none!important}}
 </style>
+<style id="cancel-handover-aesthetic-v4">
+/* SANY operations design system: deliberate hierarchy, durable contrast, and calm surfaces */
+body.page-cancelhandover #cancelHandoverPage{--ops-ink:#1f242c;--ops-muted:#697483;--ops-line:#e3e7ed;--ops-red:#d71920;--ops-gold:#f5c51b;--ops-surface:#fff;--ops-shadow:0 14px 34px rgba(26,33,44,.075)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero{isolation:isolate;min-height:188px;margin-bottom:20px;padding:32px 36px;border:1px solid rgba(255,255,255,.36);border-radius:23px;background:radial-gradient(ellipse at 82% 12%,rgba(255,255,255,.11),transparent 25%),linear-gradient(112deg,#171a20 0%,#242932 59%,#c70b18 59.2%,#aa0613 100%);box-shadow:0 22px 46px rgba(23,28,38,.19),inset 0 1px rgba(255,255,255,.12)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero:before{position:absolute;z-index:0;content:"";left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#fff0a8,#f5c51b 48%,#d71920)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero:after{right:7%;top:-140px;width:350px;height:350px;border-color:rgba(255,255,255,.12);box-shadow:0 0 0 28px rgba(255,255,255,.027),0 0 0 62px rgba(255,255,255,.02)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero-copy{max-width:760px}
+body.page-cancelhandover #cancelHandoverPage .cancel-kicker{display:flex;align-items:center;gap:9px;margin-bottom:11px;color:#ffdc55;font-size:9px;letter-spacing:1.9px}
+body.page-cancelhandover #cancelHandoverPage .cancel-kicker:before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0a8,#f5c51b)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero h1{font-size:clamp(25px,3.25vw,35px);line-height:1.08;letter-spacing:-.8px;text-shadow:0 3px 14px rgba(0,0,0,.2)}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero p{max-width:540px;margin-top:12px;color:rgba(255,255,255,.77);font-size:12px;line-height:1.65}
+body.page-cancelhandover #cancelHandoverPage .cancel-flow{gap:12px;padding:13px 18px;border-color:rgba(255,255,255,.24);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.055));box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 25px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+body.page-cancelhandover #cancelHandoverPage .cancel-flow-step{min-width:60px;gap:7px;color:#f5f6f7;font-size:8px;letter-spacing:.65px}
+body.page-cancelhandover #cancelHandoverPage .cancel-flow-step i{width:34px;height:34px;border-color:rgba(255,255,255,.45);background:rgba(16,19,24,.26);box-shadow:0 0 0 4px rgba(255,255,255,.04);font-weight:850}
+body.page-cancelhandover #cancelHandoverPage .cancel-flow-step.is-active i{border-color:var(--ops-gold);background:linear-gradient(145deg,#ffe36f,#f5c51b);color:#252a31;box-shadow:0 0 0 4px rgba(245,197,27,.17),0 5px 14px rgba(0,0,0,.2)}
+body.page-cancelhandover #cancelHandoverPage .cancel-flow-line{height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(245,197,27,.8),rgba(255,255,255,.3))}
+body.page-cancelhandover #cancelHandoverPage .cancel-card{padding:22px;border:1px solid var(--ops-line);border-top:3px solid var(--ops-red);border-radius:19px;background:linear-gradient(155deg,#fff 0%,#fff 78%,#fdfcf8 100%);box-shadow:var(--ops-shadow),inset 0 1px #fff}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-card,body.page-cancelhandover #cancelHandoverPage .cancel-queue{border-top-color:var(--ops-gold)}
+body.page-cancelhandover #cancelHandoverPage .cancel-card-head{position:relative;align-items:center;margin-bottom:19px;padding-bottom:14px;border-bottom:1px solid #edf0f3}
+body.page-cancelhandover #cancelHandoverPage .cancel-card-head h2{color:var(--ops-ink);font-size:13px;letter-spacing:.65px}
+body.page-cancelhandover #cancelHandoverPage .cancel-card-head p{margin-top:6px;color:#818b98;font-size:10px;line-height:1.55}
+body.page-cancelhandover #cancelHandoverPage .cancel-step-badge{padding:8px 12px;border-color:#efdfaa;border-radius:999px;background:linear-gradient(135deg,#fffbed,#fff4cd);color:#745800;box-shadow:inset 0 1px #fff;font-size:8px;letter-spacing:.8px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields{gap:14px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields label{gap:8px;color:#596575;font-size:9px;letter-spacing:.55px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields input,body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields select{height:47px;border:1px solid #dfe4ea;border-radius:11px;background:linear-gradient(180deg,#fff,#fbfcfd);color:#222831;box-shadow:0 2px 6px rgba(25,32,42,.025);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields input:focus,body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields select:focus{outline:0;border-color:#d5ad0e;background:#fff;box-shadow:0 0 0 3px rgba(245,197,27,.18),0 4px 12px rgba(27,34,43,.06)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields input[readonly]{border-color:#e5e8ed;background:linear-gradient(180deg,#f7f8fa,#f0f2f5);color:#687382}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items{margin-top:19px;padding:16px;border:1px solid #e3e7ec;border-radius:15px;background:linear-gradient(145deg,#fafbfc,#f5f7f9);box-shadow:inset 0 1px #fff}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items-head{margin-bottom:13px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items-head h3{font-size:11px;letter-spacing:1.05px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items-head span{color:#77818e}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items-columns{color:#8b94a0;font-size:8px;letter-spacing:.9px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-item-row{margin-top:8px;padding:4px 6px;border:1px solid #e7eaee;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(26,33,44,.04)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-item-number{color:#967000;font-size:10px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-item-row input{height:42px;border-color:#e5e8ed;border-radius:9px;background:#fbfcfd}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-unit{border-color:#eee2b9;border-radius:9px;background:linear-gradient(135deg,#fffdf5,#fff5d7);color:#8c6900;font-weight:900}
+body.page-cancelhandover #cancelHandoverPage .cancel-add-item{min-height:39px;border-color:#ead681;border-radius:10px;background:linear-gradient(135deg,#fffbed,#fff3ca);color:#40350e;box-shadow:0 3px 9px rgba(132,101,0,.07)}
+body.page-cancelhandover #cancelHandoverPage .cancel-add-item:hover{transform:translateY(-1px);box-shadow:0 7px 15px rgba(132,101,0,.12)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-remarks{margin-top:16px;padding:14px 15px;border:1px solid #e4e8ed;border-left:3px solid var(--ops-gold);border-radius:13px;background:linear-gradient(140deg,#fff,#fcfcfa)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-remarks>span{color:#343b45;font-size:9px;letter-spacing:.9px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-remarks textarea{border-color:#e2e6eb;border-radius:10px;background:#fafbfd}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-remarks textarea:focus{outline:0;border-color:#d5ad0e;box-shadow:0 0 0 3px rgba(245,197,27,.15)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions{gap:11px;margin-top:17px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{min-height:44px;display:flex;align-items:center;gap:9px;padding:11px 14px;border-color:#e5e8ed;border-radius:11px;background:linear-gradient(100deg,#f7f8fa,#f1f3f6);color:#647080;font-size:11px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:linear-gradient(135deg,#f8d958,#d6aa00);box-shadow:0 0 0 3px rgba(245,197,27,.14)}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-buttons{gap:10px}
+body.page-cancelhandover #cancelHandoverPage .cancel-btn{min-height:46px;border-radius:11px;font-size:9px;letter-spacing:.5px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+body.page-cancelhandover #cancelHandoverPage .cancel-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 18px rgba(25,30,40,.15)}
+body.page-cancelhandover #cancelHandoverPage .cancel-btn-dark{border-color:#262a32;background:linear-gradient(145deg,#313640,#1d2027);box-shadow:0 4px 10px rgba(25,30,40,.13)}
+body.page-cancelhandover #cancelHandoverPage .cancel-btn-primary{border-color:#bf0c18;background:linear-gradient(115deg,#e31d2b,#bd0010 75%,#a5000e);box-shadow:0 6px 15px rgba(190,0,16,.2),inset 0 1px rgba(255,255,255,.2)}
+body.page-cancelhandover #cancelHandoverPage .cancel-btn:disabled{filter:saturate(.55)}
+body.page-cancelhandover #cancelHandoverPage .cancel-work-grid{gap:18px}
+body.page-cancelhandover #cancelHandoverPage .cancel-camera{border-color:#333a45;border-radius:16px;box-shadow:inset 0 1px rgba(255,255,255,.13),0 10px 23px rgba(20,24,31,.16)}
+body.page-cancelhandover #cancelHandoverPage .cancel-camera-mark{box-shadow:0 0 0 5px rgba(245,197,27,.14),0 7px 16px rgba(0,0,0,.22)}
+body.page-cancelhandover #cancelHandoverPage .cancel-date-box,body.page-cancelhandover #cancelHandoverPage .cancel-pda{border-color:#e2e6ec;border-radius:14px;background:linear-gradient(145deg,#fff,#f7f8fa);box-shadow:0 4px 13px rgba(26,32,42,.04)}
+body.page-cancelhandover #cancelHandoverPage .cancel-date-box input,body.page-cancelhandover #cancelHandoverPage .cancel-pda-row input,body.page-cancelhandover #cancelHandoverPage .cancel-manual-row input{border-color:#dfe4eb;border-radius:10px}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-card{background:linear-gradient(145deg,#fff 0%,#fff 65%,#fff9e9 100%)}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-metric{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#fff,#f7f9fb);box-shadow:0 4px 11px rgba(27,34,45,.045)}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-metric:before{position:absolute;content:"";left:0;top:0;bottom:0;width:3px;background:#cdd3db}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-metric--gold:before{background:linear-gradient(180deg,#f8df81,#e2b717)}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-metric--green:before{background:linear-gradient(180deg,#65c58b,#17834a)}
+body.page-cancelhandover #cancelHandoverPage .cancel-summary-metric strong{font-size:27px;letter-spacing:-.7px}
+body.page-cancelhandover #cancelHandoverPage .cancel-queue{background:linear-gradient(145deg,#fff 0%,#fff 73%,#fffaf0 100%)}
+body.page-cancelhandover #cancelHandoverPage .cancel-do-row{border-color:#e2e7ed;border-radius:14px;background:linear-gradient(110deg,#fff,#fafbfd);box-shadow:0 4px 11px rgba(25,30,40,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+body.page-cancelhandover #cancelHandoverPage .cancel-do-row:hover{transform:translateY(-1px);border-color:#d6dce4;box-shadow:0 8px 18px rgba(25,30,40,.075)}
+body.page-cancelhandover #cancelHandoverPage .cancel-do-main small{font-size:8px;letter-spacing:.8px}
+body.page-cancelhandover #cancelHandoverPage .cancel-do-main strong{font-size:13px;letter-spacing:.25px}
+body.page-cancelhandover #cancelHandoverPage .cancel-photo-thumb{width:44px;height:44px;border-radius:11px;box-shadow:0 3px 8px rgba(20,25,34,.09)}
+body.page-cancelhandover #cancelHandoverPage .cancel-safe-note{border-radius:12px;box-shadow:inset 0 1px rgba(255,255,255,.9)}
+body.page-cancelhandover #cancelHandoverPage .cancel-submit{min-width:230px;min-height:49px;border-radius:12px;letter-spacing:.65px}
+@media(max-width:850px){
+body.page-cancelhandover #cancelHandoverPage .cancel-hero{padding:25px 23px}
+body.page-cancelhandover #cancelHandoverPage .cancel-card{padding:17px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-fields{gap:11px}
+}
+@media(max-width:560px){
+body.page-cancelhandover #cancelHandoverPage .cancel-hero{min-height:0;padding:22px 18px;border-radius:18px}
+body.page-cancelhandover #cancelHandoverPage .cancel-hero h1{font-size:22px}
+body.page-cancelhandover #cancelHandoverPage .cancel-card{padding:15px;border-radius:16px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-items{padding:10px}
+body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body.page-cancelhandover #cancelHandoverPage *{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
