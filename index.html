@@ -2041,6 +2041,41 @@ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{font-size:
 }
 @media(prefers-reduced-motion:reduce){body.page-cancelhandover #cancelHandoverPage *{transition:none!important}}
 </style>
+<style id="sany-premium-sidebar-v1">
+/* Premium SANY workspace navigation */
+.app-nav{background:radial-gradient(ellipse at 100% 0%,rgba(215,25,32,.17),transparent 34%),linear-gradient(155deg,#22262d 0%,#191c21 52%,#14161a 100%);border:1px solid rgba(255,255,255,.075);box-shadow:0 18px 44px rgba(10,14,20,.24),inset 0 1px rgba(255,255,255,.055)}
+.nav-brand{border-bottom:1px solid transparent!important;border-image:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.035)) 1}
+.nav-brand-logo{height:41px;border-radius:7px;background:#e51d26;box-shadow:0 6px 16px rgba(215,25,32,.23);transition:filter .18s ease,transform .18s ease}
+.nav-brand-logo:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.nav-brand-copy small{color:#d6dae0;letter-spacing:.95px}
+.nav-section-label{display:flex;align-items:center;gap:8px;padding:12px 10px 6px;color:#9299a4;font-size:9px;letter-spacing:1.7px}
+.nav-section-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffc928;box-shadow:0 0 0 4px rgba(255,201,40,.12)}
+.nav-item{position:relative;overflow:hidden;min-height:48px;border:1px solid transparent;color:#d5d9df;letter-spacing:.05px;transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.nav-item:before{border:1px solid rgba(255,255,255,.045);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055));box-shadow:inset 0 1px rgba(255,255,255,.045);transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.nav-item:hover{transform:translateX(2px);border-color:rgba(255,255,255,.075);background:linear-gradient(100deg,rgba(255,255,255,.075),rgba(255,255,255,.025));color:#fff}
+.nav-item:hover:before{background:linear-gradient(145deg,rgba(255,201,40,.2),rgba(255,255,255,.06));color:#ffe17b}
+.nav-item.active{border-color:rgba(255,231,145,.7);background:linear-gradient(108deg,#ffe06a 0%,#ffc928 48%,#f3b915 100%);color:#1c2026;box-shadow:0 8px 20px rgba(255,201,40,.19),inset 0 1px rgba(255,255,255,.65)}
+.nav-item.active:before{border-color:rgba(20,24,29,.06);background:linear-gradient(145deg,rgba(30,34,40,.15),rgba(30,34,40,.07));color:#252a31;box-shadow:inset 0 1px rgba(255,255,255,.2)}
+.nav-item.active:after{position:absolute;content:"";left:0;top:9px;bottom:9px;width:3px;border-radius:0 4px 4px 0;background:#d71920;box-shadow:0 0 9px rgba(215,25,32,.35)}
+.language-picker{border-top:1px solid transparent!important;border-image:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.035)) 1;color:#b9c0ca}
+.language-picker select{height:40px;border:1px solid #4b525d;border-radius:10px;background:linear-gradient(145deg,#292e36,#20242b);box-shadow:inset 0 1px rgba(255,255,255,.07),0 3px 8px rgba(0,0,0,.12);color:#f7f8fa;transition:border-color .18s ease,box-shadow .18s ease}
+.language-picker select:hover{border-color:#777f8a}
+.language-picker select:focus-visible{outline:2px solid rgba(255,201,40,.7);outline-offset:2px}
+.pwa-install-button{border:1px solid rgba(255,211,72,.92);background:linear-gradient(112deg,#ed1c24 0%,#c80f1c 60%,#a80915 100%);box-shadow:0 8px 20px rgba(215,25,32,.22),inset 0 1px rgba(255,255,255,.2);letter-spacing:.35px}
+.pwa-install-button:hover{box-shadow:0 11px 24px rgba(215,25,32,.31),inset 0 1px rgba(255,255,255,.22)}
+.install-icon{width:27px;height:27px;border-radius:9px;background:linear-gradient(145deg,#ffdb4e,#ffc21a);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+@media(min-width:901px){
+ .app-nav{padding:18px 13px;border-radius:20px}
+ .nav-brand{padding:5px 6px 18px;margin-bottom:8px}
+ .nav-item{border-radius:12px}
+ .language-picker{padding-top:15px}
+}
+@media(max-width:900px){
+ .app-nav{border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px rgba(10,14,20,.21),inset 0 1px rgba(255,255,255,.05)}
+ .nav-item.active{box-shadow:0 7px 16px rgba(255,201,40,.18),inset 0 1px rgba(255,255,255,.55)}
+}
+@media(prefers-reduced-motion:reduce){.nav-brand-logo,.nav-item,.nav-item:before,.language-picker select,.pwa-install-button{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
