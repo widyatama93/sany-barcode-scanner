@@ -16,6 +16,8 @@
  * The stable Monitoring ID is generated once and remains unchanged on updates.
  */
 const MONITORING_SHEET_NAME = "Monitoring";
+const MONITORING_CACHE_KEY = "sany_monitoring_records_v1";
+const MONITORING_CACHE_SECONDS = 45;
 const MONITORING_HEADERS = [
   "Monitoring ID", "Sales Order", "Delivery Order", "Company", "Reason Delay",
   "PIC", "Status", "Created At", "Last Updated"
@@ -48,6 +50,12 @@ function handleMonitoringRequest_(payload) {
 }
 
 function getMonitoringRecords_() {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get(MONITORING_CACHE_KEY);
+  if (cached) {
+    try { return JSON.parse(cached); } catch (error) { cache.remove(MONITORING_CACHE_KEY); }
+  }
+
   const sheet = setupMonitoringSheet_();
   const rows = sheet.getDataRange().getValues();
   const records = [];
@@ -65,7 +73,11 @@ function getMonitoringRecords_() {
       lastUpdated: row[8] instanceof Date ? row[8].toISOString() : String(row[8] || "")
     });
   }
-  return { success: true, action: "getMonitoring", records: records, updatedAt: now.toISOString() };
+  const result = { success: true, action: "getMonitoring", records: records, updatedAt: now.toISOString() };
+  // Apps Script cache values have a 100 KB limit; skip oversized responses safely.
+  const serialized = JSON.stringify(result);
+  if (serialized.length < 95000) cache.put(MONITORING_CACHE_KEY, serialized, MONITORING_CACHE_SECONDS);
+  return result;
 }
 
 function saveMonitoringRecord_(record) {
@@ -110,6 +122,7 @@ function saveMonitoringRecord_(record) {
     String(record.reasonDelay).trim(), String(record.pic).trim(), status, createdAt, now];
   if (rowNumber) sheet.getRange(rowNumber, 1, 1, row.length).setValues([row]);
   else sheet.appendRow(row);
+  CacheService.getScriptCache().remove(MONITORING_CACHE_KEY);
 
   return {
     success: true, action: action, monitoringId: id, message: "Monitoring tersimpan.",
@@ -119,3 +132,4 @@ function saveMonitoringRecord_(record) {
       lastUpdated: now.toISOString() }
   };
 }
+
