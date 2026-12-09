@@ -4510,5 +4510,22 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
  controls.addEventListener("mouseenter",()=>clearTimeout(timer));controls.addEventListener("mouseleave",schedule);controls.addEventListener("focusin",()=>clearTimeout(timer));controls.addEventListener("focusout",event=>{if(!controls.contains(event.relatedTarget))schedule()});window.addEventListener("sany:languagechange",()=>show(current));document.addEventListener("visibilitychange",schedule);new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});show(0);
 })();
 </script>
+
+<style id="consistent-menu-canvas-width">
+/* Keep the hero, page panels, and footer aligned to one shared canvas across every route. */
+main.page>:not(.app-nav){
+ width:min(1180px,100%)!important;
+ max-width:1180px!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+ box-sizing:border-box!important
+}
+body.page-monitoring main.page>#monitoringPanel,
+body.page-card main.page>#cardPanel,
+body.page-cancelhandover main.page>#cancelHandoverPage{
+ width:min(1180px,100%)!important;
+ max-width:1180px!important
+}
+</style>
 </body>
 </html>
