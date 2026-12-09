@@ -4512,7 +4512,7 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
 </script>
 
 <style id="consistent-menu-canvas-width">
-/* Keep the hero, page panels, and footer aligned to one shared canvas across every route. */
+/* Keep every route on the same centered content canvas. */
 main.page>:not(.app-nav){
  width:min(1180px,100%)!important;
  max-width:1180px!important;
@@ -4525,6 +4525,19 @@ body.page-card main.page>#cardPanel,
 body.page-cancelhandover main.page>#cancelHandoverPage{
  width:min(1180px,100%)!important;
  max-width:1180px!important
+}
+/* Cancel handover had its own narrow main container; restore the shared app shell width. */
+@media(min-width:901px){
+ body.page-cancelhandover main.page{
+  width:auto!important;max-width:none!important;margin:0!important;
+  padding:20px 30px 42px 294px!important
+ }
+}
+@media(max-width:900px){
+ body.page-cancelhandover main.page{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:10px 11px 28px!important
+ }
 }
 </style>
 </body>
