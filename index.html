@@ -4064,6 +4064,100 @@ body.page-monitoring .monitor-fields{grid-template-columns:repeat(3,minmax(0,1fr
  body.page-monitoring .monitor-toolbar .btn-red{transition:none!important}
 }
 </style>
+<style id="sany-monitoring-layout-recovery-v95">
+/* Bind monitoring layout to its panel so it stays styled during SPA navigation. */
+#monitoringPanel{overflow:hidden!important;border:1px solid #e0e4eb!important;border-top:4px solid #d71920!important;border-radius:20px!important;background:#fff!important;box-shadow:0 16px 42px rgba(24,31,43,.09)!important}
+#monitoringPanel>.panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:74px!important;margin:0!important;padding:16px 22px!important;border:0!important;border-radius:0!important;background:linear-gradient(108deg,#d71920 0%,#bd0712 66%,#20242b 66%,#292d34 100%)!important;color:#fff!important}
+#monitoringPanel>.panel-head .section-title{margin:0!important;color:#fff!important;font-size:15px!important;font-weight:900!important;letter-spacing:1px!important}
+#monitoringPanel>.panel-head .btn{min-height:40px!important;padding:9px 16px!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:10px!important;background:#20242b!important;color:#fff!important}
+#monitoringPanel .monitor-toolbar{display:grid!important;grid-template-columns:minmax(200px,1fr) 180px auto!important;align-items:center!important;gap:10px!important;margin:18px 22px 10px!important;padding:13px!important;border:1px solid #e3e7ed!important;border-radius:14px!important;background:linear-gradient(110deg,#fff 0%,#fffdf5 100%)!important;box-shadow:0 5px 16px rgba(24,31,43,.045)!important}
+#monitoringPanel .monitor-toolbar input,#monitoringPanel .monitor-toolbar select{display:block!important;width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:10px 13px!important;border:1px solid #d9dfe8!important;border-radius:10px!important;background:#fff!important;color:#20242b!important;font:500 13px/1.3 inherit!important}
+#monitoringPanel .monitor-toolbar input:focus,#monitoringPanel .monitor-toolbar select:focus{outline:none!important;border-color:#d71920!important;box-shadow:0 0 0 3px rgba(215,25,32,.12)!important}
+#monitoringPanel .monitor-toolbar .btn-red{min-height:44px!important;margin:0!important;padding:10px 16px!important;border-radius:10px!important;white-space:nowrap!important}
+#monitoringPanel .monitor-notice{margin:0 22px 8px!important;padding:0 3px!important;line-height:1.5!important}
+#monitoringPanel .monitor-notice:empty{display:none!important}
+#monitoringPanel .monitor-selection-bar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;margin:12px 22px!important;padding:13px 15px!important;border:1px solid #eadb9d!important;border-radius:13px!important;background:linear-gradient(105deg,#fff9e7,#fff 58%,#f8f9fb)!important;box-shadow:0 5px 15px rgba(24,31,43,.045)!important}
+#monitoringPanel .monitor-selection-caption{display:grid!important;gap:4px!important;min-width:180px!important}
+#monitoringPanel .monitor-selection-caption strong{display:block!important;font-size:13px!important;color:#20242b!important}
+#monitoringPanel .monitor-selection-caption span{display:block!important;font-size:11px!important;line-height:1.45!important;color:#68707b!important}
+#monitoringPanel .monitor-selection-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:1!important}
+#monitoringPanel .monitor-selection-actions button{flex:1 1 0!important;width:auto!important;max-width:155px!important;min-height:40px!important;margin:0!important;padding:8px 10px!important;border:0!important;border-radius:9px!important;color:#fff!important;font-size:11px!important;font-weight:850!important}
+#monitoringPanel .monitor-selection-actions .monitor-action-open{background:linear-gradient(135deg,#303640,#17191d)!important}
+#monitoringPanel .monitor-selection-actions .monitor-action-print{background:linear-gradient(135deg,#e5222b,#b90d18)!important}
+#monitoringPanel .table-wrap{display:block!important;margin:0 22px 17px!important;overflow:auto!important;border:1px solid #e0e5ec!important;border-radius:14px!important;background:#fff!important;box-shadow:0 6px 18px rgba(24,31,43,.04)!important}
+#monitoringPanel .table-wrap table{display:table!important;width:100%!important;min-width:1080px!important;margin:0!important;border-collapse:separate!important;border-spacing:0!important;font-size:12px!important}
+#monitoringPanel .table-wrap thead th{position:sticky!important;top:0!important;z-index:2!important;padding:13px 10px!important;border:0!important;border-bottom:1px solid #dce2e9!important;background:#f2f4f7!important;color:#38404b!important;font-size:10px!important;font-weight:850!important;letter-spacing:.45px!important;text-transform:uppercase!important}
+#monitoringPanel .table-wrap tbody td{padding:12px 10px!important;border:0!important;border-bottom:1px solid #edf0f4!important;color:#343b45!important;font-size:12px!important;line-height:1.45!important;vertical-align:middle!important}
+#monitoringPanel .table-wrap tbody tr:last-child td{border-bottom:0!important}
+#monitoringPanel .table-wrap tbody tr:nth-child(even){background:#fafbfc!important}
+#monitoringPanel .table-wrap tbody tr:hover{background:#fff9e8!important}
+#monitorRows td:first-child,#monitorRows td:nth-child(6),#monitorRows td:nth-child(7),#monitorRows td:nth-child(9),#monitorRows td:last-child{text-align:center!important}
+#monitorRows td:nth-child(4),#monitorRows td:nth-child(5){min-width:145px!important}
+#monitorRows td:last-child img{display:block!important;width:72px!important;height:72px!important;margin:0 auto!important;padding:4px!important;border:1px solid #e2e6ec!important;border-radius:9px!important;background:#fff!important}
+#monitorRows td:first-child input[type=checkbox],#selectAllMonitoring{width:17px!important;height:17px!important;margin:0!important;accent-color:#d71920!important;cursor:pointer!important}
+#monitoringPanel .monitor-editor{display:block!important;margin:0 22px 22px!important;overflow:hidden!important;border:1px solid #e1e5eb!important;border-radius:14px!important;background:#fff!important;box-shadow:0 5px 16px rgba(24,31,43,.05)!important}
+#monitoringPanel .monitor-editor>summary{display:flex!important;align-items:center!important;gap:12px!important;min-height:70px!important;padding:12px 16px!important;border:0!important;list-style:none!important;cursor:pointer!important;background:linear-gradient(100deg,#fff,#fff8ed)!important}
+#monitoringPanel .monitor-editor>summary::-webkit-details-marker{display:none!important}
+#monitoringPanel .monitor-form-mark{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:11px!important;background:#d71920!important;color:#fff!important;font-size:23px!important}
+#monitoringPanel .monitor-form-heading{display:grid!important;gap:4px!important;flex:1!important;min-width:0!important}
+#monitoringPanel .monitor-form-heading strong{display:block!important;color:#20242b!important;font-size:14px!important;font-weight:850!important}
+#monitoringPanel .monitor-form-heading small{display:block!important;color:#68707b!important;font-size:11px!important;line-height:1.4!important}
+#monitoringPanel .monitor-form-state{padding:5px 8px!important;border:1px solid #f0d28b!important;border-radius:99px!important;background:#fff8e4!important;color:#846000!important;font-size:9px!important;font-weight:850!important}
+#monitoringPanel .monitor-form-chevron{font-size:20px!important;line-height:1!important;color:#68707b!important}
+#monitoringPanel .monitor-editor form{display:block!important;padding:18px!important;border-top:1px solid #edf0f4!important}
+#monitoringPanel .monitor-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0 0 16px!important}
+#monitoringPanel .monitor-fields label{display:grid!important;gap:6px!important;min-width:0!important;color:#424852!important;font-size:11px!important;font-weight:800!important}
+#monitoringPanel .monitor-fields input,#monitoringPanel .monitor-fields select{display:block!important;width:100%!important;min-width:0!important;min-height:43px!important;margin:0!important;padding:10px 12px!important;border:1px solid #d8dde5!important;border-radius:9px!important;background:#fff!important;color:#20242b!important;font:500 13px/1.3 inherit!important}
+#monitoringPanel .monitor-form-actions{display:flex!important;flex-wrap:wrap!important;gap:9px!important;padding-top:14px!important;border-top:1px solid #edf0f4!important}
+#monitoringPanel .monitor-form-actions .btn{min-height:42px!important;margin:0!important;padding:10px 15px!important;border-radius:9px!important}
+#monitorRows td[colspan]{padding:18px!important;text-align:center!important;color:#697383!important;background:#fbfcfe!important}
+@media(max-width:700px){
+ #monitoringPanel{border-radius:16px!important}
+ #monitoringPanel>.panel-head{min-height:64px!important;padding:12px 13px!important}
+ #monitoringPanel>.panel-head .section-title{font-size:12px!important;letter-spacing:.55px!important}
+ #monitoringPanel>.panel-head .btn{min-height:36px!important;padding:8px 10px!important;font-size:10px!important}
+ #monitoringPanel .monitor-toolbar{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;margin:12px 11px 8px!important;padding:10px!important}
+ #monitoringPanel .monitor-toolbar input{grid-column:1/-1!important}
+ #monitoringPanel .monitor-toolbar .btn-red{padding:9px 11px!important;font-size:10px!important}
+ #monitoringPanel .monitor-selection-bar{align-items:stretch!important;flex-direction:column!important;gap:10px!important;margin:9px 11px!important;padding:11px!important}
+ #monitoringPanel .monitor-selection-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important}
+ #monitoringPanel .monitor-selection-actions button{max-width:none!important;min-width:0!important;padding:8px 3px!important;font-size:9px!important}
+ #monitoringPanel .table-wrap{margin:0 11px 12px!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ #monitoringPanel .table-wrap table{display:block!important;min-width:0!important}
+ #monitoringPanel .table-wrap thead{display:none!important}
+ #monitoringPanel .table-wrap tbody{display:grid!important;gap:9px!important}
+ #monitoringPanel .table-wrap tbody tr{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 10px!important;margin:0!important;padding:40px 12px 10px!important;border:1px solid #e1e5ec!important;border-radius:13px!important;background:#fff!important;box-shadow:0 4px 13px rgba(24,31,43,.05)!important}
+ #monitoringPanel .table-wrap tbody td{display:block!important;min-width:0!important;margin:0!important;padding:8px 0!important;border:0!important;border-bottom:1px solid #f0f2f5!important;text-align:left!important;overflow-wrap:anywhere!important}
+ #monitoringPanel .table-wrap tbody td:before{display:block!important;margin:0 0 4px!important;color:#828b99!important;font-size:9px!important;font-weight:850!important;letter-spacing:.6px!important}
+ #monitorRows td:first-child{position:absolute!important;top:10px!important;left:12px!important;padding:0!important;border:0!important}
+ #monitorRows td:first-child:after{content:"PILIH DATA";margin-left:8px;color:#697383;font-size:9px;font-weight:850;letter-spacing:.6px;vertical-align:2px}
+ #monitorRows td:nth-child(2):before{content:"SALES ORDER"}
+ #monitorRows td:nth-child(3):before{content:"DELIVERY ORDER"}
+ #monitorRows td:nth-child(4),#monitorRows td:nth-child(5),#monitorRows td:nth-child(8),#monitorRows td:last-child{grid-column:1/-1!important}
+ #monitorRows td:nth-child(4):before{content:"COMPANY"}
+ #monitorRows td:nth-child(5):before{content:"REASON DELAY"}
+ #monitorRows td:nth-child(6):before{content:"PIC"}
+ #monitorRows td:nth-child(7):before{content:"AGING"}
+ #monitorRows td:nth-child(8):before{content:"LAST UPDATED"}
+ #monitorRows td:nth-child(9):before{content:"STATUS"}
+ #monitorRows td:last-child{display:flex!important;align-items:center!important;gap:10px!important;padding-top:9px!important;border-bottom:0!important}
+ #monitorRows td:last-child:before{content:"QR CODE";margin:0}
+ #monitorRows td:last-child img{width:58px!important;height:58px!important;margin:0!important}
+ #monitorRows td[colspan]{grid-column:1/-1!important;padding:13px!important;text-align:center!important}
+ #monitoringPanel .monitor-editor{margin:0 11px 13px!important}
+ #monitoringPanel .monitor-editor>summary{min-height:64px!important;padding:10px!important}
+ #monitoringPanel .monitor-editor form{padding:13px 11px!important}
+ #monitoringPanel .monitor-fields{grid-template-columns:1fr!important;gap:9px!important}
+ #monitoringPanel .monitor-form-actions{display:grid!important;grid-template-columns:1fr!important}
+ #monitoringPanel .monitor-form-actions .btn{width:100%!important}
+}
+@media(max-width:380px){
+ #monitoringPanel .monitor-toolbar{grid-template-columns:1fr!important}
+ #monitoringPanel .monitor-toolbar input{grid-column:auto!important}
+ #monitoringPanel .monitor-toolbar select,#monitoringPanel .monitor-toolbar .btn-red{width:100%!important}
+ #monitoringPanel .monitor-selection-actions{grid-template-columns:1fr!important}
+}
+</style>
 </body></html>');
  win.document.close();
 }
@@ -4109,7 +4203,7 @@ function monitoringRequest(payload){return new Promise((resolve,reject)=>{if(mon
 window.addEventListener("message",event=>{let m=event.data;if(typeof m==="string"){try{m=JSON.parse(m)}catch(e){return}}const r=m&&m.__sanyScanner?m.result:m;if(!r||!["getMonitoring","saveMonitoring"].includes(r.action))return;if(!monitoringWaiter)return;clearTimeout(monitoringWaiter.timer);const w=monitoringWaiter;monitoringWaiter=null;w.resolve(r)});
 function monitorNotice(msg){$("monitorNotice").textContent=msg||""}
 async function loadMonitoring(silent=false){
- if(statsInFlight||saving||monitoringWaiter){
+ if(saving||monitoringWaiter){
   if(!monitoringRetryTimer)monitoringRetryTimer=setTimeout(()=>{
    monitoringRetryTimer=null;
    loadMonitoring(silent);
