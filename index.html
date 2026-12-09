@@ -4549,10 +4549,10 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
 </script>
 
 <style id="consistent-menu-canvas-width">
-/* Keep every route on the same centered content canvas. */
+/* Final shared width rule: keep every view aligned with the slideshow. */
 main.page>:not(.app-nav){
- width:min(1180px,100%)!important;
- max-width:1180px!important;
+ width:min(1240px,100%)!important;
+ max-width:1240px!important;
  margin-left:auto!important;
  margin-right:auto!important;
  box-sizing:border-box!important
@@ -4560,14 +4560,16 @@ main.page>:not(.app-nav){
 body.page-monitoring main.page>#monitoringPanel,
 body.page-card main.page>#cardPanel,
 body.page-cancelhandover main.page>#cancelHandoverPage{
- width:min(1180px,100%)!important;
- max-width:1180px!important
+ width:min(1240px,100%)!important;
+ max-width:1240px!important;
+ margin-left:auto!important;
+ margin-right:auto!important
 }
-/* Cancel handover had its own narrow main container; restore the shared app shell width. */
+/* Match the desktop content inset used by the other workspace pages. */
 @media(min-width:901px){
  body.page-cancelhandover main.page{
   width:auto!important;max-width:none!important;margin:0!important;
-  padding:20px 30px 42px 294px!important
+  padding:20px 30px 42px 318px!important
  }
 }
 @media(max-width:900px){
