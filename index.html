@@ -2354,6 +2354,16 @@ body.page-cancelhandover main.page>#cancelHandoverPage{
   width:100%!important;max-width:100%!important
  }
 }
+@media(min-width:901px){
+ body:not(.card-only) main.page>.hero,
+ body.page-monitoring main.page>#monitoringPanel,
+ body.page-card main.page>#cardPanel,
+ body.page-cancelhandover main.page>#cancelHandoverPage{
+  box-sizing:border-box!important;flex:0 0 auto!important;
+  width:min(1240px,100%)!important;max-width:1240px!important;
+  align-self:center!important;margin-left:auto!important;margin-right:auto!important
+ }
+}
 body.page-transitioning main.page>:not(.app-nav){animation:none!important;transition:none!important;transform:none!important}
 @media(min-width:901px){body.page-cancelhandover main.page{padding-left:318px!important}}
 @media(max-width:900px){body.page-cancelhandover main.page{padding-left:11px!important;padding-right:11px!important}}
