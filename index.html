@@ -3504,10 +3504,8 @@ function setPage(name){
  const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
  document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch","page-cancelhandover");
  document.body.classList.add("page-"+name,"page-transitioning");
- const monitoringPanel=document.getElementById("monitoringPanel"),cardPanel=document.getElementById("cardPanel");
- if(monitoringPanel)monitoringPanel.style.setProperty("display",name==="monitoring"?"block":"none","important");
- if(cardPanel)cardPanel.style.setProperty("display",name==="card"?"block":"none","important");
- const cancelPage=document.getElementById("cancelHandoverPage");if(cancelPage)cancelPage.hidden=name!=="cancelhandover";
+ const routePanelVisibility={dashboardExtra:name==="dashboard",warehouseFlowPanel:name==="dashboard",dashboardPipelinePanel:name==="dashboard",claimDashboardPanel:name==="dashboard",monitoringPanel:name==="monitoring",cardPanel:name==="card",packingWorkflowPage:name==="packing",dispatchWorkflowPage:name==="dispatch",cancelHandoverPage:name==="cancelhandover"};
+ Object.keys(routePanelVisibility).forEach(id=>{const panel=document.getElementById(id);if(!panel)return;const visible=routePanelVisibility[id];panel.hidden=!visible;panel.style.setProperty("display",visible?(id==="dashboardExtra"?"grid":"block"):"none","important")});
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  window.scrollTo({top:0,left:0,behavior:"instant"});
  if(typeof applyUiLanguage==="function")applyUiLanguage(currentUiLang());
