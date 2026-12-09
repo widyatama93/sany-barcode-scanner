@@ -2136,7 +2136,7 @@ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{font-size:
 }
 @media(max-width:380px){.app-nav:not(.nav-expanded){grid-template-columns:minmax(0,auto) minmax(0,1fr) 38px!important;gap:6px!important;padding:7px!important}.app-nav:not(.nav-expanded)>.nav-menu-toggle{padding:7px 9px!important}.app-nav:not(.nav-expanded)>.nav-item.active{font-size:12px!important}.app-nav:not(.nav-expanded)>.pwa-install-button{width:38px!important;min-width:38px!important}}
 .pwa-install-button{color:#fff!important}
-.pwa-install-button .install-label{color:#fff!important}
+#pwaInstallButton,#pwaInstallButton .install-label,#pwaInstallButton .install-icon{color:#fff!important}
 .app-nav.nav-expanded>.pwa-install-button{background:linear-gradient(110deg,#ed1c24,#b90012)!important;color:#fff!important}
 .app-nav.nav-expanded>.pwa-install-button .install-label{color:#fff!important}
 </style>
@@ -2176,7 +2176,9 @@ body.page-scanner #packingWorkflowPage,
 body.page-scanner #dispatchWorkflowPage{display:none!important}
 body.page-scanner .dashboard-statistics{display:grid!important}
 body.page-scanner .scanner-recap-banner,
-body.page-scanner .scanner-panel{display:block!important}
+body.page-scanner .scanner-panel:not(.shipping-method-panel){display:block!important}
+body.page-scanner .shipping-method-panel,
+body.page-scanner .shipping-scan-context{display:none!important}
 body.page-scanner .dashboard-stat-group--shipping{display:none!important}
 body.page-monitoring .dashboard-statistics,
 body.page-monitoring .scanner-recap-banner,
