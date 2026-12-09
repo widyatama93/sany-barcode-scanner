@@ -3834,7 +3834,7 @@ window.addEventListener("load",()=>{
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&isDashboardStatsView()&&!statsInFlight&&!saving)requestStats()});
 
 // Monitoring API contract: the Apps Script deployment must support getMonitoring and saveMonitoring.
-let monitoringRows=[];let monitoringWaiter=null,monitoringRetryTimer=null,statsDeferredTimer=null;document.body.classList.add("page-dashboard");
+const MONITORING_SESSION_CACHE_KEY="sany_monitoring_cache_v1";let monitoringRows=[];let monitoringWaiter=null,monitoringRetryTimer=null,statsDeferredTimer=null,monitoringLoadPromise=null;document.body.classList.add("page-dashboard");
 let pageTransitionTimer=null;
 const SHIPPING_METHODS=["PCP","CKB","TRUCKING","SELFPICK / GOJEK"];
 const SHIPPING_METHOD_COPY={
@@ -4203,9 +4203,9 @@ function enterWorkflowPage(name){
 <script>
 function monitoringRequest(payload){return new Promise((resolve,reject)=>{if(monitoringWaiter){reject(new Error("Permintaan monitoring sedang berjalan."));return}const requestId=payload.requestId||("monitor-"+Date.now()+"-"+Math.random().toString(36).slice(2));payload.requestId=requestId;const waiter={resolve,reject,requestId,timer:0};waiter.timer=setTimeout(()=>{if(monitoringWaiter===waiter){monitoringWaiter=null;reject(new Error("Apps Script belum merespons. Periksa deployment getMonitoring di Apps Script."))}},20000);monitoringWaiter=waiter;if(!postPayload(payload)){clearTimeout(waiter.timer);monitoringWaiter=null;reject(new Error("Gagal mengirim permintaan ke Apps Script."))}})}
 window.addEventListener("message",event=>{let m=event.data;if(typeof m==="string"){try{m=JSON.parse(m)}catch(e){return}}const r=m&&m.__sanyScanner?m.result:m;if(!r||!["getMonitoring","saveMonitoring"].includes(r.action))return;if(!monitoringWaiter)return;const responseId=String((m&&m.requestId)||r.requestId||"");if(responseId&&responseId!==monitoringWaiter.requestId)return;clearTimeout(monitoringWaiter.timer);const w=monitoringWaiter;monitoringWaiter=null;w.resolve(r)});
-function monitorNotice(msg){$("monitorNotice").textContent=msg||""}
+function restoreMonitoringCache(){try{const cached=JSON.parse(sessionStorage.getItem(MONITORING_SESSION_CACHE_KEY)||"null");if(!cached||!Array.isArray(cached.records)||Date.now()-Number(cached.savedAt)>600000)return false;monitoringRows=cached.records;renderMonitoring();renderDashboardMonitoring();monitorNotice("Menampilkan data terakhir sambil memperbarui Google Sheets…");return true}catch(e){return false}}function saveMonitoringCache(){try{sessionStorage.setItem(MONITORING_SESSION_CACHE_KEY,JSON.stringify({savedAt:Date.now(),records:monitoringRows}))}catch(e){}}function monitorNotice(msg){$("monitorNotice").textContent=msg||""}
 async function loadMonitoring(silent=false){
- if(saving||monitoringWaiter){
+ if(monitoringWaiter)return; if(saving){
   if(!monitoringRetryTimer)monitoringRetryTimer=setTimeout(()=>{
    monitoringRetryTimer=null;
    loadMonitoring(silent);
@@ -4215,7 +4215,7 @@ async function loadMonitoring(silent=false){
  try{
   const r=await monitoringRequest({action:"getMonitoring"});
   if(!r.success)throw new Error(r.message||"Data monitoring gagal dimuat");
-  monitoringRows=Array.isArray(r.records)?r.records:[];
+  monitoringRows=Array.isArray(r.records)?r.records:[];saveMonitoringCache();
   renderMonitoring();
   renderDashboardMonitoring();
   if(!silent)monitorNotice("Data diperbarui: "+new Date().toLocaleString("id-ID"));
@@ -4356,7 +4356,7 @@ async function openMonitoringCard(id,printAfter=false,scanOnly=false){
  }catch(e){$("monitorCard").textContent=e.message}
 }
 window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#(?:scan|card)=(.+)$/);if(m)openMonitoringCard(decodeURIComponent(m[1]),false,true)});window.addEventListener("load",()=>{
- const navigation=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;
+ restoreMonitoringCache();const navigation=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;
  const isReload=navigation?navigation.type==="reload":!!(performance.navigation&&performance.navigation.type===1);
  const m=location.hash.match(/^#(?:scan|card)=(.+)$/);
  if(isReload){
