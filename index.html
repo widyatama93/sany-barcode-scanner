@@ -4458,28 +4458,24 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
 </script>
 
 <script>
-(()=> {
- const route=function(name){
-  if(!name)return;
-  try{
-   if((name==="scanner"||name==="shipping")&&typeof window.switchScannerMode==="function"){window.switchScannerMode(name);return}
-   if((name==="packing"||name==="dispatch")&&typeof window.enterWorkflowPage==="function"){window.enterWorkflowPage(name);return}
-   if(typeof window.setPage==="function"){window.setPage(name);return}
-   const classes=["dashboard","scanner","monitoring","card","shipping","packing","dispatch","cancelhandover"];
-   document.body.classList.remove(...classes.map(value=>"page-"+value));
-   document.body.classList.add("page-"+name);
-   document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.page===name));
-   const panelRoutes={monitoringPanel:name==="monitoring",cardPanel:name==="card",packingWorkflowPage:name==="packing",dispatchWorkflowPage:name==="dispatch",cancelHandoverPage:name==="cancelhandover"};
-   Object.keys(panelRoutes).forEach(id=>{const panel=document.getElementById(id);if(panel){panel.hidden=!panelRoutes[id];panel.style.setProperty("display",panelRoutes[id]?"block":"none","important")}});
-   const monitor=document.getElementById("monitoringPanel");if(monitor&&name==="monitoring")monitor.style.setProperty("display","block","important");
-   const card=document.getElementById("cardPanel");if(card&&name==="card")card.style.setProperty("display","block","important");
-   window.scrollTo({top:0,left:0,behavior:"instant"});
-  }catch(error){console.error("Navigasi menu:",error)}
- };
+(()=>{
  document.addEventListener("click",event=>{
   const button=event.target&&event.target.closest?event.target.closest(".nav-item"):null;
   if(!button)return;
-  route(button.dataset.page);
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const name=button.dataset.page;
+  try{
+   if(typeof window.navigateAppMenu==="function"){window.navigateAppMenu(button);return}
+   if((name==="scanner"||name==="shipping")&&typeof window.switchScannerMode==="function"){window.switchScannerMode(name);return}
+   if((name==="packing"||name==="dispatch")&&typeof window.enterWorkflowPage==="function"){window.enterWorkflowPage(name);return}
+   if(typeof window.setPage==="function"){window.setPage(name);return}
+   document.body.className=document.body.className.replace(/\bpage-[\w-]+\b/g,"").trim();
+   document.body.classList.add("page-"+name);
+   const routePanels={monitoringPanel:name==="monitoring",cardPanel:name==="card",packingWorkflowPage:name==="packing",dispatchWorkflowPage:name==="dispatch",cancelHandoverPage:name==="cancelhandover"};
+   Object.keys(routePanels).forEach(id=>{const panel=document.getElementById(id);if(panel){panel.hidden=!routePanels[id];panel.style.setProperty("display",routePanels[id]?"block":"none","important")}});
+   document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item===button));
+  }catch(error){console.error("Navigasi menu:",error)}
  },true);
 })();
 </script>
