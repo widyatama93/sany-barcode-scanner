@@ -2091,6 +2091,51 @@ body.page-cancelhandover #cancelHandoverPage .cancel-doc-actions>span{font-size:
 }
 @media(prefers-reduced-motion:reduce){.nav-brand-logo,.nav-item,.nav-item:before,.language-picker select,.pwa-install-button{transition:none!important}}
 </style>
+
+<style id="sany-mobile-nav-visibility-fix">
+@media(max-width:900px){
+ .app-nav:not(.nav-expanded){
+  position:sticky!important;top:0!important;z-index:1000!important;
+  display:grid!important;grid-template-columns:minmax(0,auto) minmax(0,1fr) 42px!important;
+  grid-template-areas:"toggle current install"!important;align-items:center!important;
+  gap:8px!important;width:100%!important;height:auto!important;min-height:58px!important;max-height:none!important;
+  margin:0 0 12px!important;padding:8px 10px!important;overflow:hidden!important;
+  border-radius:14px!important;background:#171a20!important;box-shadow:0 6px 18px rgba(15,20,30,.2)!important
+ }
+ .app-nav:not(.nav-expanded)>.nav-brand,
+ .app-nav:not(.nav-expanded)>.nav-section-label,
+ .app-nav:not(.nav-expanded)>.nav-item:not(.active),
+ .app-nav:not(.nav-expanded)>.language-picker{display:none!important}
+ .app-nav:not(.nav-expanded)>.nav-menu-toggle{grid-area:toggle!important;display:inline-flex!important;align-items:center!important;justify-self:start!important;white-space:nowrap!important}
+ .app-nav:not(.nav-expanded)>.nav-item.active{grid-area:current!important;display:flex!important;min-width:0!important;width:100%!important;min-height:40px!important;justify-content:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:8px 10px!important;font-size:14px!important}
+ .app-nav:not(.nav-expanded)>.pwa-install-button{grid-area:install!important;display:inline-flex!important;width:42px!important;min-width:42px!important;min-height:40px!important;justify-self:end!important;margin:0!important;padding:4px!important}
+ .app-nav:not(.nav-expanded)>.pwa-install-button .install-label{display:none!important}
+ .app-nav.nav-expanded{
+  position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;left:10px!important;right:10px!important;bottom:auto!important;
+  width:auto!important;max-width:520px!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 20px)!important;
+  margin:0 auto!important;padding:14px!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:max-content!important;align-content:start!important;align-items:stretch!important;gap:8px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;border:1px solid #343a44!important;border-radius:16px!important;
+  background:#171a20!important;color:#f5f6f8!important;box-shadow:0 18px 50px rgba(0,0,0,.42)!important;z-index:2000!important
+ }
+ .app-nav.nav-expanded>.nav-brand{display:flex!important;grid-column:1!important;align-items:center!important;padding:2px 4px 12px!important;margin:0 0 2px!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+ .app-nav.nav-expanded>.nav-section-label{display:block!important;grid-column:1!important;padding:4px 8px!important;color:#aab1bb!important}
+ .app-nav.nav-expanded>.nav-menu-toggle{display:inline-flex!important;grid-column:1!important;justify-self:start!important;margin:0 0 2px!important}
+ .app-nav.nav-expanded>.nav-item,
+ .app-nav.nav-expanded>.nav-item:not(.active){display:flex!important;grid-column:1!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;min-height:46px!important;padding:9px 11px!important;gap:11px!important;
+  border:1px solid #303640!important;border-radius:11px!important;background:#242932!important;color:#f2f4f7!important;
+  text-align:left!important;font-size:14px!important;font-weight:750!important;line-height:1.2!important;white-space:normal!important;opacity:1!important
+ }
+ .app-nav.nav-expanded>.nav-item.active{background:linear-gradient(110deg,#ffd33d,#ffc21a)!important;border-color:#ffe17a!important;color:#17191d!important}
+ .app-nav.nav-expanded>.nav-item:before{flex:0 0 27px!important;width:27px!important;height:27px!important;border-radius:8px!important;background:rgba(255,255,255,.1)!important;color:#e3e7ed!important}
+ .app-nav.nav-expanded>.nav-item.active:before{background:rgba(23,25,29,.12)!important;color:#17191d!important}
+ .app-nav.nav-expanded>.language-picker{display:flex!important;grid-column:1!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:4px 0 0!important;padding:12px 4px 2px!important;border-top:1px solid rgba(255,255,255,.12)!important;color:#e0e4e9!important}
+ .app-nav.nav-expanded>.language-picker select{min-width:150px!important;min-height:42px!important;background:#252a32!important;color:#fff!important;border:1px solid #4a515d!important;border-radius:10px!important}
+ .app-nav.nav-expanded>.pwa-install-button{display:flex!important;grid-column:1!important;width:100%!important;min-height:46px!important;margin:2px 0 0!important}
+}
+@media(max-width:380px){.app-nav:not(.nav-expanded){grid-template-columns:minmax(0,auto) minmax(0,1fr) 38px!important;gap:6px!important;padding:7px!important}.app-nav:not(.nav-expanded)>.nav-menu-toggle{padding:7px 9px!important}.app-nav:not(.nav-expanded)>.nav-item.active{font-size:12px!important}.app-nav:not(.nav-expanded)>.pwa-install-button{width:38px!important;min-width:38px!important}}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
