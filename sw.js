@@ -1,12 +1,9 @@
-const CACHE_NAME = "sany-warehouse-shell-v97";
+const CACHE_NAME = "sany-warehouse-shell-v47";
 const APP_ROOT = self.registration.scope;
 const APP_SHELL = [
   APP_ROOT,
   new URL("manifest.webmanifest", APP_ROOT).href,
-  new URL("icons/sany-app.svg?v=4", APP_ROOT).href,
-  new URL("assets/hero-excavator.jpg", APP_ROOT).href,
-  new URL("assets/hero-haul-truck.jpg", APP_ROOT).href,
-  new URL("assets/hero-crane.jpg", APP_ROOT).href
+  new URL("icons/sany-app.svg?v=4", APP_ROOT).href
 ];
 
 self.addEventListener("install", event => {
