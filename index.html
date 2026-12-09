@@ -2338,7 +2338,7 @@ body.page-card #monitorCard>p{grid-column:1/-1;margin:2px 0 0;color:#68707b;line
 <div class="nav-brand"><img class="nav-brand-logo" src="./assets/sany-logo.jpg" alt="SANY"><span class="nav-brand-copy"><small>WAREHOUSE &amp; DISTRIBUTION</small></span></div>
 <div class="nav-section-label">WORKSPACE</div>
 <button class="nav-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMobileNav()" title="Buka menu">☰ <span>Menu</span></button>
-<button class="nav-item active" data-page="dashboard">Dashboard</button><button class="nav-item" data-page="packing">Packing</button><button class="nav-item" data-page="dispatch">Shipping</button><button class="nav-item" data-page="shipping">Bukti Pengiriman</button><button class="nav-item" data-page="cancelhandover">Serah Terima Barang Cancel</button><button class="nav-item" data-page="scanner">Rekap Surat Jalan</button><button class="nav-item" data-page="monitoring">Delivery Pending Monitoring</button><button class="nav-item" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option></select></label>
+<button type="button" class="nav-item active" data-page="dashboard" onclick="navigateAppMenu(this)">Dashboard</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="packing">Packing</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="dispatch">Shipping</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="shipping">Bukti Pengiriman</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="cancelhandover">Serah Terima Barang Cancel</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="scanner">Rekap Surat Jalan</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="monitoring">Delivery Pending Monitoring</button><button type="button" class="nav-item" onclick="navigateAppMenu(this)" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option></select></label>
 <button class="pwa-install-button" id="pwaInstallButton" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="install-icon" aria-hidden="true">↓</span><span class="install-label">Install App</span></button>
 </nav>
 <header class="hero">
@@ -3515,7 +3515,8 @@ function setPage(name){
  if(name==="monitoring")loadMonitoring();
  if(name==="dashboard")loadMonitoring(true);
 }
-document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="scanner"||b.dataset.page==="shipping")switchScannerMode(b.dataset.page);else if(b.dataset.page==="packing"||b.dataset.page==="dispatch")enterWorkflowPage(b.dataset.page);else setPage(b.dataset.page)}));
+window.navigateAppMenu=function(button){const name=button&&button.dataset?button.dataset.page:"";if(!name)return;if(name==="scanner"||name==="shipping")switchScannerMode(name);else if(name==="packing"||name==="dispatch")enterWorkflowPage(name);else setPage(name)};
+
 </script>
 <script>
 let packingPhotos=[];
