@@ -1,4 +1,4 @@
-const CACHE_NAME = "sany-warehouse-shell-v67";
+const CACHE_NAME = "sany-warehouse-shell-v68";
 const APP_ROOT = self.registration.scope;
 const APP_SHELL = [
   APP_ROOT,
