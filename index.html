@@ -2368,6 +2368,28 @@ body.page-transitioning main.page>:not(.app-nav){animation:none!important;transi
 @media(min-width:901px){body.page-cancelhandover main.page{padding-left:318px!important}}
 @media(max-width:900px){body.page-cancelhandover main.page{padding-left:11px!important;padding-right:11px!important}}
 </style>
+<style id="sany-slideshow-unified-v92">
+/* Stable slideshow dimensions across every menu and wider equipment framing. */
+body:not(.card-only) .hero{
+ height:320px!important;min-height:320px!important;max-height:320px!important;
+ flex:0 0 320px!important;box-sizing:border-box!important
+}
+body:not(.card-only) .hero-art{
+ width:62%!important;background-size:cover!important;
+ background-position:center 52%!important;
+ clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)!important
+}
+@media(max-width:760px){
+ body:not(.card-only) .hero{
+  height:350px!important;min-height:350px!important;max-height:350px!important;
+  flex-basis:350px!important
+ }
+ body:not(.card-only) .hero-art{
+  width:100%!important;max-width:none!important;clip-path:none!important;
+  opacity:.46!important;background-position:center center!important;background-size:cover!important
+ }
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
@@ -4541,7 +4563,7 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
  const labels={id:{prev:"Slide sebelumnya",next:"Slide berikutnya",pause:"Jeda slideshow",play:"Putar slideshow",nav:"Navigasi sorotan dashboard",choose:"Pilih sorotan"},en:{prev:"Previous slide",next:"Next slide",pause:"Pause slideshow",play:"Play slideshow",nav:"Dashboard highlights",choose:"Choose a highlight"},zh:{prev:"上一张",next:"下一张",pause:"暂停幻灯片",play:"播放幻灯片",nav:"仪表板重点内容",choose:"选择重点内容"}};
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;let current=0,paused=false,timer=0;
  function language(){const value=document.getElementById("languageSelect")?.value||"id";return value==="en"||value==="zh"?value:"id"}
- function schedule(){clearTimeout(timer);if(paused||reduce||document.hidden)return;timer=setTimeout(()=>{show(current+1);},1000)}
+ function schedule(){clearTimeout(timer);if(paused||reduce||document.hidden)return;timer=setTimeout(()=>{show(current+1);},2000)}
  function show(value){current=(value+slides.length)%slides.length;const lang=language(),copy=slides[current][lang];kicker.textContent=copy.kicker;title.textContent=copy.title;description.textContent=copy.description;tag.replaceChildren(document.createElement("span"));tag.firstElementChild.className="dot";tag.append(document.createTextNode(" "+copy.tag));art.style.opacity="0.55";setTimeout(()=>{art.style.setProperty("background-image",'linear-gradient(90deg,#292d33 0%,rgba(41,45,51,.12) 35%,rgba(0,0,0,.08)),url("'+slides[current].image+'")',"important");art.style.opacity="";},120);count.textContent=String(current+1).padStart(2,"0")+" / 03";dots.forEach((dot,i)=>{dot.classList.toggle("is-active",i===current);dot.setAttribute("aria-current",String(i===current));dot.setAttribute("aria-label",copy.kicker+" "+(i+1))});prev.setAttribute("aria-label",labels[lang].prev);next.setAttribute("aria-label",labels[lang].next);controls.setAttribute("aria-label",labels[lang].nav);document.getElementById("heroSlideDots").setAttribute("aria-label",labels[lang].choose);toggle.setAttribute("aria-label",paused?labels[lang].play:labels[lang].pause);toggle.textContent=paused?"▶":"Ⅱ";schedule()}
  prev.addEventListener("click",()=>show(current-1));next.addEventListener("click",()=>show(current+1));dots.forEach(dot=>dot.addEventListener("click",()=>show(Number(dot.dataset.heroSlide))));toggle.addEventListener("click",()=>{paused=!paused;show(current)});
  controls.addEventListener("mouseenter",()=>clearTimeout(timer));controls.addEventListener("mouseleave",schedule);controls.addEventListener("focusin",()=>clearTimeout(timer));controls.addEventListener("focusout",event=>{if(!controls.contains(event.relatedTarget))schedule()});window.addEventListener("sany:languagechange",()=>show(current));document.addEventListener("visibilitychange",schedule);new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});show(0);
