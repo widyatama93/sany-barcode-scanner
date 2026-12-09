@@ -3504,9 +3504,19 @@ function setPage(name){
  const menuToggle=document.querySelector(".nav-menu-toggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
  document.body.classList.remove("page-dashboard","page-scanner","page-monitoring","page-card","page-shipping","page-packing","page-dispatch","page-cancelhandover");
  document.body.classList.add("page-"+name,"page-transitioning");
- const monitoringPanel=document.getElementById("monitoringPanel"),cardPanel=document.getElementById("cardPanel");
- if(monitoringPanel)monitoringPanel.style.setProperty("display",name==="monitoring"?"block":"none","important");
- if(cardPanel)cardPanel.style.setProperty("display",name==="card"?"block":"none","important");
+ // Route visibility contract: each standalone view belongs to exactly one menu.
+ const routePanelDisplay={
+  dashboardExtra:name==="dashboard"?"grid":"none",
+  warehouseFlowPanel:name==="dashboard"?"block":"none",
+  dashboardPipelinePanel:name==="dashboard"?"block":"none",
+  claimDashboardPanel:name==="dashboard"?"block":"none",
+  monitoringPanel:name==="monitoring"?"block":"none",
+  cardPanel:name==="card"?"block":"none",
+  packingWorkflowPage:name==="packing"?"block":"none",
+  dispatchWorkflowPage:name==="dispatch"?"block":"none",
+  cancelHandoverPage:name==="cancelhandover"?"block":"none"
+ };
+ Object.keys(routePanelDisplay).forEach(id=>{const panel=document.getElementById(id);if(panel)panel.style.setProperty("display",routePanelDisplay[id],"important")});
  const cancelPage=document.getElementById("cancelHandoverPage");if(cancelPage)cancelPage.hidden=name!=="cancelhandover";
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  window.scrollTo({top:0,left:0,behavior:"instant"});
