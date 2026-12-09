@@ -2331,6 +2331,19 @@ body.page-card #monitorCard>p{grid-column:1/-1;margin:2px 0 0;color:#68707b;line
  body.page-monitoring #monitoringPanel .monitor-selection-actions{grid-template-columns:1fr!important}
 }
 </style>
+<style id="sany-stable-menu-transitions-v2">
+/* Keep every menu panel on one workspace canvas and prevent route-change motion. */
+:root{scrollbar-gutter:stable}
+html{scroll-behavior:auto}
+body:not(.card-only) main.page{align-items:stretch!important;min-height:100vh;min-height:100svh}
+body:not(.card-only) main.page>:not(.app-nav){
+ box-sizing:border-box!important;flex:0 0 auto!important;
+ width:min(1240px,100%)!important;max-width:1240px!important;
+ margin-left:auto!important;margin-right:auto!important
+}
+body.page-cancelhandover #cancelHandoverPage{width:min(1240px,100%)!important;max-width:1240px!important}
+body.page-transitioning main.page>:not(.app-nav){animation:none!important;transition:none!important;transform:none!important}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
