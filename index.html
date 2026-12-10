@@ -1778,6 +1778,23 @@ body.page-cancelhandover .cancel-hero{flex-direction:row;align-items:center;just
 body.page-cancelhandover .cancel-hero-copy{width:auto;max-width:720px;text-align:left}
 @media(max-width:680px){body.page-cancelhandover .cancel-hero{flex-direction:column;align-items:flex-start;text-align:left}body.page-cancelhandover .cancel-flow{align-self:center}}
 </style>
+
+<style id="sany-shared-menu-frame-v1">
+/* Keep every menu on the same centered content frame as the slideshow. */
+@media (min-width: 901px) {
+  body:not(.card-only) main.page { width:auto!important; max-width:none!important; margin:0!important; }
+  body:not(.card-only) main.page > :not(.app-nav) { width:100%!important; max-width:1180px!important; margin-left:auto!important; margin-right:auto!important; }
+  body.page-cancelhandover main.page { padding-left:318px!important; padding-right:30px!important; display:flex!important; flex-direction:column!important; align-items:center!important; }
+  body.page-cancelhandover main.page > :not(.app-nav) { flex:0 0 auto; width:100%!important; max-width:1180px!important; margin-left:0!important; margin-right:0!important; }
+  body.page-cancelhandover main.page #cancelHandoverPage { width:100%!important; max-width:1180px!important; }
+}
+@media (max-width: 900px) {
+  body:not(.card-only) main.page { width:100%!important; max-width:none!important; margin:0!important; }
+  body:not(.card-only) main.page > :not(.app-nav) { width:100%!important; max-width:700px!important; margin-left:auto!important; margin-right:auto!important; }
+  body.page-cancelhandover main.page { padding-left:11px!important; padding-right:11px!important; }
+  body.page-cancelhandover main.page #cancelHandoverPage { width:100%!important; max-width:700px!important; margin-left:auto!important; margin-right:auto!important; }
+}
+</style>
 </head>
 <body>
 <div class="topbar"></div>
