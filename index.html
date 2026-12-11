@@ -1943,6 +1943,78 @@ body.page-cancelhandover #cancelHandoverPage .cancel-powered-footer{
 @media(max-width:900px){.app-nav.nav-expanded .language-select-wrap{min-width:142px}}
 </style>
 
+<style id="premium-navigation-v1">
+/* Premium SANY navigation: visuals only; preserves buttons, labels, and handlers. */
+.app-nav.nav-expanded{
+  padding:15px!important;border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:22px!important;
+  background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.075),transparent 34%),
+    linear-gradient(155deg,#20242b 0%,#171a20 62%,#121419 100%)!important;
+  box-shadow:0 20px 50px rgba(10,14,20,.28),inset 0 1px rgba(255,255,255,.07)!important
+}
+.app-nav.nav-expanded .nav-brand{
+  padding:5px 5px 16px!important;margin-bottom:9px!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important
+}
+.app-nav.nav-expanded .nav-brand-logo{
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.2))
+}
+.app-nav.nav-expanded .nav-section-label{
+  padding:8px 10px 9px!important;color:#aab1bc!important;
+  font-size:9px!important;letter-spacing:1.8px!important
+}
+.app-nav.nav-expanded .nav-section-label:before{
+  width:7px!important;height:7px!important;
+  box-shadow:0 0 0 4px rgba(255,201,40,.12)
+}
+.app-nav.nav-expanded .nav-item{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:48px!important;margin:2px 0!important;padding:10px 12px!important;
+  border:1px solid transparent!important;border-radius:13px!important;
+  color:#d9dde5!important;font-size:12px!important;font-weight:740!important;
+  letter-spacing:.08px;transition:background .18s ease,border-color .18s ease,
+  transform .18s ease,box-shadow .18s ease!important
+}
+.app-nav.nav-expanded .nav-item:after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(100deg,rgba(255,255,255,.07),transparent 68%);
+  opacity:0;transition:opacity .18s ease
+}
+.app-nav.nav-expanded .nav-item:hover{
+  transform:translateX(2px);border-color:rgba(255,255,255,.1)!important;
+  background:rgba(255,255,255,.055)!important
+}
+.app-nav.nav-expanded .nav-item:hover:after{opacity:1}
+.app-nav.nav-expanded .nav-item.active{
+  color:#17191d!important;border-color:rgba(255,230,145,.85)!important;
+  background:linear-gradient(110deg,#ffda56 0%,#ffc928 65%,#f3b900 100%)!important;
+  box-shadow:0 10px 24px rgba(255,190,20,.2),inset 0 1px rgba(255,255,255,.5)!important
+}
+.app-nav.nav-expanded .nav-item.active:before{
+  box-shadow:0 3px 8px rgba(22,25,30,.14)
+}
+.app-nav.nav-expanded .nav-item:focus-visible,
+.app-nav.nav-expanded .pwa-install-button:focus-visible{
+  outline:2px solid #ffe080!important;outline-offset:3px
+}
+.app-nav.nav-expanded .pwa-install-button{
+  min-height:48px!important;margin:10px 0 0!important;
+  border-radius:13px!important;box-shadow:0 10px 24px rgba(215,25,32,.22),
+  inset 0 1px rgba(255,255,255,.18)!important
+}
+.app-nav.nav-expanded .language-picker{
+  padding-top:13px!important;border-top-color:rgba(255,255,255,.12)!important
+}
+.app-nav.nav-expanded .language-picker select{
+  border-color:#515863!important;
+  background:linear-gradient(145deg,#30353d,#22262d)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.16)!important
+}
+@media(prefers-reduced-motion:reduce){
+  .app-nav.nav-expanded .nav-item,.app-nav.nav-expanded .nav-item:after{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
