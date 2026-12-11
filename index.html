@@ -3335,17 +3335,7 @@ function printPackageLabels(){
   const title=card.querySelector("strong").textContent,code=card.querySelector(".packing-label-copy span").textContent;
   return '<article class="label"><img src="'+src+'"><b>'+escapeWorkflowHtml(title)+'</b><small>'+escapeWorkflowHtml(code)+'</small></article>'
  }).join("");
- win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script><script id="language-flag-render-v1">
-(()=>{const select=document.getElementById("languageSelect"),host=document.getElementById("languageFlag");if(!select||!host)return;
-const flags={
-id:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#e31b23" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg>',
-en:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.4" d="M15 0v20M0 10h30"/></svg>',
-zh:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="m6 2.1 1.1 2.6 2.8.2-2.2 1.8.7 2.7L6 7.9l-2.4 1.5.7-2.7L2.1 4.9l2.8-.2z"/><circle fill="#ffde00" cx="11.2" cy="3.2" r=".7"/><circle fill="#ffde00" cx="13" cy="5.2" r=".7"/><circle fill="#ffde00" cx="12.8" cy="8" r=".7"/><circle fill="#ffde00" cx="10.7" cy="9.6" r=".7"/></svg>'
-};
-function draw(){host.innerHTML=flags[select.value]||flags.id}
-select.addEventListener("change",draw);draw();
-})();
-</script>
+ win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script>
 
 </body></html>');
  win.document.close();
@@ -4102,6 +4092,17 @@ function printCancelDocument(){if(!docData||!docData.documentNumber){$("cancelDo
  function show(value){current=(value+slides.length)%slides.length;const lang=language(),copy=slides[current][lang];kicker.textContent=copy.kicker;title.textContent=copy.title;title.classList.toggle("hero-title--desktop-nowrap",current===2||current===4);description.textContent=copy.description;tag.replaceChildren(document.createElement("span"));tag.firstElementChild.className="dot";tag.append(document.createTextNode(" "+copy.tag));art.style.opacity="0.55";setTimeout(()=>{art.style.setProperty("background-image",'linear-gradient(90deg,#292d33 0%,rgba(41,45,51,.12) 35%,rgba(0,0,0,.08)),url("'+slides[current].image+'")',"important");art.style.opacity="";},120);count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");dots.forEach((dot,i)=>{dot.classList.toggle("is-active",i===current);dot.setAttribute("aria-current",String(i===current));dot.setAttribute("aria-label",copy.kicker+" "+(i+1))});prev.setAttribute("aria-label",labels[lang].prev);next.setAttribute("aria-label",labels[lang].next);controls.setAttribute("aria-label",labels[lang].nav);document.getElementById("heroSlideDots").setAttribute("aria-label",labels[lang].choose);toggle.setAttribute("aria-label",paused?labels[lang].play:labels[lang].pause);toggle.textContent=paused?"▶":"Ⅱ";schedule()}
  prev.addEventListener("click",()=>show(current-1));next.addEventListener("click",()=>show(current+1));dots.forEach(dot=>dot.addEventListener("click",()=>show(Number(dot.dataset.heroSlide))));toggle.addEventListener("click",()=>{paused=!paused;show(current)});
  controls.addEventListener("mouseenter",()=>clearTimeout(timer));controls.addEventListener("mouseleave",schedule);controls.addEventListener("focusin",()=>clearTimeout(timer));controls.addEventListener("focusout",event=>{if(!controls.contains(event.relatedTarget))schedule()});window.addEventListener("sany:languagechange",()=>show(current));document.addEventListener("visibilitychange",schedule);new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});show(0);
+})();
+</script>
+<script id="language-flag-render-v1">
+(()=>{const select=document.getElementById("languageSelect"),host=document.getElementById("languageFlag");if(!select||!host)return;
+const flags={
+id:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#e31b23" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg>',
+en:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.4" d="M15 0v20M0 10h30"/></svg>',
+zh:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="m6 2.1 1.1 2.6 2.8.2-2.2 1.8.7 2.7L6 7.9l-2.4 1.5.7-2.7L2.1 4.9l2.8-.2z"/><circle fill="#ffde00" cx="11.2" cy="3.2" r=".7"/><circle fill="#ffde00" cx="13" cy="5.2" r=".7"/><circle fill="#ffde00" cx="12.8" cy="8" r=".7"/><circle fill="#ffde00" cx="10.7" cy="9.6" r=".7"/></svg>'
+};
+function draw(){host.innerHTML=flags[select.value]||flags.id}
+select.addEventListener("change",draw);draw();
 })();
 </script>
 </body>
