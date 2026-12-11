@@ -1934,6 +1934,15 @@ body.page-cancelhandover #cancelHandoverPage .cancel-powered-footer{
 }
 </style>
 
+<style id="language-flag-render-v1">
+.language-picker .language-select-wrap{position:relative;display:inline-flex;align-items:center;min-width:124px}
+.language-picker .language-select-wrap select{width:100%;padding-left:40px!important}
+.language-picker .language-flag{position:absolute;z-index:2;left:11px;top:50%;display:grid;width:21px;height:15px;place-items:center;transform:translateY(-50%);pointer-events:none;border-radius:3px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.language-picker .language-flag svg{display:block;width:21px;height:15px}
+@media(max-width:700px){.language-picker .language-select-wrap{min-width:142px}}
+@media(max-width:900px){.app-nav.nav-expanded .language-select-wrap{min-width:142px}}
+</style>
+
 </head>
 <body>
 <div class="topbar"></div>
@@ -1941,7 +1950,7 @@ body.page-cancelhandover #cancelHandoverPage .cancel-powered-footer{
 <div class="nav-brand"><img class="nav-brand-logo" src="./assets/sany-logo.jpg" alt="SANY"><span class="nav-brand-copy"><small>WAREHOUSE &amp; DISTRIBUTION</small></span></div>
 <div class="nav-section-label">WORKSPACE</div>
 <button class="nav-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMobileNav()" title="Buka menu">☰ <span>Menu</span></button>
-<button class="nav-item active" data-page="dashboard">Dashboard</button><button class="nav-item" data-page="packing">Packing</button><button class="nav-item" data-page="dispatch">Shipping</button><button class="nav-item" data-page="shipping">Bukti Pengiriman</button><button class="nav-item" data-page="cancelhandover">Serah Terima Barang Cancel</button><button class="nav-item" data-page="scanner">Rekap Surat Jalan</button><button class="nav-item" data-page="monitoring">Delivery Pending Monitoring</button><button class="nav-item" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">𯇮𯇩 Indonesia</option><option value="en">𯇬𯇧 English</option><option value="zh">𯇨𯇳 中文</option></select></label>
+<button class="nav-item active" data-page="dashboard">Dashboard</button><button class="nav-item" data-page="packing">Packing</button><button class="nav-item" data-page="dispatch">Shipping</button><button class="nav-item" data-page="shipping">Bukti Pengiriman</button><button class="nav-item" data-page="cancelhandover">Serah Terima Barang Cancel</button><button class="nav-item" data-page="scanner">Rekap Surat Jalan</button><button class="nav-item" data-page="monitoring">Delivery Pending Monitoring</button><button class="nav-item" data-page="card">QR Monitoring Card</button><label class="language-picker"><span id="languageLabel">Bahasa</span><span class="language-select-wrap"><span id="languageFlag" class="language-flag" aria-hidden="true"></span><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="zh">中文</option></select></span></label>
 <button class="pwa-install-button" id="pwaInstallButton" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="install-icon" aria-hidden="true">↓</span><span class="install-label">Install App</span></button>
 </nav>
 <header class="hero">
@@ -3326,7 +3335,19 @@ function printPackageLabels(){
   const title=card.querySelector("strong").textContent,code=card.querySelector(".packing-label-copy span").textContent;
   return '<article class="label"><img src="'+src+'"><b>'+escapeWorkflowHtml(title)+'</b><small>'+escapeWorkflowHtml(code)+'</small></article>'
  }).join("");
- win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script></body></html>');
+ win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script><script id="language-flag-render-v1">
+(()=>{const select=document.getElementById("languageSelect"),host=document.getElementById("languageFlag");if(!select||!host)return;
+const flags={
+id:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#e31b23" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg>',
+en:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.4" d="M15 0v20M0 10h30"/></svg>',
+zh:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="m6 2.1 1.1 2.6 2.8.2-2.2 1.8.7 2.7L6 7.9l-2.4 1.5.7-2.7L2.1 4.9l2.8-.2z"/><circle fill="#ffde00" cx="11.2" cy="3.2" r=".7"/><circle fill="#ffde00" cx="13" cy="5.2" r=".7"/><circle fill="#ffde00" cx="12.8" cy="8" r=".7"/><circle fill="#ffde00" cx="10.7" cy="9.6" r=".7"/></svg>'
+};
+function draw(){host.innerHTML=flags[select.value]||flags.id}
+select.addEventListener("change",draw);draw();
+})();
+</script>
+
+</body></html>');
  win.document.close();
 }
 function workflowStatusForNotice(record){
