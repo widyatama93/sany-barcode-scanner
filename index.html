@@ -3335,9 +3335,7 @@ function printPackageLabels(){
   const title=card.querySelector("strong").textContent,code=card.querySelector(".packing-label-copy span").textContent;
   return '<article class="label"><img src="'+src+'"><b>'+escapeWorkflowHtml(title)+'</b><small>'+escapeWorkflowHtml(code)+'</small></article>'
  }).join("");
- win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script>
-
-</body></html>');
+ win.document.write('<!doctype html><html><head><title>Label Koli SANY</title><style>@page{size:A4;margin:9mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#1c2026}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.label{height:61mm;border:1px solid #cfd5dd;border-top:3px solid #d71920;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid;text-align:center}.label img{width:32mm;height:32mm;object-fit:contain}.label b{font-size:11pt;margin-top:2mm}.label small{font-size:7pt;overflow-wrap:anywhere;margin-top:1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="grid">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print()},300)};<\/script></body></html>');
  win.document.close();
 }
 function workflowStatusForNotice(record){
